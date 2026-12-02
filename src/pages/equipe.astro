@@ -1,0 +1,81 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PageHero from '../components/PageHero.astro';
+import PlaceholderArt from '../components/PlaceholderArt.astro';
+import Icon from '../components/Icon.astro';
+import { members, roles, recruitment } from '../data/staff';
+import { links } from '../config/site';
+import { asset } from '../lib/url';
+
+const groups = roles.map((r) => ({ ...r, people: members.filter((m) => m.role === r.id) })).filter((g) => g.people.length);
+---
+<BaseLayout title="L'équipe" description="Les membres du staff MYRHAL et le recrutement en cours.">
+  <PageHero title="L’équipe" intro="Les personnes qui construisent et font vivre MYRHAL." crumbs={[{ label: 'Équipe' }]} />
+
+  <section class="section-tight">
+    <div class="wrap">
+      {members.some((m) => m.placeholder) && (
+        <p class="temp-note"><span class="tag tag-temp">Emplacements temporaires</span> Les pseudos, avatars et descriptions seront ajoutés prochainement.</p>
+      )}
+      <div class="roster">
+        {groups.map((g) => g.people.map((m, i) => (
+          <article class:list={['member', { 'is-temp': m.placeholder }]} style={`--role:${g.color}`}>
+            <div class="avatar">
+              {m.avatar ? (
+                <img src={asset(m.avatar)} alt={`Avatar de ${m.name}`} loading="lazy" width="120" height="120" />
+              ) : m.minecraftName ? (
+                <img src={`https://mc-heads.net/avatar/${encodeURIComponent(m.minecraftName)}/120`} alt={`Skin Minecraft de ${m.name}`} loading="lazy" width="120" height="120" />
+              ) : (
+                <PlaceholderArt scene="avatar" seed={i + 3} />
+              )}
+            </div>
+            <span class="role">{g.label}</span>
+            <h2>{m.name}</h2>
+            <p>{m.description}</p>
+          </article>
+        )))}
+      </div>
+    </div>
+  </section>
+
+  {recruitment.open && (
+    <section class="section" id="recrutement">
+      <div class="wrap recruit frame frame-corners">
+        <div class="recruit-head">
+          <span class="tag tag-frost"><span class="dot dot-live" aria-hidden="true"></span>Recrutement ouvert</span>
+          <h2>Rejoins l’équipe</h2>
+          <p>{recruitment.profile}</p>
+        </div>
+        <ul class="positions">
+          {recruitment.positions.map((p) => <li><h3>{p.title}</h3><p>{p.text}</p></li>)}
+        </ul>
+        <div class="recruit-how">
+          <p>{recruitment.howTo}</p>
+          {links.discord && <a class="btn btn-discord" href={links.discord} target="_blank" rel="noopener"><Icon name="discord" />Postuler sur Discord</a>}
+        </div>
+      </div>
+    </section>
+  )}
+</BaseLayout>
+
+<style>
+  .temp-note { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; color: var(--brume); margin-bottom: 32px; }
+  .roster { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 230px), 1fr)); gap: 24px; }
+  .member { position: relative; text-align: center; padding: 32px 22px 26px; background: var(--suie); border: 1px solid var(--cendre); border-radius: var(--rayon-m); border-top: 2px solid var(--role); }
+  .member.is-temp { border-style: dashed; border-top-style: solid; }
+  .avatar { width: 112px; height: 112px; margin: 0 auto 18px; overflow: hidden; border-radius: 8px; position: relative; box-shadow: 0 0 0 2px var(--nuit), 0 0 0 3px var(--role), 0 0 30px color-mix(in srgb, var(--role) 30%, transparent); image-rendering: pixelated; }
+  .avatar img, .avatar :global(svg) { width: 100%; height: 100%; object-fit: cover; }
+  .role { display: inline-block; font-size: .875rem; color: var(--role); border: 1px solid color-mix(in srgb, var(--role) 45%, transparent); padding: 4px 12px; border-radius: 99px; }
+  .member h2 { font-size: 1.25rem; margin: 12px 0 6px; }
+  .member p { color: var(--brume); font-size: .9375rem; margin: 0 auto; }
+  .recruit { padding: clamp(28px, 5vw, 56px); display: grid; grid-template-columns: 1fr 1.3fr; gap: 32px 56px; background: radial-gradient(60% 100% at 0% 0%, rgb(143 184 201 / .1), transparent 60%), var(--suie); }
+  .recruit-head .tag { margin-bottom: 16px; }
+  .recruit-head p { color: var(--parchemin-doux); }
+  .positions { list-style: none; padding: 0; margin: 0; display: grid; gap: 0; }
+  .positions li { padding: 16px 0; border-bottom: 1px solid var(--cendre); }
+  .positions li:first-child { padding-top: 0; }
+  .positions h3 { margin-bottom: .2em; } .positions p { margin: 0; color: var(--parchemin-doux); }
+  .recruit-how { grid-column: 1 / -1; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px; padding-top: 8px; }
+  .recruit-how p { margin: 0; color: var(--parchemin-doux); }
+  @media (max-width: 860px) { .recruit { grid-template-columns: 1fr; } }
+</style>

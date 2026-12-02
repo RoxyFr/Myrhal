@@ -1,0 +1,27 @@
+---
+/**
+ * Page de maintenance autonome (adresse : /maintenance/).
+ * Pour basculer TOUT le site en maintenance : src/config/site.ts → maintenance.enabled = true
+ */
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Icon from '../components/Icon.astro';
+import { maintenance, links } from '../config/site';
+import { brand } from '../config/images';
+import { asset, url } from '../lib/url';
+---
+<BaseLayout title="Maintenance" bypassMaintenance noindex>
+  <section class="mt">
+    <img src={asset(brand.bannerTransparent)} width={brand.bannerSize.width} height={brand.bannerSize.height} alt="MYRHAL" />
+    <h1>Maintenance en cours</h1>
+    <p class="lead">{maintenance.message}</p>
+    <div class="btn-row">
+      {links.discord && <a class="btn btn-discord" href={links.discord} target="_blank" rel="noopener"><Icon name="discord" />Suivre sur Discord</a>}
+      <a class="btn" href={url('/')}>Réessayer</a>
+    </div>
+  </section>
+</BaseLayout>
+<style>
+  .mt { min-height: 70vh; display: grid; place-content: center; justify-items: center; text-align: center; gap: 8px; padding: 48px 16px; }
+  .mt img { width: min(520px, 90vw); height: auto; margin-bottom: 16px; }
+  .mt .btn-row { justify-content: center; margin-top: 12px; }
+</style>

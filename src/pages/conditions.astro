@@ -1,0 +1,82 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PageHero from '../components/PageHero.astro';
+import Icon from '../components/Icon.astro';
+import { sections, intro, updated } from '../data/legal';
+import { links } from '../config/site';
+import { formatDate } from '../lib/url';
+---
+<BaseLayout title="Conditions d'utilisation" description="Conditions d'utilisation du site, du launcher, du mod et du serveur MYRHAL : propriété intellectuelle, usages interdits et sanctions.">
+  <PageHero title="Conditions d’utilisation" intro={intro} crumbs={[{ label: "Conditions d'utilisation" }]}>
+    <p class="upd">Dernière mise à jour : <time datetime={updated}>{formatDate(new Date(updated))}</time></p>
+  </PageHero>
+
+  <section class="section-tight">
+    <div class="wrap legal">
+      <nav class="legal-toc" aria-label="Sommaire">
+        <ol>{sections.map((s) => <li><a href={`#${s.id}`}>{s.title}</a></li>)}</ol>
+      </nav>
+
+      <div class="legal-main">
+        <div class="warn frame frame-corners">
+          <Icon name="shield" size={28} />
+          <p>Le mod, le launcher et toutes les ressources de MYRHAL sont protégés. <strong>Les copier, les redistribuer ou les utiliser ailleurs sans autorisation est interdit</strong> et peut entraîner des poursuites.</p>
+        </div>
+
+        {sections.map((s, i) => (
+          <section id={s.id} class:list={['legal-sec', { 'is-alert': s.id === 'sanctions' }]}>
+            <h2><span class="num">{i + 1}.</span> {s.title}</h2>
+            {s.id === 'interdit' ? (
+              <>
+                {s.list && <ul class="no">{s.list.map((l) => <li set:html={l} />)}</ul>}
+                {s.paragraphs?.map((p) => <p set:html={p} />)}
+              </>
+            ) : s.id === 'sanctions' ? (
+              <>
+                {s.paragraphs?.map((p) => <p set:html={p} />)}
+                {s.list && <ul>{s.list.map((l) => <li set:html={l} />)}</ul>}
+              </>
+            ) : (
+              <>
+                {s.paragraphs?.map((p) => <p set:html={p} />)}
+                {s.list && <ul class:list={[{ yes: s.id === 'autorise' }]}>{s.list.map((l) => <li set:html={l} />)}</ul>}
+              </>
+            )}
+          </section>
+        ))}
+
+        <div class="contact">
+          <p>Une question ou une demande d’autorisation ?</p>
+          {links.discord && <a class="btn btn-discord" href={links.discord} target="_blank" rel="noopener"><Icon name="discord" />Contacter l’équipe sur Discord</a>}
+        </div>
+      </div>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .upd { color: var(--brume); margin: 0; }
+  .legal { display: grid; grid-template-columns: 260px 1fr; gap: clamp(32px, 5vw, 72px); align-items: start; }
+  .legal-toc { position: sticky; top: calc(var(--header-h) + 24px); }
+  .legal-toc ol { list-style: none; padding: 0; margin: 0; }
+  .legal-toc a { display: block; padding: 9px 12px; border-left: 1px solid var(--cendre); text-decoration: none; color: var(--parchemin-doux); font-size: .9375rem; }
+  .legal-toc a:hover { color: var(--parchemin); border-left-color: var(--or); }
+  .legal-main { max-width: 760px; }
+  .warn { display: flex; gap: 16px; align-items: flex-start; padding: 22px 24px; margin-bottom: 40px; color: var(--or-clair); background: linear-gradient(120deg, rgb(168 68 58 / .14), transparent 60%), var(--suie); }
+  .warn p { margin: 0; color: var(--parchemin); }
+  .legal-sec { margin-bottom: 40px; }
+  .legal-sec h2 { font-size: var(--t-2); }
+  .num { color: var(--or); }
+  .legal-sec p, .legal-sec li { color: var(--parchemin-doux); }
+  .legal-sec :global(strong) { color: #fff4dc; }
+  .legal-sec ul { padding-left: 1.3em; display: grid; gap: 8px; margin: 0 0 1em; }
+  .legal-sec ul li::marker { color: var(--or); }
+  ul.yes { list-style: none; padding-left: 0; }
+  ul.yes li::before { content: '✓'; color: #9fc7a4; margin-right: 10px; }
+  ul.no { list-style: none; padding-left: 0; }
+  ul.no li::before { content: '✕'; color: #e8735f; margin-right: 10px; }
+  .is-alert { padding: 24px; border: 1px solid rgb(168 68 58 / .55); border-left-width: 3px; border-radius: var(--rayon-s); background: rgb(168 68 58 / .07); }
+  .contact { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px; padding-top: 28px; border-top: 1px solid var(--cendre); }
+  .contact p { margin: 0; }
+  @media (max-width: 860px) { .legal { grid-template-columns: 1fr; } .legal-toc { position: static; } }
+</style>

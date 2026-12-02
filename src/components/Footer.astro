@@ -1,0 +1,79 @@
+---
+import Icon from './Icon.astro';
+import { footerNav, links, site } from '../config/site';
+import { brand } from '../config/images';
+import { url, asset } from '../lib/url';
+
+const socials = [
+  { name: 'Discord', icon: 'discord', href: links.discord },
+  { name: 'YouTube', icon: 'youtube', href: links.youtube },
+  { name: 'TikTok', icon: 'tiktok', href: links.tiktok },
+];
+const year = new Date().getFullYear();
+---
+<footer class="ftr">
+  <div class="ftr-glow" aria-hidden="true"></div>
+  <div class="wrap ftr-grid">
+    <div class="ftr-brand">
+      <img src={asset(brand.logo)} width="96" height="96" alt="Logo officiel MYRHAL" loading="lazy" />
+      <p>{site.description}</p>
+      <ul class="socials">
+        {socials.map((s) => (
+          <li>
+            {s.href ? (
+              <a href={s.href} target="_blank" rel="noopener" aria-label={s.name}><Icon name={s.icon} /></a>
+            ) : (
+              <span class="soon" title={`${s.name} : bientôt`} aria-label={`${s.name} : bientôt disponible`}>
+                <Icon name={s.icon} />
+              </span>
+            )}
+          </li>
+        ))}
+      </ul>
+    </div>
+
+    {footerNav.map((col) => (
+      <nav class="ftr-col" aria-label={col.title}>
+        <h2>{col.title}</h2>
+        <ul>
+          {col.items.map((i) => <li><a href={url(i.href)}>{i.label}</a></li>)}
+        </ul>
+      </nav>
+    ))}
+  </div>
+
+  <div class="wrap ftr-bottom">
+    <p>© {year} MYRHAL. Tous droits réservés.</p>
+    <p class="muted">MYRHAL n’est pas affilié à Mojang Studios ni à Microsoft. Minecraft est une marque de Mojang Studios.</p>
+  </div>
+</footer>
+
+<style>
+  .ftr { position: relative; margin-top: 64px; border-top: 1px solid var(--cendre); background: #110e0b; overflow: hidden; }
+  .ftr-glow {
+    position: absolute; left: 50%; top: -1px; width: min(640px, 90%); height: 1px; transform: translateX(-50%);
+    background: linear-gradient(90deg, transparent, var(--or-clair), transparent);
+    box-shadow: 0 0 24px 2px rgb(233 199 123 / .35);
+  }
+  .ftr-grid {
+    display: grid; gap: 40px; padding-block: 64px 40px;
+    grid-template-columns: 1.6fr repeat(3, 1fr);
+  }
+  .ftr-brand img { width: 96px; height: 96px; border-radius: var(--rayon-m); margin-bottom: 16px; }
+  .ftr-brand p { color: var(--brume); font-size: .9375rem; max-width: 36ch; }
+  .socials { display: flex; gap: 10px; list-style: none; padding: 0; margin: 20px 0 0; }
+  .socials a, .socials span {
+    display: grid; place-items: center; width: 42px; height: 42px; border-radius: 50%;
+    border: 1px solid var(--cendre); color: var(--parchemin-doux); transition: color .2s, border-color .2s;
+  }
+  .socials a:hover { color: var(--parchemin); border-color: var(--or); }
+  .socials .soon { opacity: .4; cursor: default; }
+  .ftr-col h2 { font-size: 1rem; color: var(--or-clair); margin-bottom: 16px; }
+  .ftr-col ul { list-style: none; padding: 0; margin: 0; display: grid; gap: 10px; }
+  .ftr-col a { color: var(--parchemin-doux); text-decoration: none; }
+  .ftr-col a:hover { color: var(--parchemin); text-decoration: underline; text-underline-offset: 4px; }
+  .ftr-bottom { border-top: 1px solid var(--cendre); padding-block: 24px 32px; display: flex; flex-wrap: wrap; gap: 8px 32px; justify-content: space-between; font-size: .875rem; }
+  .ftr-bottom p { margin: 0; color: var(--parchemin-doux); }
+  .ftr-bottom .muted { color: var(--brume); }
+  @media (max-width: 860px) { .ftr-grid { grid-template-columns: 1fr 1fr; } .ftr-brand { grid-column: 1 / -1; } }
+</style>

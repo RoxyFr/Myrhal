@@ -1,0 +1,103 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PageHero from '../components/PageHero.astro';
+import Icon from '../components/Icon.astro';
+import { faq } from '../data/faq';
+import { links } from '../config/site';
+import { url } from '../lib/url';
+
+const fill = (s: string) => s.replaceAll('{base}', url('/')).replaceAll('{discord}', links.discord ?? '#');
+const strip = (s: string) => fill(s).replace(/<[^>]+>/g, '');
+const ld = {
+  '@context': 'https://schema.org', '@type': 'FAQPage',
+  mainEntity: faq.flatMap((c) => c.items.map((i) => ({ '@type': 'Question', name: i.q, acceptedAnswer: { '@type': 'Answer', text: strip(i.a) } }))),
+};
+---
+<BaseLayout title="FAQ" description="Questions fréquentes sur MYRHAL : ouverture du serveur, launcher, bêta-test, staff et support." jsonLd={ld}>
+  <PageHero title="Questions fréquentes" intro="Les réponses aux questions les plus posées sur MYRHAL." crumbs={[{ label: 'FAQ' }]} />
+
+  <section class="section-tight">
+    <div class="wrap faq">
+      <aside class="faq-side">
+        <label class="faq-search">
+          <Icon name="search" size={18} />
+          <span class="sr-only">Filtrer les questions</span>
+          <input type="search" placeholder="Filtrer les questions…" data-faq-filter />
+        </label>
+        <nav aria-label="Catégories de la FAQ">
+          <ul>{faq.map((c) => <li><a href={`#${c.id}`}>{c.title} <span>{c.items.length}</span></a></li>)}</ul>
+        </nav>
+      </aside>
+
+      <div class="faq-main">
+        {faq.map((c) => (
+          <section id={c.id} class="faq-cat" data-faq-cat>
+            <h2>{c.title}</h2>
+            {c.items.map((i) => (
+              <details class="qa" data-qa>
+                <summary><span>{i.q}</span><Icon name="chevron" size={20} class="qa-ico" /></summary>
+                <div class="qa-a" set:html={fill(i.a)} />
+              </details>
+            ))}
+          </section>
+        ))}
+        <p class="faq-empty" data-faq-empty hidden>Aucune question ne correspond. Pose-la sur le <a href={links.discord ?? url('/aide/')} target="_blank" rel="noopener">Discord</a>.</p>
+
+        <div class="faq-more frame frame-corners">
+          <h2>Tu n’as pas trouvé ta réponse ?</h2>
+          <p>L’équipe répond sur Discord, dans le salon d’entraide ou par ticket.</p>
+          <div class="btn-row">
+            {links.discord && <a class="btn btn-discord" href={links.discord} target="_blank" rel="noopener"><Icon name="discord" />Poser ma question</a>}
+            <a class="btn" href={url('/aide/')}>Centre d’aide</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+</BaseLayout>
+
+<script>
+  const input = document.querySelector<HTMLInputElement>('[data-faq-filter]')!;
+  const qas = document.querySelectorAll<HTMLDetailsElement>('[data-qa]');
+  const cats = document.querySelectorAll<HTMLElement>('[data-faq-cat]');
+  const empty = document.querySelector<HTMLElement>('[data-faq-empty]')!;
+  const norm = (s: string) => s.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '');
+  input.addEventListener('input', () => {
+    const q = norm(input.value.trim());
+    let n = 0;
+    qas.forEach((d) => { const ok = !q || norm(d.textContent ?? '').includes(q); d.hidden = !ok; if (ok) n++; if (q && ok) d.open = true; });
+    cats.forEach((c) => (c.hidden = !c.querySelector('[data-qa]:not([hidden])')));
+    empty.hidden = n > 0;
+  });
+  // Ouvre la question ciblée par l'URL (#question-…)
+  if (location.hash) document.querySelector<HTMLDetailsElement>(location.hash + ' details')?.setAttribute('open', '');
+</script>
+
+<style>
+  .faq { display: grid; grid-template-columns: 260px 1fr; gap: clamp(32px, 5vw, 72px); align-items: start; }
+  .faq-side { position: sticky; top: calc(var(--header-h) + 24px); display: grid; gap: 24px; }
+  .faq-search { display: flex; align-items: center; gap: 10px; padding: 0 14px; min-height: 46px; border: 1px solid var(--cendre); border-radius: var(--rayon-s); background: var(--suie); color: var(--brume); }
+  .faq-search:focus-within { border-color: var(--givre); }
+  .faq-search input { flex: 1; min-width: 0; background: none; border: 0; outline: none; color: var(--parchemin); font: inherit; }
+  .faq-side ul { list-style: none; padding: 0; margin: 0; display: grid; gap: 2px; }
+  .faq-side a { display: flex; justify-content: space-between; padding: 10px 12px; border-left: 1px solid var(--cendre); text-decoration: none; color: var(--parchemin-doux); }
+  .faq-side a:hover { color: var(--parchemin); border-left-color: var(--or); }
+  .faq-side a span { color: var(--brume); font-size: .875rem; }
+  .faq-cat { margin-bottom: 48px; }
+  .faq-cat h2 { font-size: var(--t-3); }
+  .qa { border-bottom: 1px solid var(--cendre); }
+  .qa summary { list-style: none; display: flex; justify-content: space-between; align-items: center; gap: 16px; padding: 20px 4px; cursor: pointer; font-size: 1.1875rem; font-weight: 500; }
+  .qa summary::-webkit-details-marker { display: none; }
+  .qa summary:hover { color: var(--or-clair); }
+  .qa :global(.qa-ico) { flex: none; color: var(--or); transition: transform .25s; transform: rotate(90deg); }
+  .qa[open] :global(.qa-ico) { transform: rotate(-90deg); }
+  .qa-a { padding: 0 4px 22px; color: var(--parchemin-doux); max-width: 68ch; }
+  .qa-a :global(a) { color: var(--or-clair); }
+  .qa[open] .qa-a { animation: open .3s ease; }
+  @keyframes open { from { opacity: 0; transform: translateY(-6px); } }
+  .faq-empty { color: var(--brume); }
+  .faq-empty a { color: var(--or-clair); }
+  .faq-more { padding: 32px; margin-top: 24px; }
+  .faq-more h2 { font-size: var(--t-3); }
+  @media (max-width: 860px) { .faq { grid-template-columns: 1fr; } .faq-side { position: static; } }
+</style>

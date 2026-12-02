@@ -1,0 +1,44 @@
+/**
+ * FAQ. Les réponses reprennent les informations officielles publiées sur Discord.
+ * Ajoute une question : { q: '…', a: '…' } dans la bonne catégorie.
+ * Le texte de `a` accepte du HTML simple (<a>, <strong>).
+ */
+
+export const faq = [
+  {
+    id: 'general',
+    title: 'Le projet',
+    items: [
+      { q: 'Qu’est-ce que MYRHAL ?', a: 'Un futur serveur Minecraft orienté jeu de rôle, dans un univers médiéval-fantastique inspiré des RPG et des MMORPG. Il repose sur un mod personnalisé développé spécialement pour le projet.' },
+      { q: 'Le serveur est-il ouvert ?', a: 'Pas encore. Le mod est en développement. Une phase de bêta-test aura lieu avant l’ouverture publique. Aucune date n’est fixée pour le moment.' },
+      { q: 'Quels systèmes de jeu sont prévus ?', a: 'Classes, compétences, équipement, artisanat, quêtes, donjons, économie et exploration sont en cours de conception. Leur contenu final peut évoluer : seules les informations publiées officiellement par l’équipe font foi.' },
+      { q: 'Où suivre l’avancement ?', a: 'Sur le <a href="{discord}">Discord officiel</a> (salons actualités-développement, roadmap et changelog) et dans les <a href="{base}actualites/">actualités du site</a>.' },
+    ],
+  },
+  {
+    id: 'jouer',
+    title: 'Jouer',
+    items: [
+      { q: 'Comment rejoindre le serveur ?', a: 'Via le launcher officiel MYRHAL, qui installe automatiquement le mod. Il est disponible pour Windows et Linux sur la <a href="{base}telechargement/">page Téléchargement</a>.' },
+      { q: 'Quelle version de Minecraft faut-il ?', a: 'MYRHAL tourne en Minecraft 26.3 avec Fabric. Le launcher officiel installe tout automatiquement : rien à configurer. L’adresse et les modalités d’accès seront communiquées sur Discord au moment de l’ouverture.' },
+      { q: 'Le launcher sera-t-il disponible sur Mac ?', a: 'Les versions prévues sont Windows (.exe) et Linux (.AppImage).' },
+    ],
+  },
+  {
+    id: 'beta',
+    title: 'Bêta-test',
+    items: [
+      { q: 'Comment devenir bêta-testeur ?', a: 'Les modalités d’inscription seront annoncées sur Discord. Les bêta-testeurs sélectionnés recevront le rôle Bêta-testeur et l’accès à un salon dédié avec l’équipe de développement.' },
+      { q: 'Qu’attend-on des bêta-testeurs ?', a: 'Du sérieux, des retours détaillés et le respect de la confidentialité des contenus testés.' },
+    ],
+  },
+  {
+    id: 'communaute',
+    title: 'Communauté et support',
+    items: [
+      { q: 'Comment contacter le staff ?', a: 'Ouvre un ticket sur Discord : un salon privé est créé, visible uniquement par toi et le staff. Voir le <a href="{base}aide/">centre d’aide</a>.' },
+      { q: 'Comment rejoindre l’équipe ?', a: 'Ouvre un ticket « Candidature au staff » sur Discord avec ton profil, ton expérience et tes disponibilités. Postes recherchés : Helpers et Modérateurs, Développeurs, Créateurs de contenu.' },
+      { q: 'J’ai trouvé un bug, que faire ?', a: 'Signale-le dans le forum de signalement des bugs sur Discord. Pour une faille sensible, passe par un ticket.' },
+    ],
+  },
+];

@@ -1,0 +1,85 @@
+---
+import { asset } from '../lib/url';
+const e = 'PGRpdiBjbGFzcz0ic2x2LWJveCI+IDxkaXYgY2xhc3M9InNsdi1zY2FuIiBhcmlhLWhpZGRlbj0idHJ1ZSI+PC9kaXY+IDxoZWFkZXIgY2xhc3M9InNsdi1oZWFkIj4gPHNwYW4gY2xhc3M9InNsdi1zdGFtcCI+RMOpY2xhc3NpZmnDqTwvc3Bhbj4gPGJ1dHRvbiB0eXBlPSJidXR0b24iIGNsYXNzPSJzbHYteCIgZGF0YS1zbHYtY2xvc2UgYXJpYS1sYWJlbD0iRmVybWVyIGxlIGRvc3NpZXIiPuKclTwvYnV0dG9uPiA8L2hlYWRlcj4gPGRpdiBjbGFzcz0ic2x2LWJvZHkiPiA8aW1nIGNsYXNzPSJzbHYtbG9nbyIgc3JjPSJfX0lNR19fIiB3aWR0aD0iMTYwIiBoZWlnaHQ9IjE2MCIgYWx0PSJMb2dvIGRlIFNDUCBTb2x2ZSIgLz4gPGRpdj4gPHAgY2xhc3M9InNsdi1yZWYiPkRvc3NpZXIgbsKwIE1ZUi0wMDAxIMK3IEFjY8OocyA6IHZpc2l0ZXVycyBjdXJpZXV4PC9wPiA8aDIgaWQ9InNsdi10aXRsZSI+U0NQIFNvbHZlPC9oMj4gPGRpdiBjbGFzcz0ic2x2LXRleHQiIGRhdGEtc2x2LXRleHQ+IDxwIGRhdGEtbGluZT0iQXZhbnQgTVlSSEFMLCBSb3h5RnIsIGF1am91cmTigJlodWkgY28tZm9uZGF0ZXVyIGR1IHByb2pldCwgZGlyaWdlYWl0IFNDUCBTb2x2ZSA6IHVuIHNlcnZldXIgTWluZWNyYWZ0IEJlZHJvY2sgZGUgcm9sZXBsYXkgZGFucyBs4oCZdW5pdmVycyBTQ1AuIj5BdmFudCBNWVJIQUwsIFJveHlGciwgYXVqb3VyZOKAmWh1aSBjby1mb25kYXRldXIgZHUgcHJvamV0LCBkaXJpZ2VhaXQgU0NQIFNvbHZlIDogdW4gc2VydmV1ciBNaW5lY3JhZnQgQmVkcm9jayBkZSByb2xlcGxheSBkYW5zIGzigJl1bml2ZXJzIFNDUC48L3A+PHAgZGF0YS1saW5lPSJQb3VyIHNlIGNvbnNhY3JlciBwbGVpbmVtZW50IMOgIE1ZUkhBTCwgUm94eUZyIGEgbWFsaGV1cmV1c2VtZW50IGTDuyBjb25maWVyIFNDUCBTb2x2ZSDDoCBxdWVscXXigJl1biBk4oCZYXV0cmUuIj5Qb3VyIHNlIGNvbnNhY3JlciBwbGVpbmVtZW50IMOgIE1ZUkhBTCwgUm94eUZyIGEgbWFsaGV1cmV1c2VtZW50IGTDuyBjb25maWVyIFNDUCBTb2x2ZSDDoCBxdWVscXXigJl1biBk4oCZYXV0cmUuPC9wPjxwIGRhdGEtbGluZT0iVW5lIHBhcnRpZSBkZSBjZXR0ZSBoaXN0b2lyZSB2aXQgZMOpc29ybWFpcyBpY2kuIj5VbmUgcGFydGllIGRlIGNldHRlIGhpc3RvaXJlIHZpdCBkw6lzb3JtYWlzIGljaS48L3A+IDwvZGl2PiA8cCBjbGFzcz0ic2x2LXNpZ24iPuKAlCBGaW4gZHUgZG9zc2llciDigJQ8L3A+IDwvZGl2PiA8L2Rpdj4gPC9kaXY+';
+---
+<dialog class="slv" data-e2={e} data-i={asset('images/misc/m1.png')} aria-label="MYRHAL"></dialog>
+
+<script>
+  const __d = (s: string) => new TextDecoder().decode(Uint8Array.from(atob(s), (c) => c.charCodeAt(0)));
+  const dlg = document.querySelector<HTMLDialogElement>('[data-e2]')!;
+  dlg.innerHTML = __d(dlg.dataset.e2!).replace('__IMG__', dlg.dataset.i!);
+  dlg.removeAttribute('data-e2');
+  const paras = [...dlg.querySelectorAll<HTMLElement>('[data-line]')];
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  let typing = 0;
+
+  async function type() {
+    const run = ++typing;
+    paras.forEach((p) => (p.textContent = ''));
+    for (const p of paras) {
+      const full = p.dataset.line!;
+      if (reduce) { p.textContent = full; continue; }
+      for (let i = 1; i <= full.length; i++) {
+        if (run !== typing || !dlg.open) return;
+        p.textContent = full.slice(0, i);
+        await new Promise((r) => setTimeout(r, 14));
+      }
+      await new Promise((r) => setTimeout(r, 220));
+    }
+  }
+
+  function open() {
+    if (document.querySelector('dialog[open]')) return;
+    dlg.showModal();
+    type();
+  }
+  dlg.querySelector('[data-slv-close]')!.addEventListener('click', () => dlg.close());
+  dlg.addEventListener('click', (e) => { if (e.target === dlg) dlg.close(); });
+  dlg.querySelector('[data-slv-text]')!.addEventListener('click', () => { typing++; paras.forEach((p) => (p.textContent = p.dataset.line!)); });
+
+  const WORD = __d('c29sdmU=');
+  let pos = 0;
+  addEventListener('keydown', (e) => {
+    if (e.ctrlKey || e.metaKey || e.altKey) return;
+    if (document.querySelector('dialog[open]')) return;
+    if ((e.target as HTMLElement).closest('input, textarea, select, [contenteditable]')) return;
+    const k = e.key.toLowerCase();
+    pos = k === WORD[pos] ? pos + 1 : k === WORD[0] ? 1 : 0;
+    if (pos === WORD.length) { pos = 0; open(); }
+  });
+
+  let taps = 0, timer = 0;
+  document.querySelector('.ftr-brand img')?.addEventListener('click', () => {
+    taps++; clearTimeout(timer);
+    timer = window.setTimeout(() => (taps = 0), 1500);
+    if (taps >= 5) { taps = 0; open(); }
+  });
+</script>
+
+<style is:global>
+  .slv { padding: 0; border: 0; background: transparent; color: #f2f2f2; max-width: none; max-height: none; }
+  .slv::backdrop { background: rgb(0 0 0 / .9); }
+  .slv[open] { animation: slv-in .5s steps(6); }
+  @keyframes slv-in { 0% { opacity: 0; filter: contrast(3) brightness(2); } 60% { opacity: 1; } }
+  .slv-box {
+    position: relative; overflow: hidden; width: min(720px, calc(100vw - 24px));
+    background: #050505; border: 1px solid #3a3a3a; border-radius: 6px;
+    box-shadow: 0 0 0 1px rgb(255 255 255 / .05), 0 40px 120px rgb(0 0 0 / .8);
+  }
+  .slv-scan { position: absolute; inset: 0; pointer-events: none; background: repeating-linear-gradient(transparent 0 2px, rgb(255 255 255 / .025) 2px 3px); }
+  .slv-head { display: flex; justify-content: space-between; align-items: center; padding: 14px 18px; border-bottom: 1px dashed #333; }
+  .slv-stamp { font-family: ui-monospace, 'DejaVu Sans Mono', monospace; font-weight: 700; letter-spacing: .25em; text-transform: uppercase; color: #ff5a4f; border: 2px solid #ff5a4f; padding: 4px 10px; transform: rotate(-3deg); font-size: .8125rem; }
+  .slv-x { width: 38px; height: 38px; border-radius: 50%; background: none; border: 1px solid #444; color: #ddd; cursor: pointer; }
+  .slv-x:hover { border-color: #fff; }
+  .slv-body { display: grid; grid-template-columns: 160px 1fr; gap: 28px; padding: 28px; align-items: start; }
+  .slv-logo { width: 160px; height: 160px; border-radius: 4px; filter: drop-shadow(0 0 18px rgb(255 255 255 / .25)); }
+  .slv-ref { margin: 0 0 6px; font-family: ui-monospace, 'DejaVu Sans Mono', monospace; font-size: .75rem; color: #8a8a8a; }
+  .slv h2 { margin: 0 0 14px; font-family: ui-monospace, 'DejaVu Sans Mono', monospace; font-weight: 700; font-size: 1.75rem; letter-spacing: .04em; color: #fff; }
+  .slv-text { min-height: 9.5em; cursor: default; }
+  .slv-text p { margin: 0 0 .8em; font-family: ui-monospace, 'DejaVu Sans Mono', monospace; font-size: .9375rem; line-height: 1.6; color: #d8d8d8; max-width: none; }
+  .slv-sign { margin: 8px 0 0; font-family: ui-monospace, 'DejaVu Sans Mono', monospace; font-size: .75rem; color: #6a6a6a; }
+  @media (max-width: 600px) {
+    .slv-body { grid-template-columns: 1fr; justify-items: center; text-align: left; padding: 20px; gap: 16px; }
+    .slv-logo { width: 110px; height: 110px; }
+  }
+</style>

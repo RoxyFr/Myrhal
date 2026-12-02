@@ -1,0 +1,363 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import HeroVault from '../components/HeroVault.astro';
+import Icon from '../components/Icon.astro';
+import ImageSlot from '../components/ImageSlot.astro';
+import NewsCard from '../components/NewsCard.astro';
+import DiscordStats from '../components/DiscordStats.astro';
+import CopyAddress from '../components/CopyAddress.astro';
+import TempNote from '../components/TempNote.astro';
+import { getCollection } from 'astro:content';
+import { site, links } from '../config/site';
+import { brand, images } from '../config/images';
+import { pitch, systems, statusLabels, roadmap, roadmapStateLabels, classes, races, bestiary } from '../data/project';
+import { gallery } from '../data/gallery';
+import { url, asset } from '../lib/url';
+
+const news = (await getCollection('news', ({ data }) => !data.draft))
+  .sort((a, b) => Number(b.data.pinned) - Number(a.data.pinned) || +b.data.date - +a.data.date)
+  .slice(0, 3);
+const statusText = { development: 'En développement', open: 'Serveur ouvert', maintenance: 'Maintenance' }[site.status];
+const img = images;
+---
+<BaseLayout>
+  <!-- ============ HÉROS ============ -->
+  <section class="hero">
+    <div class="hero-sky" aria-hidden="true"></div>
+    <HeroVault />
+    <div class="hero-in wrap">
+      <span class:list={['tag', site.status === 'open' ? 'tag-frost' : 'tag-gold', 'hero-status']}>
+        <span class="dot dot-live" aria-hidden="true"></span>{statusText}
+      </span>
+      <h1 class="hero-title">
+        <img class="hero-banner" src={asset(brand.bannerTransparent)} width={brand.bannerSize.width} height={brand.bannerSize.height} alt="MYRHAL" fetchpriority="high" />
+        <span class="sr-only"> : serveur Minecraft MMORPG</span>
+      </h1>
+      <p class="hero-sub">{pitch.short}</p>
+      <div class="btn-row hero-cta">
+        <a class="btn btn-primary" href={url('/serveur/')}>Découvrir le serveur</a>
+        <a class="btn btn-gold" href={url('/telechargement/')}><Icon name="download" />Télécharger le launcher</a>
+        {links.discord && <a class="btn btn-discord" href={links.discord} target="_blank" rel="noopener"><Icon name="discord" />Rejoindre le Discord</a>}
+      </div>
+      <CopyAddress />
+      <div class="hero-stats"><DiscordStats /></div>
+    </div>
+    <a class="hero-scroll" href="#projet" aria-label="Faire défiler vers la présentation"><span></span></a>
+  </section>
+
+  <!-- ============ LE PROJET ============ -->
+  <section class="section" id="projet">
+    <div class="wrap split">
+      <div class="split-text reveal">
+        <div class="sec-head">
+          <h2>Un monde en construction</h2>
+        </div>
+        <p class="lead">{pitch.long}</p>
+        <p class="muted">L’univers et l’histoire de MYRHAL seront dévoilés par l’équipe au fil du développement.</p>
+        <a class="btn" href={url('/serveur/')}>Lire la présentation complète</a>
+      </div>
+      <div class="split-media reveal">
+        <ImageSlot {...img.universe} />
+        <div class="split-media-2"><ImageSlot {...img.city} seed={4} compact /></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ SYSTÈMES ============ -->
+  <section class="section systems-sec">
+    <div class="wrap">
+      <div class="sec-head center reveal">
+        <h2>Ce qui se prépare</h2>
+        <p>Les systèmes de jeu en cours de conception pour le mod MYRHAL.</p>
+      </div>
+      <ul class="systems reveal">
+        {systems.map((s) => (
+          <li>
+            <span class="sys-ico"><Icon name={s.icon} size={26} /></span>
+            <div>
+              <h3>{s.name}</h3>
+              <p>{s.text}</p>
+              <span class="tag">{statusLabels[s.status]}</span>
+            </div>
+          </li>
+        ))}
+      </ul>
+      <p class="disclaimer reveal"><Icon name="scroll" size={18} />{pitch.disclaimer} <TempNote text="Descriptions provisoires" /></p>
+    </div>
+  </section>
+
+  <!-- ============ CLASSES & RACES ============ -->
+  <section class="section">
+    <div class="wrap">
+      <div class="sec-head reveal">
+        <h2>Classes et races</h2>
+        {classes.length === 0 && races.length === 0 && <p>Elles seront présentées ici dès qu’elles auront été officialisées par l’équipe de développement.</p>}
+      </div>
+      {classes.length > 0 ? (
+        <div class="grid g-4">
+          {classes.map((c, i) => (
+            <article class="frame frame-corners class-card">
+              <ImageSlot src={c.image} label={`Illustration de la classe ${c.name}`} scene="class" ratio="3 / 4" seed={i + 2} compact />
+              <h3>{c.name}</h3><p class="muted">{c.role}</p><p>{c.text}</p>
+            </article>
+          ))}
+        </div>
+      ) : (
+        <div class="sealed reveal">
+          <ImageSlot {...img.classArt} seed={7} />
+          <ImageSlot {...img.npc} seed={3} />
+          <div class="sealed-text frame frame-corners">
+            <Icon name="shield" size={34} />
+            <h3>Bientôt révélées</h3>
+            <p>Les choix de classe et de race seront annoncés sur Discord et dans les actualités.</p>
+            <a class="btn btn-gold" href={url('/actualites/')}>Suivre les actualités</a>
+          </div>
+        </div>
+      )}
+    </div>
+  </section>
+
+  <!-- ============ BESTIAIRE ============ -->
+  <section class="section bestiary">
+    <div class="bestiary-bg" aria-hidden="true"></div>
+    <div class="wrap">
+      <div class="sec-head reveal">
+        <h2>Monstres et boss</h2>
+        <p>Des créatures inédites ajoutées par le mod. Leur bestiaire sera dévoilé progressivement.</p>
+      </div>
+      <div class="boss-grid">
+        <article class="boss-card reveal">
+          <ImageSlot {...img.boss} />
+          <div class="boss-ui">
+            <div class="boss-name"><Icon name="skull" size={20} /><span>{bestiary.bosses[0].name}</span></div>
+            <div class="hp" role="img" aria-label="Barre de vie illustrative">
+              <div class="hp-fill"></div>
+            </div>
+            <div class="hp-meta"><span>PV</span><span>? ? ?</span></div>
+          </div>
+        </article>
+        <div class="monsters">
+          {bestiary.monsters.map((m, i) => (
+            <article class="monster reveal">
+              <ImageSlot {...img[m.imageKey]} seed={i + 9} compact ratio="1 / 1" />
+              <div class="monster-cap"><span>{m.name}</span><span class="muted">À remplacer : {img[m.imageKey].label}</span></div>
+            </article>
+          ))}
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ DONJONS ============ -->
+  <section class="section">
+    <div class="wrap dungeon reveal">
+      <ImageSlot {...img.dungeon} />
+      <div class="dungeon-text">
+        <h2>Donjons</h2>
+        <p>Des lieux dangereux à affronter seul ou en groupe, gardés par des boss. Le Discord a déjà son salon vocal « Donjons » pour former les équipes.</p>
+        <TempNote />
+        <ul class="dungeon-list">
+          {bestiary.dungeons.map((d) => <li><Icon name="map" size={18} /><span><strong>{d.name}.</strong> {d.text}</span></li>)}
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ FEUILLE DE ROUTE ============ -->
+  <section class="section road-sec">
+    <div class="wrap">
+      <div class="sec-head center reveal">
+        <h2>La route vers l’ouverture</h2>
+        <p>Les grandes étapes du projet. Aucune date n’est fixée pour le moment.</p>
+      </div>
+      <ol class="road reveal">
+        {roadmap.map((r, i) => (
+          <li class:list={['road-step', `is-${r.state}`]}>
+            <span class="road-num"><span>{i + 1}</span></span>
+            <h3>{r.step}</h3>
+            <span class:list={['tag', { 'tag-frost': r.state === 'en-cours' }]}>{roadmapStateLabels[r.state]}</span>
+            <p>{r.text}</p>
+          </li>
+        ))}
+      </ol>
+    </div>
+  </section>
+
+  <!-- ============ GALERIE ============ -->
+  <section class="section">
+    <div class="wrap">
+      <div class="sec-head reveal row-head">
+        <h2>Galerie</h2>
+        <a class="btn" href={url('/galerie/')}>Voir toute la galerie</a>
+      </div>
+      <div class="mosaic reveal">
+        {gallery.slice(0, 5).map((g, i) => (
+          <a href={url('/galerie/')} class={`m${i}`} aria-label={`Galerie : ${g.title}`}>
+            <ImageSlot src={g.src} label={g.title} scene={g.scene} ratio="auto" seed={i + 20} compact={i > 0} />
+          </a>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ ACTUALITÉS ============ -->
+  <section class="section">
+    <div class="wrap">
+      <div class="sec-head reveal row-head">
+        <h2>Dernières actualités</h2>
+        <a class="btn" href={url('/actualites/')}>Toutes les actualités</a>
+      </div>
+      <div class="news-grid">
+        {news.map((n, i) => <div class="reveal"><NewsCard entry={n} size={i === 0 ? 'big' : 'small'} seed={i + 30} /></div>)}
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ COMMUNAUTÉ ============ -->
+  <section class="section community">
+    <div class="wrap community-in frame frame-corners reveal">
+      <img src={asset(brand.logo)} width="160" height="160" alt="Logo officiel MYRHAL" loading="lazy" class="community-logo" />
+      <div>
+        <h2>Rejoins la communauté</h2>
+        <p>Actualités du mod, feuille de route, bêta-test, entraide : tout se passe sur le Discord officiel.</p>
+        <DiscordStats variant="panel" />
+        <div class="btn-row community-btns">
+          {links.discord && <a class="btn btn-discord" href={links.discord} target="_blank" rel="noopener"><Icon name="discord" />Rejoindre le Discord</a>}
+          <a class="btn" href={url('/equipe/')}>Rencontrer l’équipe</a>
+        </div>
+      </div>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  /* ---------- Héros ---------- */
+  .hero { position: relative; min-height: min(100svh, 980px); margin-top: calc(-1 * var(--header-h)); padding-top: var(--header-h); display: grid; align-items: center; overflow: hidden; isolation: isolate; }
+  .hero-sky {
+    position: absolute; inset: 0; z-index: -2;
+    background:
+      radial-gradient(42% 46% at 50% 44%, rgb(233 199 123 / .16), transparent 70%),
+      radial-gradient(80% 60% at 50% 110%, #2b2017, transparent 70%),
+      linear-gradient(#120f0c, var(--nuit));
+  }
+  .hero :global(.vault) { z-index: -1; }
+  .hero-in { display: grid; justify-items: center; text-align: center; padding-block: 72px 96px; }
+  .hero-status { margin-bottom: 18px; }
+  .hero-title { margin: 0; line-height: 0; }
+  .hero-banner { width: min(769px, 92vw); height: auto; animation: ignite 2.4s ease-out both; }
+  @keyframes ignite {
+    0% { opacity: 0; filter: brightness(.4); }
+    12% { opacity: .9; } 16% { opacity: .15; } 22% { opacity: 1; } 27% { opacity: .35; }
+    34% { opacity: 1; filter: brightness(1.3) drop-shadow(0 0 30px rgb(255 236 196 / .8)); }
+    100% { opacity: 1; filter: brightness(1) drop-shadow(0 0 22px rgb(233 199 123 / .35)); }
+  }
+  .hero-sub { font-size: var(--t-2); color: var(--parchemin-doux); margin: 8px auto 32px; animation: rise 1s 1s ease-out both; }
+  .hero-cta { justify-content: center; animation: rise 1s 1.2s ease-out both; }
+  .hero-stats { margin-top: 44px; animation: rise 1s 1.4s ease-out both; }
+  .hero :global(.copy) { margin-top: 20px; }
+  @keyframes rise { from { opacity: 0; transform: translateY(12px); } }
+  .hero-scroll { position: absolute; left: 50%; bottom: 24px; transform: translateX(-50%); width: 26px; height: 42px; border: 1px solid var(--cendre); border-radius: 14px; }
+  .hero-scroll span { position: absolute; left: 50%; top: 8px; width: 3px; height: 8px; margin-left: -1.5px; border-radius: 2px; background: var(--or-clair); animation: wheel 2s infinite; }
+  @media (max-height: 760px) { .hero-scroll { display: none; } }
+  @keyframes wheel { 60% { transform: translateY(12px); opacity: 0; } }
+
+  /* ---------- Projet ---------- */
+  .split { display: grid; grid-template-columns: 1.05fr 1fr; gap: clamp(32px, 6vw, 88px); align-items: center; }
+  .split-media { position: relative; padding: 0 0 18% 0; }
+  .split-media > :global(.slot) { width: 78%; margin-left: auto; box-shadow: 0 30px 60px rgb(0 0 0 / .5); }
+  .split-media-2 { position: absolute; left: 0; bottom: 0; width: 52%; border: 6px solid var(--nuit); border-radius: var(--rayon-m); box-shadow: 0 20px 50px rgb(0 0 0 / .55); }
+
+  /* ---------- Systèmes ---------- */
+  .systems-sec { background: linear-gradient(transparent, rgb(31 25 21 / .6) 20%, rgb(31 25 21 / .6) 80%, transparent); }
+  .systems { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: repeat(2, 1fr); column-gap: 64px; }
+  .systems li { display: grid; grid-template-columns: 56px 1fr; gap: 22px; padding: 26px 0; border-bottom: 1px solid var(--cendre); }
+  .systems li:nth-last-child(-n + 2) { border-bottom: 0; }
+  .sys-ico { width: 48px; height: 48px; margin: 4px; display: grid; place-items: center; color: var(--or-clair); border: 1px solid rgb(201 161 90 / .4); transform: rotate(45deg); }
+  .sys-ico :global(svg) { transform: rotate(-45deg); }
+  .systems h3 { margin-bottom: .2em; }
+  .systems p { color: var(--parchemin-doux); margin-bottom: .6em; }
+  .disclaimer { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; margin: 40px auto 0; justify-content: center; text-align: center; color: var(--brume); font-size: .9375rem; max-width: 820px; }
+  .disclaimer :global(svg) { color: var(--or); }
+
+  /* ---------- Classes ---------- */
+  .sealed { display: grid; grid-template-columns: 1fr 1fr 1.1fr; gap: 24px; align-items: stretch; }
+  .sealed :global(.slot) { aspect-ratio: 3 / 4; }
+  .sealed-text { padding: 32px; display: flex; flex-direction: column; justify-content: center; gap: 4px; color: var(--or-clair); }
+  .sealed-text h3 { color: var(--parchemin); font-size: var(--t-3); margin-top: 12px; }
+  .sealed-text p { color: var(--parchemin-doux); }
+  .sealed-text .btn { align-self: flex-start; }
+
+  /* ---------- Bestiaire ---------- */
+  .bestiary { overflow: hidden; }
+  .bestiary-bg { position: absolute; inset: 0; z-index: -1; background: radial-gradient(50% 60% at 25% 50%, rgb(168 68 58 / .16), transparent 70%); }
+  .boss-grid { display: grid; grid-template-columns: 1.15fr 1fr; gap: 28px; align-items: start; }
+  .boss-card { position: relative; }
+  .boss-card > :global(.slot) { aspect-ratio: 4 / 4.2 !important; }
+  .boss-ui { position: absolute; left: 20px; right: 20px; top: 20px; display: grid; gap: 8px; }
+  .boss-name { display: flex; align-items: center; gap: 8px; font-family: var(--f-titre); font-size: 1.125rem; color: #ffd2c2; text-shadow: 0 2px 8px #000; }
+  .hp { height: 14px; border: 1px solid #6b2a24; background: rgb(10 6 5 / .8); padding: 2px; }
+  .hp-fill { height: 100%; background: linear-gradient(90deg, #7a231c, #c8483a 60%, #e8735f); box-shadow: 0 0 12px rgb(200 72 58 / .6); transform-origin: left; animation: hp 3.2s ease-out both paused; }
+  .boss-card:global(.is-visible) .hp-fill { animation-play-state: running; }
+  @keyframes hp { 0% { transform: scaleX(0); } 70% { transform: scaleX(1); } 78% { filter: brightness(1.8); } 100% { transform: scaleX(1); filter: none; } }
+  .hp-meta { display: flex; justify-content: space-between; font-size: .8125rem; color: #e8b7aa; text-shadow: 0 1px 4px #000; }
+  .monsters { display: grid; gap: 18px; }
+  .monster { display: grid; grid-template-columns: 120px 1fr; gap: 18px; align-items: center; padding: 10px; border: 1px solid var(--cendre); background: rgb(31 25 21 / .6); border-radius: var(--rayon-s); }
+  .monster-cap { display: grid; gap: 4px; }
+  .monster-cap span:first-child { font-family: var(--f-titre); font-size: 1.125rem; }
+  .monster-cap .muted { font-size: .875rem; }
+
+  /* ---------- Donjons ---------- */
+  .dungeon { display: grid; grid-template-columns: 1.5fr 1fr; gap: clamp(28px, 5vw, 64px); align-items: center; }
+  .dungeon-list { list-style: none; padding: 0; margin: 20px 0 0; display: grid; gap: 10px; }
+  .dungeon-list li { display: flex; gap: 10px; color: var(--parchemin-doux); }
+  .dungeon-list :global(svg) { color: var(--or); flex: none; margin-top: 4px; }
+
+  /* ---------- Feuille de route ---------- */
+  .road { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; position: relative; }
+  .road::before { content: ''; position: absolute; top: 28px; left: 16%; right: 16%; height: 1px; background: linear-gradient(90deg, var(--givre), var(--cendre) 40%); }
+  .road-step { position: relative; text-align: center; display: grid; justify-items: center; gap: 10px; padding: 0 12px; }
+  .road-num { width: 46px; height: 46px; margin: 5px; display: grid; place-items: center; font-family: var(--f-titre); font-size: 1.25rem; background: var(--nuit); border: 1px solid var(--cendre); transform: rotate(45deg); }
+  .road-num span { transform: rotate(-45deg); }
+  .road-step.is-en-cours .road-num { border-color: var(--givre); color: var(--givre); box-shadow: 0 0 24px rgb(143 184 201 / .35); }
+  .road-step h3 { margin: 14px 0 0; }
+  .road-step p { color: var(--parchemin-doux); font-size: .9875rem; }
+
+  /* ---------- Galerie ---------- */
+  .row-head { display: flex; flex-wrap: wrap; align-items: end; justify-content: space-between; gap: 16px; max-width: none; }
+  .row-head h2 { margin: 0; }
+  .mosaic { display: grid; grid-template-columns: 2fr 1fr 1fr; grid-template-rows: 220px 220px; gap: 14px; }
+  .mosaic a { display: block; overflow: hidden; border-radius: var(--rayon-s); }
+  .mosaic a :global(.slot) { height: 100%; transition: transform .6s ease; }
+  .mosaic a:hover :global(.slot) { transform: scale(1.04); }
+  .m0 { grid-row: span 2; }
+
+  /* ---------- Actualités ---------- */
+  .news-grid { display: grid; grid-template-columns: 1.4fr 1fr; gap: 32px 40px; }
+  .news-grid > :first-child { grid-row: span 2; }
+  .news-grid > :not(:first-child) :global(.nc-link) { grid-template-columns: 180px 1fr; align-items: start; }
+
+  /* ---------- Communauté ---------- */
+  .community-in { display: grid; grid-template-columns: auto 1fr; gap: clamp(24px, 5vw, 64px); align-items: center; padding: clamp(28px, 5vw, 56px); background: radial-gradient(70% 120% at 0% 50%, rgb(88 101 242 / .12), transparent 60%), var(--suie); }
+  .community-logo { width: 160px; height: 160px; border-radius: var(--rayon-m); box-shadow: 0 0 60px rgb(233 199 123 / .18); }
+  .community-btns { margin-top: 24px; }
+
+  @media (max-width: 900px) {
+    .split, .boss-grid, .dungeon, .news-grid { grid-template-columns: 1fr; }
+    .news-grid > :first-child { grid-row: auto; }
+    .systems { grid-template-columns: 1fr; }
+    .systems li:nth-last-child(2) { border-bottom: 1px solid var(--cendre); }
+    .sealed { grid-template-columns: 1fr 1fr; }
+    .sealed-text { grid-column: 1 / -1; }
+    .road { grid-template-columns: 1fr; gap: 36px; }
+    .road::before { display: none; }
+    .mosaic { grid-template-columns: 1fr 1fr; grid-template-rows: 240px 160px 160px; }
+    .m0 { grid-column: 1 / -1; grid-row: auto; }
+    .community-in { grid-template-columns: 1fr; justify-items: start; }
+    .community-logo { width: 110px; height: 110px; }
+  }
+  @media (max-width: 560px) {
+    .news-grid > :not(:first-child) :global(.nc-link) { grid-template-columns: 1fr; }
+    .monster { grid-template-columns: 88px 1fr; }
+    .hero-cta .btn { width: 100%; }
+  }
+</style>

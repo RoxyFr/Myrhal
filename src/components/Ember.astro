@@ -1,0 +1,241 @@
+---
+import { brand } from '../config/images';
+import { asset } from '../lib/url';
+const e = 'PGRpdiBjbGFzcz0ic25rLWJveCI+IDxoZWFkZXIgY2xhc3M9InNuay1oZWFkIj4gPGltZyBzcmM9Il9fTE9HT19fIiB3aWR0aD0iNDAiIGhlaWdodD0iNDAiIGFsdD0iIiAvPiA8aDIgaWQ9InNuay10aXRsZSI+U2VycGVudCBkZXMgUnVuZXM8L2gyPiA8YnV0dG9uIHR5cGU9ImJ1dHRvbiIgY2xhc3M9InNuay14IiBkYXRhLXNuay1jbG9zZSBhcmlhLWxhYmVsPSJGZXJtZXIgbGUgamV1Ij7inJU8L2J1dHRvbj4gPC9oZWFkZXI+IDxkaXYgY2xhc3M9InNuay1zY29yZSIgYXJpYS1saXZlPSJwb2xpdGUiPiA8c3Bhbj5SdW5lcyA8c3Ryb25nIGRhdGEtc25rLXNjb3JlPjA8L3N0cm9uZz48L3NwYW4+IDxzcGFuPlJlY29yZCA8c3Ryb25nIGRhdGEtc25rLWJlc3Q+MDwvc3Ryb25nPjwvc3Bhbj4gPC9kaXY+IDxkaXYgY2xhc3M9InNuay1zdGFnZSI+IDxjYW52YXMgZGF0YS1zbmstY2FudmFzIHdpZHRoPSI0MjAiIGhlaWdodD0iNDIwIiBhcmlhLWxhYmVsPSJQbGF0ZWF1IGR1IGpldSBTZXJwZW50IGRlcyBSdW5lcyI+PC9jYW52YXM+IDxkaXYgY2xhc3M9InNuay1vdmVybGF5IiBkYXRhLXNuay1vdmVybGF5PiA8cCBjbGFzcz0ic25rLW92LXRpdGxlIiBkYXRhLXNuay1vdi10aXRsZT5TZWNyZXQgZMOpY291dmVydDwvcD4gPHAgY2xhc3M9InNuay1vdi10ZXh0IiBkYXRhLXNuay1vdi10ZXh0PlJhbWFzc2UgbGVzIHJ1bmVzLCBuZSB0b3VjaGUgbmkgbGVzIG11cnMgbmkgdGEgcHJvcHJlIHF1ZXVlLjwvcD4gPGJ1dHRvbiB0eXBlPSJidXR0b24iIGNsYXNzPSJidG4gYnRuLXByaW1hcnkiIGRhdGEtc25rLXN0YXJ0PkpvdWVyPC9idXR0b24+IDwvZGl2PiA8L2Rpdj4gPGRpdiBjbGFzcz0ic25rLXBhZCIgYXJpYS1sYWJlbD0iQ29tbWFuZGVzIHRhY3RpbGVzIj4gPGJ1dHRvbiB0eXBlPSJidXR0b24iIGRhdGEtZGlyPSJ1cCIgYXJpYS1sYWJlbD0iSGF1dCI+4payPC9idXR0b24+IDxidXR0b24gdHlwZT0iYnV0dG9uIiBkYXRhLWRpcj0ibGVmdCIgYXJpYS1sYWJlbD0iR2F1Y2hlIj7il4A8L2J1dHRvbj4gPGJ1dHRvbiB0eXBlPSJidXR0b24iIGRhdGEtZGlyPSJkb3duIiBhcmlhLWxhYmVsPSJCYXMiPuKWvDwvYnV0dG9uPiA8YnV0dG9uIHR5cGU9ImJ1dHRvbiIgZGF0YS1kaXI9InJpZ2h0IiBhcmlhLWxhYmVsPSJEcm9pdGUiPuKWtjwvYnV0dG9uPiA8L2Rpdj4gPHAgY2xhc3M9InNuay1oZWxwIj5GbMOoY2hlcyBvdSBaUVNEIHBvdXIgZGlyaWdlciDCtyBFc3BhY2UgcG91ciBtZXR0cmUgZW4gcGF1c2Ugwrcgw4ljaGFwIHBvdXIgcXVpdHRlcjwvcD4gPC9kaXY+';
+---
+<dialog class="snk" data-e1={e} data-l={asset(brand.logoTransparent)} aria-label="MYRHAL"></dialog>
+
+<script>
+  const __d = (s: string) => new TextDecoder().decode(Uint8Array.from(atob(s), (c) => c.charCodeAt(0)));
+  const dlg = document.querySelector<HTMLDialogElement>('[data-e1]')!;
+  dlg.innerHTML = __d(dlg.dataset.e1!).replace('__LOGO__', dlg.dataset.l!);
+  dlg.removeAttribute('data-e1');
+  const cv = dlg.querySelector<HTMLCanvasElement>('[data-snk-canvas]')!;
+  const ctx = cv.getContext('2d')!;
+  const overlay = dlg.querySelector<HTMLElement>('[data-snk-overlay]')!;
+  const ovTitle = dlg.querySelector<HTMLElement>('[data-snk-ov-title]')!;
+  const ovText = dlg.querySelector<HTMLElement>('[data-snk-ov-text]')!;
+  const startBtn = dlg.querySelector<HTMLButtonElement>('[data-snk-start]')!;
+  const scoreEl = dlg.querySelector<HTMLElement>('[data-snk-score]')!;
+  const bestEl = dlg.querySelector<HTMLElement>('[data-snk-best]')!;
+
+  const N = 21;
+  const BEST_KEY = 'myrhal-e1';
+  type P = { x: number; y: number };
+  type Dir = 'up' | 'down' | 'left' | 'right';
+  const V: Record<Dir, P> = { up: { x: 0, y: -1 }, down: { x: 0, y: 1 }, left: { x: -1, y: 0 }, right: { x: 1, y: 0 } };
+  const OPP: Record<Dir, Dir> = { up: 'down', down: 'up', left: 'right', right: 'left' };
+
+  let chain: P[] = [], dir: Dir = 'right', queue: Dir[] = [], food: P = { x: 0, y: 0 };
+  let score = 0, best = 0, state: 'idle' | 'run' | 'pause' | 'over' = 'idle';
+  let step = 140, acc = 0, last = 0, raf = 0, t = 0;
+  let sparks: { x: number; y: number; vx: number; vy: number; life: number }[] = [];
+
+  try { best = Number(localStorage.getItem(BEST_KEY)) || 0; } catch {}
+  bestEl.textContent = String(best);
+
+  let S = 20;
+  function resize() {
+    const vw = Math.min(innerWidth, document.documentElement.clientWidth, visualViewport?.width ?? Infinity);
+    const vh = Math.min(innerHeight, document.documentElement.clientHeight, visualViewport?.height ?? Infinity);
+    const reserve = matchMedia('(pointer: coarse)').matches ? 330 : 230;
+    const size = Math.min(420, Math.floor((vw - 60) / N) * N, Math.floor((vh - reserve) / N) * N);
+    const px = Math.max(N * 10, size);
+    const dpr = Math.min(devicePixelRatio || 1, 2);
+    cv.style.width = cv.style.height = px + 'px';
+    cv.width = cv.height = px * dpr;
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    S = px / N;
+    draw();
+  }
+
+  function placeFood() {
+    do { food = { x: Math.floor(Math.random() * N), y: Math.floor(Math.random() * N) }; }
+    while (chain.some((s) => s.x === food.x && s.y === food.y));
+  }
+
+  function reset() {
+    const m = Math.floor(N / 2);
+    chain = [{ x: m, y: m }, { x: m - 1, y: m }, { x: m - 2, y: m }];
+    dir = 'right'; queue = []; score = 0; step = 140; sparks = [];
+    scoreEl.textContent = '0';
+    placeFood();
+  }
+
+  function turn(d: Dir) {
+    if (state === 'idle' || state === 'over') start();
+    const lastDir = queue.length ? queue[queue.length - 1] : dir;
+    if (d !== lastDir && d !== OPP[lastDir] && queue.length < 3) queue.push(d);
+  }
+
+  function tick() {
+    if (queue.length) dir = queue.shift()!;
+    const h = chain[0];
+    const n = { x: h.x + V[dir].x, y: h.y + V[dir].y };
+    const eats = n.x === food.x && n.y === food.y;
+    const body = eats ? chain : chain.slice(0, -1);
+    if (n.x < 0 || n.y < 0 || n.x >= N || n.y >= N || body.some((s) => s.x === n.x && s.y === n.y)) return gameOver();
+    chain.unshift(n);
+    if (eats) {
+      score++; scoreEl.textContent = String(score);
+      step = Math.max(65, 140 - score * 3);
+      for (let i = 0; i < 14; i++) {
+        const a = Math.random() * Math.PI * 2, sp = 1 + Math.random() * 2.5;
+        sparks.push({ x: (food.x + .5) * S, y: (food.y + .5) * S, vx: Math.cos(a) * sp, vy: Math.sin(a) * sp, life: 1 });
+      }
+      if (chain.length === N * N) return gameOver(true);
+      placeFood();
+    } else chain.pop();
+  }
+
+  function gameOver(win = false) {
+    state = 'over';
+    if (score > best) { best = score; bestEl.textContent = String(best); try { localStorage.setItem(BEST_KEY, String(best)); } catch {} }
+    ovTitle.textContent = win ? __d('VmljdG9pcmUgdG90YWxl') : __d('TGUgc2VycGVudCBz4oCZZWZmb25kcmU=');
+    ovText.textContent = `${score} ` + __d(score > 1 ? 'cnVuZXMgcsOpY29sdMOpZXMu' : 'cnVuZSByw6ljb2x0w6llLg==') + (score && score === best ? __d('IE5vdXZlYXUgcmVjb3JkICE=') : '');
+    startBtn.textContent = 'Rejouer';
+    overlay.hidden = false;
+    startBtn.focus();
+  }
+
+  function start() {
+    reset(); state = 'run'; overlay.hidden = true; acc = 0; last = performance.now();
+    cv.focus();
+  }
+
+  function togglePause() {
+    if (state === 'run') { state = 'pause'; ovTitle.textContent = 'Pause'; ovText.textContent = __d('RXNwYWNlIHBvdXIgcmVwcmVuZHJlLg=='); startBtn.textContent = 'Reprendre'; overlay.hidden = false; }
+    else if (state === 'pause') { state = 'run'; overlay.hidden = true; last = performance.now(); }
+  }
+
+  function cube(x: number, y: number, top: string, side: string, glow = 0) {
+    const p = S * 0.08, s = S - p * 2, px = x * S + p, py = y * S + p, b = Math.max(2, S * 0.16);
+    if (glow) { ctx.shadowColor = 'rgba(233,199,123,.8)'; ctx.shadowBlur = glow; }
+    ctx.fillStyle = side; ctx.fillRect(px, py, s, s);
+    ctx.shadowBlur = 0;
+    ctx.fillStyle = top; ctx.fillRect(px, py, s, s - b);
+    ctx.fillStyle = 'rgba(255,255,255,.18)'; ctx.fillRect(px, py, s, Math.max(1, b * 0.4));
+  }
+
+  function draw() {
+    const W = N * S;
+    ctx.clearRect(0, 0, W, W);
+    for (let y = 0; y < N; y++) for (let x = 0; x < N; x++) {
+      ctx.fillStyle = (x + y) % 2 ? '#1a1511' : '#1d1813';
+      ctx.fillRect(x * S, y * S, S, S);
+    }
+    ctx.strokeStyle = 'rgba(201,161,90,.35)'; ctx.lineWidth = 1; ctx.strokeRect(.5, .5, W - 1, W - 1);
+
+    const fx = (food.x + .5) * S, fy = (food.y + .5) * S, r = S * (0.32 + Math.sin(t / 220) * 0.04);
+    const g = ctx.createRadialGradient(fx, fy, 0, fx, fy, S * 1.4);
+    g.addColorStop(0, 'rgba(233,199,123,.45)'); g.addColorStop(1, 'rgba(233,199,123,0)');
+    ctx.fillStyle = g; ctx.fillRect(fx - S * 1.5, fy - S * 1.5, S * 3, S * 3);
+    ctx.beginPath(); ctx.moveTo(fx, fy - r); ctx.lineTo(fx + r * .8, fy); ctx.lineTo(fx, fy + r); ctx.lineTo(fx - r * .8, fy); ctx.closePath();
+    ctx.fillStyle = '#f5e7c3'; ctx.shadowColor = '#e9c77b'; ctx.shadowBlur = 12; ctx.fill(); ctx.shadowBlur = 0;
+    ctx.strokeStyle = '#c9a15a'; ctx.lineWidth = 1.5; ctx.stroke();
+
+    chain.forEach((s, i) => {
+      const k = chain.length > 1 ? i / (chain.length - 1) : 0;
+      const top = `rgb(${Math.round(239 - 38 * k)},${Math.round(227 - 66 * k)},${Math.round(200 - 110 * k)})`;
+      const side = `rgb(${Math.round(150 - 50 * k)},${Math.round(120 - 45 * k)},${Math.round(80 - 35 * k)})`;
+      cube(s.x, s.y, top, side, i === 0 ? 14 : 0);
+    });
+    if (chain.length) {
+      const h = chain[0], v = V[dir], cx = (h.x + .5) * S, cy = (h.y + .45) * S, o = S * .2;
+      ctx.fillStyle = '#15110e';
+      const ex = v.y ? o : 0, ey = v.x ? o : 0;
+      ctx.fillRect(cx - ex - S * .07 + v.x * S * .15, cy - ey - S * .07 + v.y * S * .15, S * .14, S * .14);
+      ctx.fillRect(cx + ex - S * .07 + v.x * S * .15, cy + ey - S * .07 + v.y * S * .15, S * .14, S * .14);
+    }
+    sparks.forEach((p) => { ctx.fillStyle = `rgba(255,220,150,${p.life})`; ctx.fillRect(p.x, p.y, 3, 3); });
+  }
+
+  function loop(now: number) {
+    raf = requestAnimationFrame(loop);
+    const dt = now - last; last = now; t = now;
+    if (state === 'run') { acc += dt; while (acc >= step && state === 'run') { acc -= step; tick(); } }
+    sparks = sparks.filter((p) => (p.x += p.vx, p.y += p.vy, p.vy += .05, (p.life -= .03) > 0));
+    draw();
+  }
+
+  function open() {
+    if (dlg.open) return;
+    reset(); state = 'idle';
+    ovTitle.textContent = __d('U2VjcmV0IGTDqWNvdXZlcnQ=');
+    ovText.textContent = __d('UmFtYXNzZSBsZXMgcnVuZXMsIG5lIHRvdWNoZSBuaSBsZXMgbXVycyBuaSB0YSBwcm9wcmUgcXVldWUu');
+    startBtn.textContent = 'Jouer'; overlay.hidden = false;
+    dlg.showModal(); resize(); startBtn.focus();
+    last = performance.now(); cancelAnimationFrame(raf); raf = requestAnimationFrame(loop);
+  }
+  function close() { dlg.close(); }
+  dlg.addEventListener('close', () => { cancelAnimationFrame(raf); state = 'idle'; });
+
+  startBtn.addEventListener('click', () => (state === 'pause' ? togglePause() : start()));
+  dlg.querySelector('[data-snk-close]')!.addEventListener('click', close);
+  dlg.addEventListener('click', (e) => { if (e.target === dlg) close(); });
+  dlg.querySelectorAll<HTMLButtonElement>('[data-dir]').forEach((b) => b.addEventListener('click', () => turn(b.dataset.dir as Dir)));
+  addEventListener('resize', () => dlg.open && resize());
+
+  const KEYS: Record<string, Dir> = { arrowup: 'up', arrowdown: 'down', arrowleft: 'left', arrowright: 'right', z: 'up', w: 'up', s: 'down', q: 'left', a: 'left', d: 'right' };
+  dlg.addEventListener('keydown', (e) => {
+    const k = e.key.toLowerCase();
+    if (KEYS[k]) { e.preventDefault(); if (state !== 'pause') turn(KEYS[k]); }
+    else if (k === ' ' || k === 'p') { e.preventDefault(); togglePause(); }
+  });
+
+  let sx = 0, sy = 0;
+  cv.addEventListener('touchstart', (e) => { sx = e.touches[0].clientX; sy = e.touches[0].clientY; }, { passive: true });
+  cv.addEventListener('touchmove', (e) => e.preventDefault(), { passive: false });
+  cv.addEventListener('touchend', (e) => {
+    const dx = e.changedTouches[0].clientX - sx, dy = e.changedTouches[0].clientY - sy;
+    if (Math.max(Math.abs(dx), Math.abs(dy)) > 20) turn(Math.abs(dx) > Math.abs(dy) ? (dx > 0 ? 'right' : 'left') : (dy > 0 ? 'down' : 'up'));
+  });
+
+  const CODE: string[] = JSON.parse(__d('WyJhcnJvd3VwIiwgImFycm93dXAiLCAiYXJyb3dkb3duIiwgImFycm93ZG93biIsICJhcnJvd2xlZnQiLCAiYXJyb3dyaWdodCIsICJhcnJvd2xlZnQiLCAiYXJyb3dyaWdodCIsICJiIiwgImEiXQ=='));
+  let pos = 0;
+  const feed = (k: string) => {
+    pos = k === CODE[pos] ? pos + 1 : k === CODE[0] ? 1 : 0;
+    if (pos === CODE.length) { pos = 0; open(); }
+  };
+  addEventListener('keydown', (e) => {
+    if (dlg.open) return;
+    const el = e.target as HTMLElement;
+    if (el.closest('input, textarea, select, [contenteditable]')) return;
+    feed(e.key.toLowerCase());
+  });
+  let tx = 0, ty = 0;
+  addEventListener('touchstart', (e) => { tx = e.touches[0].clientX; ty = e.touches[0].clientY; }, { passive: true });
+  addEventListener('touchend', (e) => {
+    if (dlg.open) return;
+    const dx = e.changedTouches[0].clientX - tx, dy = e.changedTouches[0].clientY - ty;
+    if (Math.max(Math.abs(dx), Math.abs(dy)) > 40) feed(Math.abs(dx) > Math.abs(dy) ? (dx > 0 ? 'arrowright' : 'arrowleft') : (dy > 0 ? 'arrowdown' : 'arrowup'));
+    else if (pos >= 8) feed(pos === 8 ? 'b' : 'a');
+  }, { passive: true });
+</script>
+
+<style is:global>
+  .snk { padding: 0; border: 0; background: transparent; color: var(--parchemin); max-width: none; max-height: none; }
+  .snk::backdrop { background: rgb(8 6 5 / .88); backdrop-filter: blur(6px); }
+  .snk[open] { animation: snk-in .35s ease; }
+  @keyframes snk-in { from { opacity: 0; transform: scale(.96); } }
+  .snk-box { padding: 20px 22px 18px; border: 1px solid var(--cendre); border-radius: var(--rayon-m); background: radial-gradient(80% 60% at 50% 0%, rgb(233 199 123 / .1), transparent 70%), var(--suie); box-shadow: 0 0 0 1px rgb(201 161 90 / .15), 0 40px 100px rgb(0 0 0 / .7); display: grid; justify-items: center; gap: 12px; }
+  .snk-head { width: 100%; display: flex; align-items: center; gap: 10px; }
+  .snk-head h2 { margin: 0; font-size: 1.375rem; flex: 1; text-shadow: var(--lueur); }
+  .snk-x { width: 40px; height: 40px; border-radius: 50%; border: 1px solid var(--cendre); background: none; cursor: pointer; }
+  .snk-x:hover { border-color: var(--or); }
+  .snk-score { width: 100%; display: flex; justify-content: space-between; font-size: .9375rem; color: var(--parchemin-doux); }
+  .snk-score strong { font-family: var(--f-titre); font-size: 1.25rem; color: var(--or-clair); margin-left: 6px; }
+  .snk-stage { position: relative; line-height: 0; }
+  .snk-stage canvas { display: block; border-radius: 4px; outline: none; touch-action: none; }
+  .snk-overlay { position: absolute; inset: 0; display: grid; place-content: center; justify-items: center; gap: 8px; text-align: center; padding: 20px; line-height: 1.5; background: rgb(15 12 10 / .78); border-radius: 4px; }
+  .snk-ov-title { margin: 0; font-family: var(--f-titre); font-size: 1.5rem; color: var(--parchemin); text-shadow: var(--lueur); }
+  .snk-ov-text { margin: 0 0 8px; color: var(--parchemin-doux); max-width: 30ch; }
+  .snk-pad { display: none; grid-template-columns: repeat(3, 52px); grid-template-rows: repeat(2, 46px); gap: 6px; }
+  .snk-pad button { border: 1px solid var(--cendre); background: var(--suie-2); border-radius: 8px; color: var(--or-clair); font-size: 1.1rem; cursor: pointer; }
+  .snk-pad [data-dir='up'] { grid-column: 2; }
+  .snk-pad [data-dir='left'] { grid-column: 1; grid-row: 2; }
+  .snk-pad [data-dir='down'] { grid-column: 2; grid-row: 2; }
+  .snk-pad [data-dir='right'] { grid-column: 3; grid-row: 2; }
+  .snk-help { margin: 0; font-size: .8125rem; color: var(--brume); text-align: center; }
+  @media (pointer: coarse) { .snk-pad { display: grid; } .snk-help { display: none; } }
+</style>

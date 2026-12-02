@@ -1,0 +1,27 @@
+---
+/** Bouton « Copier l'adresse du serveur ». Masqué tant que l'adresse n'est pas configurée. */
+import Icon from './Icon.astro';
+import { site } from '../config/site';
+const addr = site.serverAddress;
+---
+{addr && (
+  <button class="copy" type="button" data-copy={addr} aria-label={`Copier l'adresse du serveur : ${addr}`}>
+    <span class="copy-addr">{addr}</span>
+    <span class="copy-act"><Icon name="copy" size={18} /><span data-copy-label>Copier</span></span>
+  </button>
+)}
+<script>
+  document.querySelectorAll<HTMLButtonElement>('[data-copy]').forEach((btn) => {
+    btn.addEventListener('click', async () => {
+      const lbl = btn.querySelector('[data-copy-label]')!;
+      try { await navigator.clipboard.writeText(btn.dataset.copy!); lbl.textContent = 'Copiée'; }
+      catch { lbl.textContent = 'Sélectionne et copie'; }
+      setTimeout(() => (lbl.textContent = 'Copier'), 2200);
+    });
+  });
+</script>
+<style>
+  .copy { display: inline-flex; align-items: stretch; border: 1px solid var(--or); background: rgb(21 17 14 / .7); cursor: pointer; border-radius: var(--rayon-s); padding: 0; overflow: hidden; }
+  .copy-addr { padding: 12px 18px; font-family: var(--f-titre); letter-spacing: .04em; }
+  .copy-act { display: inline-flex; align-items: center; gap: 6px; padding: 0 14px; background: var(--or); color: var(--nuit); font-weight: 700; }
+</style>

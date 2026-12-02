@@ -1,0 +1,6 @@
+---
+/** Petite étiquette signalant un texte ou contenu provisoire. */
+interface Props { text?: string }
+const { text = 'Texte provisoire' } = Astro.props;
+---
+<span class="tag tag-temp" title="Contenu temporaire, à valider par l'équipe">{text}</span>

@@ -1,0 +1,93 @@
+---
+/** Recherche sur tout le site (index généré au build : /search-index.json). */
+import Icon from './Icon.astro';
+import { url } from '../lib/url';
+---
+<dialog class="search" data-search aria-label="Rechercher sur le site">
+  <form method="dialog" class="search-box" role="search" onsubmit="return false">
+    <Icon name="search" />
+    <label for="search-input" class="sr-only">Rechercher</label>
+    <input id="search-input" type="search" placeholder="Rechercher : règlement, launcher, bêta…" autocomplete="off" data-search-input />
+    <button type="button" class="search-close" data-search-close aria-label="Fermer la recherche"><kbd>Échap</kbd></button>
+  </form>
+  <ul class="search-results" data-search-results role="listbox" aria-label="Résultats"></ul>
+  <p class="search-empty" data-search-empty hidden>Aucun résultat. Essaie un autre mot, ou consulte la <a href={url('/faq/')}>FAQ</a>.</p>
+</dialog>
+
+<script>
+  import { url } from '../lib/url';
+  type Entry = { title: string; text: string; href: string; type: string };
+  const dlg = document.querySelector<HTMLDialogElement>('[data-search]')!;
+  const input = dlg.querySelector<HTMLInputElement>('[data-search-input]')!;
+  const list = dlg.querySelector<HTMLUListElement>('[data-search-results]')!;
+  const empty = dlg.querySelector<HTMLElement>('[data-search-empty]')!;
+  let index: Entry[] | null = null;
+
+  const norm = (s: string) => s.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '');
+  const esc = (s: string) => s.replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]!);
+
+  async function load() {
+    if (index) return index;
+    const res = await fetch(url('/search-index.json'));
+    index = (await res.json()) as Entry[];
+    return index;
+  }
+
+  function render(q: string) {
+    const terms = norm(q).split(/\s+/).filter(Boolean);
+    if (!index || !terms.length) { list.innerHTML = ''; empty.hidden = true; return; }
+    const scored = index
+      .map((e) => {
+        const t = norm(e.title), x = norm(e.text);
+        let score = 0;
+        for (const term of terms) {
+          if (t.includes(term)) score += 3; else if (x.includes(term)) score += 1; else return null;
+        }
+        return { e, score };
+      })
+      .filter(Boolean) as { e: Entry; score: number }[];
+    scored.sort((a, b) => b.score - a.score);
+    empty.hidden = scored.length > 0;
+    list.innerHTML = scored.slice(0, 12).map(({ e }) => {
+      const nx = norm(e.text); const i = Math.max(0, nx.indexOf(terms[0]) - 40);
+      const snippet = (i > 0 ? '…' : '') + e.text.slice(i, i + 140) + (e.text.length > i + 140 ? '…' : '');
+      return `<li><a href="${e.href}"><span class="r-type">${esc(e.type)}</span><strong>${esc(e.title)}</strong><span class="r-text">${esc(snippet)}</span></a></li>`;
+    }).join('');
+  }
+
+  async function open() {
+    dlg.showModal();
+    input.focus();
+    try { await load(); render(input.value); } catch { list.innerHTML = '<li class="r-err">La recherche n’a pas pu se charger. Recharge la page.</li>'; }
+  }
+
+  document.querySelectorAll('[data-search-open]').forEach((b) => b.addEventListener('click', open));
+  dlg.querySelector('[data-search-close]')?.addEventListener('click', () => dlg.close());
+  dlg.addEventListener('click', (e) => { if (e.target === dlg) dlg.close(); });
+  input.addEventListener('input', () => render(input.value));
+  addEventListener('keydown', (e) => {
+    if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'k') { e.preventDefault(); dlg.open ? dlg.close() : open(); }
+    if (e.key === '/' && !dlg.open && !(e.target instanceof HTMLInputElement || e.target instanceof HTMLTextAreaElement)) { e.preventDefault(); open(); }
+  });
+</script>
+
+<style>
+  .search {
+    width: min(640px, calc(100% - 32px)); max-height: min(70vh, 620px); margin: 12vh auto auto;
+    padding: 0; border: 1px solid var(--cendre); border-radius: var(--rayon-m);
+    background: var(--suie); color: var(--parchemin); box-shadow: 0 30px 80px rgb(0 0 0 / .6);
+  }
+  .search::backdrop { background: rgb(10 8 6 / .7); backdrop-filter: blur(4px); }
+  .search-box { display: flex; align-items: center; gap: 12px; padding: 14px 16px; border-bottom: 1px solid var(--cendre); color: var(--brume); }
+  .search-box input { flex: 1; min-width: 0; background: none; border: 0; outline: none; font: inherit; font-size: 1.125rem; color: var(--parchemin); }
+  .search-close { background: none; border: 0; cursor: pointer; color: var(--brume); }
+  kbd { font: inherit; font-size: .75rem; border: 1px solid var(--cendre); border-radius: 4px; padding: 2px 6px; }
+  .search-results { list-style: none; margin: 0; padding: 8px; overflow-y: auto; max-height: calc(min(70vh, 620px) - 70px); }
+  .search-results :global(a) { display: grid; gap: 2px; padding: 12px; border-radius: var(--rayon-s); text-decoration: none; }
+  .search-results :global(a:hover), .search-results :global(a:focus-visible) { background: var(--suie-2); }
+  .search-results :global(.r-type) { font-size: .75rem; color: var(--or); }
+  .search-results :global(.r-text) { font-size: .875rem; color: var(--brume); }
+  .search-results :global(.r-err) { padding: 12px; color: var(--brume); }
+  .search-empty { padding: 16px 20px; margin: 0; color: var(--brume); }
+  .search-empty a { color: var(--or-clair); }
+</style>

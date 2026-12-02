@@ -1,0 +1,80 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import PageHero from '../../components/PageHero.astro';
+import NewsCard from '../../components/NewsCard.astro';
+import Icon from '../../components/Icon.astro';
+import { getCollection } from 'astro:content';
+import { newsCategories, url } from '../../lib/url';
+
+const news = (await getCollection('news', ({ data }) => !data.draft)).sort((a, b) => +b.data.date - +a.data.date);
+const used = Object.entries(newsCategories).filter(([k]) => news.some((n) => n.data.category === k));
+const pinned = news.find((n) => n.data.pinned) ?? news[0];
+const rest = news.filter((n) => n !== pinned);
+---
+<BaseLayout title="Actualités" description="Annonces officielles, avancement du développement et vie de la communauté MYRHAL.">
+  <PageHero title="Actualités" intro="Annonces officielles, avancement du mod et vie de la communauté." crumbs={[{ label: 'Actualités' }]}>
+    <a class="rss" href={url('/rss.xml')}><Icon name="rss" size={18} />S’abonner au flux RSS</a>
+  </PageHero>
+
+  <section class="section-tight">
+    <div class="wrap">
+      <div class="filters" role="group" aria-label="Filtrer par catégorie">
+        <button type="button" class="chip" aria-pressed="true" data-filter="all">Toutes <span>{news.length}</span></button>
+        {used.map(([id, label]) => (
+          <button type="button" class="chip" aria-pressed="false" data-filter={id}>
+            {label} <span>{news.filter((n) => n.data.category === id).length}</span>
+          </button>
+        ))}
+      </div>
+
+      {news.length === 0 ? (
+        <p class="empty">Aucune actualité pour le moment. Les annonces apparaîtront ici.</p>
+      ) : (
+        <>
+          <div class="featured" data-item data-category={pinned.data.category}>
+            <NewsCard entry={pinned} size="big" seed={40} />
+          </div>
+          <div class="list">
+            {rest.map((n, i) => <div data-item data-category={n.data.category}><NewsCard entry={n} seed={41 + i} /></div>)}
+          </div>
+          <p class="empty" data-empty hidden>Aucune actualité dans cette catégorie pour l’instant.</p>
+        </>
+      )}
+    </div>
+  </section>
+</BaseLayout>
+
+<script>
+  const chips = document.querySelectorAll<HTMLButtonElement>('[data-filter]');
+  const items = document.querySelectorAll<HTMLElement>('[data-item]');
+  const empty = document.querySelector<HTMLElement>('[data-empty]');
+  function apply(cat: string) {
+    let shown = 0;
+    chips.forEach((c) => c.setAttribute('aria-pressed', String(c.dataset.filter === cat)));
+    items.forEach((it) => { const ok = cat === 'all' || it.dataset.category === cat; it.hidden = !ok; if (ok) shown++; });
+    if (empty) empty.hidden = shown > 0;
+    const u = new URL(location.href);
+    cat === 'all' ? u.searchParams.delete('categorie') : u.searchParams.set('categorie', cat);
+    history.replaceState(null, '', u);
+  }
+  chips.forEach((c) => c.addEventListener('click', () => apply(c.dataset.filter!)));
+  const initial = new URLSearchParams(location.search).get('categorie');
+  if (initial && [...chips].some((c) => c.dataset.filter === initial)) apply(initial);
+</script>
+
+<style>
+  .rss { display: inline-flex; align-items: center; gap: 8px; color: var(--or-clair); text-decoration: none; font-weight: 500; }
+  .rss:hover { text-decoration: underline; }
+  .filters { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 40px; }
+  .chip { display: inline-flex; align-items: center; gap: 8px; min-height: 40px; padding: 0 16px; border-radius: 99px; border: 1px solid var(--cendre); background: none; color: var(--parchemin-doux); cursor: pointer; }
+  .chip span { font-size: .8125rem; color: var(--brume); }
+  .chip:hover { border-color: var(--or); color: var(--parchemin); }
+  .chip[aria-pressed='true'] { background: var(--parchemin); color: var(--nuit); border-color: var(--parchemin); }
+  .chip[aria-pressed='true'] span { color: var(--suie-2); }
+  .featured { margin-bottom: 56px; }
+  .featured :global(.nc-link) { grid-template-columns: 1.4fr 1fr; align-items: center; gap: 40px; }
+  .list { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 300px), 1fr)); gap: 40px 32px; }
+  [data-item][hidden] { display: none; }
+  .empty { color: var(--brume); padding: 40px 0; }
+  @media (max-width: 800px) { .featured :global(.nc-link) { grid-template-columns: 1fr; gap: 16px; } }
+</style>

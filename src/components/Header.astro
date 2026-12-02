@@ -1,0 +1,136 @@
+---
+import Icon from './Icon.astro';
+import { mainNav, links } from '../config/site';
+import { brand } from '../config/images';
+import { url, asset } from '../lib/url';
+
+const current = Astro.url.pathname;
+const isActive = (href: string) => {
+  const full = url(href);
+  return href === '/' ? current === full : current.startsWith(full);
+};
+---
+<header class="hdr" data-header>
+  <div class="hdr-in wrap">
+    <a class="brand" href={url('/')} aria-label="MYRHAL, accueil">
+      <img class="brand-mark" src={asset(brand.logoTransparent)} width="44" height="44" alt="" />
+      <img class="brand-word" src={asset(brand.bannerTransparent)} width="126" height="40" alt="MYRHAL" />
+    </a>
+
+    <nav class="nav" aria-label="Navigation principale" id="main-nav">
+      <ul>
+        {mainNav.map((item) => (
+          <li>
+            <a href={url(item.href)} aria-current={isActive(item.href) ? 'page' : undefined} data-nav={item.href}>
+              {item.label}
+              {item.href === '/actualites/' && <span class="news-dot" data-news-dot hidden aria-label="(nouveau)"></span>}
+            </a>
+          </li>
+        ))}
+      </ul>
+      <div class="nav-mobile-extra">
+        <a class="btn btn-primary" href={url('/telechargement/')}><Icon name="download" />Launcher</a>
+        {links.discord && <a class="btn btn-discord" href={links.discord} target="_blank" rel="noopener"><Icon name="discord" />Discord</a>}
+      </div>
+    </nav>
+
+    <div class="hdr-actions">
+      <button class="icon-btn" type="button" data-search-open aria-label="Rechercher sur le site (Ctrl+K)">
+        <Icon name="search" />
+      </button>
+      {links.discord && (
+        <a class="icon-btn hide-sm" href={links.discord} target="_blank" rel="noopener" aria-label="Discord officiel">
+          <Icon name="discord" />
+        </a>
+      )}
+      <a class="btn btn-primary hdr-cta hide-sm" href={url('/telechargement/')}>Launcher</a>
+      <button class="icon-btn burger" type="button" aria-controls="main-nav" aria-expanded="false" data-burger aria-label="Ouvrir le menu">
+        <Icon name="menu" class="i-open" /><Icon name="close" class="i-close" />
+      </button>
+    </div>
+  </div>
+</header>
+
+<script>
+  const header = document.querySelector<HTMLElement>('[data-header]');
+  const burger = document.querySelector<HTMLButtonElement>('[data-burger]');
+  const onScroll = () => header?.classList.toggle('is-scrolled', scrollY > 12);
+  onScroll();
+  addEventListener('scroll', onScroll, { passive: true });
+
+  burger?.addEventListener('click', () => {
+    const open = burger.getAttribute('aria-expanded') !== 'true';
+    burger.setAttribute('aria-expanded', String(open));
+    burger.setAttribute('aria-label', open ? 'Fermer le menu' : 'Ouvrir le menu');
+    document.body.classList.toggle('nav-open', open);
+  });
+  addEventListener('keydown', (e) => {
+    if (e.key === 'Escape' && document.body.classList.contains('nav-open')) burger?.click();
+  });
+</script>
+
+<style>
+  .hdr {
+    position: sticky; top: 0; z-index: 50; height: var(--header-h);
+    transition: background .3s, border-color .3s, backdrop-filter .3s;
+    border-bottom: 1px solid transparent;
+  }
+  .hdr.is-scrolled, :global(body.nav-open) .hdr {
+    background: rgb(21 17 14 / .86); backdrop-filter: blur(12px);
+    border-bottom-color: rgb(58 47 38 / .7);
+  }
+  .hdr-in { height: 100%; display: flex; align-items: center; gap: 24px; }
+  .brand { display: flex; align-items: center; gap: 6px; flex: none; text-decoration: none; }
+  .brand-mark { width: 44px; height: 44px; }
+  .brand-word { height: 40px; width: auto; }
+  .nav { margin-left: auto; }
+  .nav ul { display: flex; gap: 4px; list-style: none; margin: 0; padding: 0; }
+  .nav ul a {
+    position: relative; display: block; padding: 10px 14px; text-decoration: none;
+    font-weight: 500; color: var(--parchemin-doux); transition: color .2s; white-space: nowrap;
+  }
+  .nav ul a:hover, .nav ul a[aria-current='page'] { color: var(--parchemin); }
+  .nav a[aria-current='page']::after {
+    content: ''; position: absolute; left: 50%; bottom: 2px; width: 6px; height: 6px;
+    transform: translateX(-50%) rotate(45deg); background: var(--or-clair);
+    box-shadow: 0 0 10px var(--or-clair);
+  }
+  .news-dot {
+    position: absolute; top: 8px; right: 4px; width: 7px; height: 7px; border-radius: 50%;
+    background: var(--givre); box-shadow: 0 0 8px var(--givre);
+  }
+  .nav-mobile-extra { display: none; }
+  .hdr-actions { display: flex; align-items: center; gap: 6px; }
+  .icon-btn {
+    display: grid; place-items: center; width: 44px; height: 44px; border-radius: 50%;
+    background: none; border: 1px solid transparent; color: var(--parchemin-doux); cursor: pointer;
+    transition: color .2s, border-color .2s;
+  }
+  .icon-btn:hover { color: var(--parchemin); border-color: var(--cendre); }
+  .hdr-cta { min-height: 40px; margin-left: 6px; }
+  .burger { display: none; }
+  .burger :global(.i-close) { display: none; }
+  :global(body.nav-open) .burger :global(.i-open) { display: none; }
+  :global(body.nav-open) .burger :global(.i-close) { display: block; }
+
+  @media (max-width: 960px) {
+    .burger { display: grid; }
+    .hide-sm { display: none; }
+    .nav {
+      position: absolute; top: 100%; left: 0; right: 0; height: 100dvh; background: var(--nuit);
+      border-top: 1px solid var(--cendre);
+      padding: 24px var(--gouttiere); display: flex; flex-direction: column; gap: 24px;
+      transform: translateY(-12px); opacity: 0; transition: transform .3s ease, opacity .3s ease, visibility .3s; visibility: hidden; overflow-y: auto;
+    }
+    :global(body.nav-open) .nav { transform: none; opacity: 1; visibility: visible; }
+    :global(body.nav-open) { overflow: hidden; }
+    .nav ul { flex-direction: column; }
+    .nav ul a { font-family: var(--f-titre); font-size: 1.5rem; padding: 12px 0; border-bottom: 1px solid var(--cendre); }
+    .nav a[aria-current='page']::after { left: auto; right: 4px; bottom: 50%; }
+    .news-dot { top: 18px; right: auto; left: auto; margin-left: 8px; position: relative; display: inline-block; vertical-align: middle; }
+    .nav-mobile-extra { display: flex; flex-wrap: wrap; gap: 12px; }
+    .nav-mobile-extra .btn { flex: 1 1 140px; }
+    .hdr-actions { margin-left: auto; }
+  }
+  @media (max-width: 340px) { .brand-word { display: none; } }
+</style>

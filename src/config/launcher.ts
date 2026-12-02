@@ -1,0 +1,48 @@
+/**
+ * ============================================================
+ *  LAUNCHER MYRHAL
+ *  Quand un launcher est prêt :
+ *   1. Mets le fichier en ligne (idéalement : une « Release » GitHub
+ *      du dépôt, onglet Releases → Draft a new release → glisser le fichier).
+ *   2. Colle le lien direct dans `url` et renseigne `version` / `size`.
+ *  Tant que `url` vaut `null`, le bouton affiche « Bientôt disponible »
+ *  et ne déclenche aucun téléchargement.
+ * ============================================================
+ */
+
+export interface LauncherBuild {
+  platform: 'windows' | 'linux';
+  label: string;
+  fileType: string;
+  url: string | null;
+  version: string | null;
+  /** Taille lisible, ex. « 84 Mo ». */
+  size: string | null;
+  requirements: string;
+}
+
+export const launcher = {
+  /** Version commune affichée en haut de la page (optionnel). */
+  version: '0.4.1' as string | null,
+  releaseNotesUrl: 'https://github.com/RoxyFr/myrhal-launcher/releases/tag/v0.4.1' as string | null,
+  builds: [
+    {
+      platform: 'windows',
+      label: 'Windows',
+      fileType: '.exe',
+      url: 'https://github.com/RoxyFr/myrhal-launcher/releases/download/v0.4.1/MYRHAL-Launcher-Setup-0.4.1.exe',
+      version: '0.4.1',
+      size: '120 Mo',
+      requirements: 'Windows 10 ou 11, 64 bits',
+    },
+    {
+      platform: 'linux',
+      label: 'Linux',
+      fileType: '.AppImage',
+      url: 'https://github.com/RoxyFr/myrhal-launcher/releases/download/v0.4.1/MYRHAL-Launcher-0.4.1.AppImage',
+      version: '0.4.1',
+      size: '124 Mo',
+      requirements: 'Distribution 64 bits récente',
+    },
+  ] satisfies LauncherBuild[],
+};

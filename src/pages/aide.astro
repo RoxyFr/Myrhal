@@ -1,0 +1,70 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PageHero from '../components/PageHero.astro';
+import Icon from '../components/Icon.astro';
+import { ticketReasons, ticketTips, guides } from '../data/help';
+import { links } from '../config/site';
+import { url } from '../lib/url';
+---
+<BaseLayout title="Centre d'aide" description="Besoin d'aide sur MYRHAL ? Tickets, guides, FAQ et contact du staff.">
+  <PageHero title="Centre d’aide" intro="Une question, un problème, un joueur à signaler ? Voici comment obtenir de l’aide." crumbs={[{ label: "Centre d'aide" }]}>
+    <button class="btn" type="button" data-search-open><Icon name="search" size={18} />Rechercher sur le site</button>
+  </PageHero>
+
+  <section class="section-tight">
+    <div class="wrap">
+      <div class="sec-head"><h2>Guides</h2></div>
+      <div class="guides">
+        {guides.map((g) => (
+          <a class:list={['guide', { 'is-soon': !g.ready }]} href={url(g.href)}>
+            <h3>{g.title}</h3>
+            <p>{g.text}</p>
+            {!g.ready && <span class="tag tag-temp">Bientôt</span>}
+          </a>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap tickets">
+      <div>
+        <div class="sec-head"><h2>Ouvrir un ticket</h2></div>
+        <p class="lead">Sur Discord, un ticket crée un salon privé visible uniquement par toi et le staff.</p>
+        <ol class="ticket-steps">
+          <li>Rejoins le Discord officiel.</li>
+          <li>Va dans le salon d’ouverture de tickets.</li>
+          <li>Choisis le motif qui correspond à ta demande.</li>
+        </ol>
+        {links.discord && <a class="btn btn-discord" href={links.discord} target="_blank" rel="noopener"><Icon name="discord" />Ouvrir le Discord</a>}
+        <h3 class="tips-title">Bonnes pratiques</h3>
+        <ul class="tips">{ticketTips.map((t) => <li>{t}</li>)}</ul>
+      </div>
+      <div>
+        <h3 class="reasons-title">Motifs disponibles</h3>
+        <ul class="reasons">
+          {ticketReasons.map((r) => <li><Icon name={r.icon} size={22} /><span>{r.title}</span></li>)}
+        </ul>
+      </div>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .guides { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr)); gap: 20px; }
+  .guide { display: grid; align-content: start; gap: 6px; padding: 24px; border: 1px solid var(--cendre); border-radius: var(--rayon-m); background: var(--suie); text-decoration: none; transition: border-color .2s; }
+  .guide:hover { border-color: var(--or); }
+  .guide p { margin: 0; color: var(--parchemin-doux); }
+  .guide .tag { justify-self: start; margin-top: 8px; }
+  .tickets { display: grid; grid-template-columns: 1.2fr 1fr; gap: clamp(32px, 6vw, 80px); align-items: start; }
+  .ticket-steps { padding-left: 1.3em; margin: 0 0 24px; color: var(--parchemin-doux); }
+  .ticket-steps li { margin: 6px 0; } .ticket-steps li::marker { color: var(--or); font-family: var(--f-titre); }
+  .tips-title, .reasons-title { margin-top: 36px; }
+  .reasons-title { margin-top: 0; }
+  .tips { padding-left: 1.2em; color: var(--parchemin-doux); }
+  .tips li { margin: 8px 0; } .tips li::marker { color: var(--or); }
+  .reasons { list-style: none; padding: 0; margin: 0; display: grid; gap: 10px; }
+  .reasons li { display: flex; align-items: center; gap: 14px; padding: 16px 18px; border: 1px solid var(--cendre); background: var(--suie); border-radius: var(--rayon-s); }
+  .reasons :global(svg) { color: var(--or-clair); }
+  @media (max-width: 860px) { .tickets { grid-template-columns: 1fr; } }
+</style>

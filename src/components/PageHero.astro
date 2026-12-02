@@ -1,0 +1,38 @@
+---
+/** En-tête des pages intérieures. */
+interface Props { title: string; intro?: string; crumbs?: { label: string; href?: string }[] }
+import { url } from '../lib/url';
+const { title, intro, crumbs = [] } = Astro.props;
+---
+<section class="ph">
+  <div class="ph-bg" aria-hidden="true"></div>
+  <div class="wrap ph-in">
+    {crumbs.length > 0 && (
+      <nav aria-label="Fil d'Ariane" class="crumbs">
+        <ol>
+          <li><a href={url('/')}>Accueil</a></li>
+          {crumbs.map((c) => <li>{c.href ? <a href={url(c.href)}>{c.label}</a> : <span aria-current="page">{c.label}</span>}</li>)}
+        </ol>
+      </nav>
+    )}
+    <h1 class="glow">{title}</h1>
+    {intro && <p class="lead">{intro}</p>}
+    <slot />
+  </div>
+</section>
+<style>
+  .ph { position: relative; padding: clamp(56px, 9vw, 112px) 0 clamp(40px, 6vw, 72px); overflow: hidden; border-bottom: 1px solid var(--cendre); }
+  .ph-bg {
+    position: absolute; inset: 0; z-index: -1;
+    background:
+      radial-gradient(60% 120% at 50% 0%, rgb(233 199 123 / .13), transparent 60%),
+      url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='56' height='56'%3E%3Cpath d='M28 8l14 8v16l-14 8-14-8V16z' fill='none' stroke='%23efe3c8' stroke-opacity='.045'/%3E%3C/svg%3E");
+    mask-image: linear-gradient(#000 40%, transparent);
+  }
+  .ph-in { max-width: 860px; }
+  .ph h1 { margin-bottom: .35em; }
+  .crumbs ol { display: flex; flex-wrap: wrap; gap: 6px; list-style: none; padding: 0; margin: 0 0 20px; font-size: .9375rem; color: var(--brume); }
+  .crumbs li + li::before { content: '/'; margin-right: 6px; color: var(--cendre); }
+  .crumbs a { color: var(--parchemin-doux); text-decoration: none; }
+  .crumbs a:hover { text-decoration: underline; }
+</style>

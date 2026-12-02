@@ -1,0 +1,79 @@
+---
+/** Fond animé de l'accueil : cubes isométriques flottants (écho du fond de la bannière) et braises. */
+---
+<canvas class="vault" data-vault aria-hidden="true"></canvas>
+<script>
+  const cv = document.querySelector<HTMLCanvasElement>('[data-vault]');
+  if (cv) {
+    const ctx = cv.getContext('2d')!;
+    const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+    let w = 0, h = 0, dpr = 1, mx = 0, my = 0, raf = 0, visible = true;
+    type P = { x: number; y: number; z: number; s: number; v: number; r: number; vr: number; ember: boolean; a: number };
+    let ps: P[] = [];
+
+    const make = (ember: boolean, y?: number): P => {
+      const z = Math.random();
+      return {
+        x: Math.random() * w, y: y ?? Math.random() * h, z,
+        s: ember ? 1 + Math.random() * 1.6 : 8 + z * 30,
+        v: (ember ? 0.25 + Math.random() * 0.5 : 0.05 + z * 0.18),
+        r: Math.random() * Math.PI, vr: (Math.random() - 0.5) * 0.002,
+        ember, a: ember ? 0.3 + Math.random() * 0.6 : 0.035 + z * 0.1,
+      };
+    };
+    const resize = () => {
+      dpr = Math.min(devicePixelRatio || 1, 2);
+      w = cv.clientWidth; h = cv.clientHeight;
+      cv.width = w * dpr; cv.height = h * dpr;
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      const n = Math.round(Math.min(70, (w * h) / 22000));
+      ps = [...Array(n)].map(() => make(false)).concat([...Array(Math.round(n * 0.8))].map(() => make(true)));
+    };
+    const cube = (p: P) => {
+      const s = p.s;
+      ctx.save();
+      ctx.translate(p.x + mx * p.z * 24, p.y + my * p.z * 16);
+      ctx.rotate(p.r * 0.15);
+      ctx.strokeStyle = `rgba(239,227,200,${p.a})`;
+      ctx.lineWidth = 1;
+      ctx.beginPath();
+      for (let i = 0; i < 6; i++) {
+        const a = Math.PI / 3 * i - Math.PI / 2;
+        const X = Math.cos(a) * s, Y = Math.sin(a) * s;
+        i ? ctx.lineTo(X, Y) : ctx.moveTo(X, Y);
+      }
+      ctx.closePath();
+      ctx.moveTo(0, 0); ctx.lineTo(0, s);
+      ctx.moveTo(0, 0); ctx.lineTo(Math.cos(-Math.PI / 6) * s, Math.sin(-Math.PI / 6) * s);
+      ctx.moveTo(0, 0); ctx.lineTo(Math.cos(Math.PI * 7 / 6) * s, Math.sin(Math.PI * 7 / 6) * s);
+      ctx.stroke();
+      ctx.restore();
+    };
+    const ember = (p: P) => {
+      ctx.fillStyle = `rgba(255,${190 + Math.random() * 40 | 0},120,${p.a})`;
+      ctx.beginPath(); ctx.arc(p.x + mx * 30, p.y + my * 20, p.s, 0, 7); ctx.fill();
+    };
+    const frame = () => {
+      ctx.clearRect(0, 0, w, h);
+      for (const p of ps) {
+        if (!reduce) {
+          p.y -= p.v; p.r += p.vr;
+          if (p.ember) { p.x += Math.sin(p.y / 40) * 0.3; p.a -= 0.0015; }
+          if (p.y < -40 || p.a <= 0) Object.assign(p, make(p.ember, h + 20));
+        }
+        p.ember ? ember(p) : cube(p);
+      }
+      if (!reduce && visible) raf = requestAnimationFrame(frame);
+    };
+    resize(); frame();
+    addEventListener('resize', () => { cancelAnimationFrame(raf); resize(); frame(); });
+    addEventListener('pointermove', (e) => { mx = e.clientX / innerWidth - 0.5; my = e.clientY / innerHeight - 0.5; }, { passive: true });
+    new IntersectionObserver(([e]) => {
+      visible = e.isIntersecting;
+      if (visible && !reduce) { cancelAnimationFrame(raf); raf = requestAnimationFrame(frame); }
+    }).observe(cv);
+  }
+</script>
+<style>
+  .vault { position: absolute; inset: 0; width: 100%; height: 100%; }
+</style>

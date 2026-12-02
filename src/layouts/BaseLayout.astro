@@ -1,0 +1,128 @@
+---
+import '@fontsource/cinzel/500.css';
+import '@fontsource/cinzel/600.css';
+import '@fontsource/cinzel/700.css';
+import '@fontsource/alegreya-sans/400.css';
+import '@fontsource/alegreya-sans/500.css';
+import '@fontsource/alegreya-sans/700.css';
+import '../styles/global.css';
+
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+import AnnouncementBar from '../components/AnnouncementBar.astro';
+import SearchModal from '../components/SearchModal.astro';
+import Ember from '../components/Ember.astro';
+import Ash from '../components/Ash.astro';
+import { getCollection } from 'astro:content';
+import { site, links, maintenance } from '../config/site';
+import { brand } from '../config/images';
+import { url, asset, isoDate } from '../lib/url';
+
+interface Props {
+  title?: string;
+  description?: string;
+  image?: string;
+  type?: 'website' | 'article';
+  /** Pour la page maintenance elle-même. */
+  bypassMaintenance?: boolean;
+  noindex?: boolean;
+  jsonLd?: Record<string, unknown>;
+}
+const { title, description = site.description, image = brand.ogImage, type = 'website', bypassMaintenance, noindex, jsonLd } = Astro.props;
+const fullTitle = title ? `${title} | MYRHAL` : site.title;
+const canonical = new URL(Astro.url.pathname, Astro.site).href;
+const ogImage = new URL(asset(image), Astro.site).href;
+
+const news = (await getCollection('news', ({ data }) => !data.draft)).sort((a, b) => +b.data.date - +a.data.date);
+const latestNews = news[0] ? isoDate(news[0].data.date) : '';
+const showMaintenance = maintenance.enabled && !bypassMaintenance;
+
+const orgLd = {
+  '@context': 'https://schema.org',
+  '@type': 'Organization',
+  name: 'MYRHAL',
+  url: new URL(url('/'), Astro.site).href,
+  logo: new URL(asset(brand.logo), Astro.site).href,
+  sameAs: [links.discord, links.youtube, links.tiktok].filter(Boolean),
+};
+---
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{fullTitle}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={canonical} />
+    {noindex && <meta name="robots" content="noindex" />}
+    <meta name="theme-color" content="#15110e" />
+    <link rel="icon" type="image/png" sizes="32x32" href={url('/favicon-32.png')} />
+    <link rel="icon" type="image/png" sizes="192x192" href={url('/favicon-192.png')} />
+    <link rel="apple-touch-icon" href={url('/apple-touch-icon.png')} />
+    <link rel="manifest" href={url('/manifest.webmanifest')} />
+    <link rel="alternate" type="application/rss+xml" title="Actualités MYRHAL" href={url('/rss.xml')} />
+    <link rel="sitemap" href={url('/sitemap-index.xml')} />
+
+    <meta property="og:type" content={type} />
+    <meta property="og:site_name" content="MYRHAL" />
+    <meta property="og:locale" content={site.locale} />
+    <meta property="og:title" content={fullTitle} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:image" content={ogImage} />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={fullTitle} />
+    <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content={ogImage} />
+    <script type="application/ld+json" set:html={JSON.stringify(orgLd)} />
+    {jsonLd && <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />}
+  </head>
+  <body data-latest-news={latestNews}>
+    <a class="skip-link" href="#contenu">Aller au contenu</a>
+    {showMaintenance ? (
+      <main id="contenu" class="maint">
+        <img src={asset(brand.bannerTransparent)} width="769" height="245" alt="MYRHAL" />
+        <h1>Maintenance en cours</h1>
+        <p class="lead">{maintenance.message}</p>
+        {links.discord && <a class="btn btn-discord" href={links.discord} target="_blank" rel="noopener">Suivre sur Discord</a>}
+      </main>
+    ) : (
+      <>
+        <AnnouncementBar />
+        <Header />
+        <main id="contenu">
+          <slot />
+        </main>
+        <Footer />
+        <SearchModal />
+        <Ember />
+        <Ash />
+      </>
+    )}
+
+    <script>
+      // Révélation discrète des blocs marqués .reveal
+      const els = document.querySelectorAll('.reveal');
+      if ('IntersectionObserver' in window) {
+        const io = new IntersectionObserver((entries) => {
+          for (const e of entries) if (e.isIntersecting) { e.target.classList.add('is-visible'); io.unobserve(e.target); }
+        }, { rootMargin: '0px 0px -8% 0px' });
+        els.forEach((el) => io.observe(el));
+      } else els.forEach((el) => el.classList.add('is-visible'));
+
+      // Pastille « nouvelle actualité » depuis la dernière visite de la page Actualités
+      const latest = document.body.dataset.latestNews;
+      const KEY = 'myrhal-news-seen';
+      try {
+        if (location.pathname.includes('/actualites')) localStorage.setItem(KEY, latest ?? '');
+        else if (latest && (localStorage.getItem(KEY) ?? '') < latest)
+          document.querySelectorAll<HTMLElement>('[data-news-dot]').forEach((d) => (d.hidden = false));
+      } catch {}
+    </script>
+  </body>
+</html>
+
+<style>
+  .maint { min-height: 100vh; display: grid; place-content: center; justify-items: center; text-align: center; gap: 12px; padding: 32px 16px; }
+  .maint img { width: min(520px, 90vw); height: auto; }
+</style>

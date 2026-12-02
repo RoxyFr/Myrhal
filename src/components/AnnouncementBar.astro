@@ -1,0 +1,45 @@
+---
+import Icon from './Icon.astro';
+import { announcement } from '../config/site';
+import { url, isExternal } from '../lib/url';
+const a = announcement;
+const href = a.linkHref ? url(a.linkHref) : null;
+---
+{a.enabled && (
+  <div class:list={['ann', `ann-${a.tone}`]} data-ann={a.id} hidden role="region" aria-label="Annonce">
+    <div class="ann-in wrap">
+      <Icon name="bell" size={18} />
+      <p>
+        {a.text}
+        {href && (
+          <a href={href} target={isExternal(href) ? '_blank' : undefined} rel={isExternal(href) ? 'noopener' : undefined}>{a.linkLabel}</a>
+        )}
+      </p>
+      <button type="button" data-ann-close aria-label="Fermer l'annonce"><Icon name="close" size={18} /></button>
+    </div>
+  </div>
+)}
+
+<script>
+  const bar = document.querySelector<HTMLElement>('[data-ann]');
+  if (bar) {
+    const key = 'myrhal-ann-closed';
+    let closed: string | null = null;
+    try { closed = localStorage.getItem(key); } catch {}
+    if (closed !== bar.dataset.ann) bar.hidden = false;
+    bar.querySelector('[data-ann-close]')?.addEventListener('click', () => {
+      bar.hidden = true;
+      try { localStorage.setItem(key, bar.dataset.ann ?? ''); } catch {}
+    });
+  }
+</script>
+
+<style>
+  .ann { background: linear-gradient(90deg, #2a2017, #3a2c1d 50%, #2a2017); border-bottom: 1px solid rgb(201 161 90 / .35); position: relative; z-index: 51; }
+  .ann-important { background: linear-gradient(90deg, #3a1714, #5a2420 50%, #3a1714); }
+  .ann-in { display: flex; align-items: center; gap: 12px; min-height: 44px; padding-block: 8px; color: var(--or-clair); }
+  .ann p { margin: 0; flex: 1; font-size: .9375rem; color: var(--parchemin); max-width: none; }
+  .ann a { color: var(--or-clair); font-weight: 600; margin-left: .5em; white-space: nowrap; }
+  .ann button { background: none; border: 0; color: var(--parchemin-doux); cursor: pointer; width: 36px; height: 36px; display: grid; place-items: center; flex: none; }
+  .ann button:hover { color: var(--parchemin); }
+</style>

@@ -1,0 +1,72 @@
+/**
+ * ============================================================
+ *  REGISTRE CENTRAL DES IMAGES
+ * ------------------------------------------------------------
+ *  Pour remplacer une image temporaire :
+ *   1. Dépose ton fichier dans  public/images/  (ex. public/images/ville.webp)
+ *   2. Dans l'entrée correspondante ci-dessous, remplace  src: null
+ *      par  src: 'images/ville.webp'  (chemin SANS slash au début).
+ *  Tant que `src` vaut `null`, une illustration de remplacement est
+ *  dessinée, avec le texte « À remplacer : … ».
+ *
+ *  `ratio` = proportions conseillées de la future image (largeur/hauteur).
+ *  `scene` = style de l'illustration temporaire.
+ * ============================================================
+ */
+
+export type Scene =
+  | 'world' | 'landscape' | 'city' | 'dungeon' | 'boss' | 'monster'
+  | 'equipment' | 'class' | 'npc' | 'event' | 'avatar' | 'guild' | 'quest';
+
+export interface ImageSlot {
+  src: string | null;
+  alt: string;
+  /** Description de l'image attendue (affichée tant qu'elle manque). */
+  label: string;
+  ratio: string;
+  scene: Scene;
+}
+
+/** Identité officielle — NE PAS remplacer par des images temporaires. */
+export const brand = {
+  /** Fichiers officiels non modifiés. */
+  logo: 'brand/original/logo.png',
+  banner: 'brand/original/banniere.png',
+  /** Copies détourées (fond transparent) générées par scripts/detourer.py. */
+  logoTransparent: 'brand/logo-transparent.png',
+  bannerTransparent: 'brand/banniere-transparente.png',
+  logoSize: { width: 400, height: 400 },
+  bannerSize: { width: 769, height: 245 },
+  /** Image de partage (Discord, réseaux). Idéal : 1200×630. */
+  ogImage: 'brand/original/banniere.png',
+};
+
+const slot = (scene: Scene, label: string, ratio = '16 / 9', alt = label): ImageSlot => ({
+  src: null, alt, label, ratio, scene,
+});
+
+export const images = {
+  // ---------- Accueil ----------
+  heroWorld: slot('world', 'Image de présentation du monde MYRHAL', '21 / 9'),
+  universe: slot('landscape', "Image d'un paysage de MYRHAL", '4 / 5'),
+  city: slot('city', "Capture d'écran d'une ville", '16 / 10'),
+  boss: slot('boss', "Illustration d'un boss", '4 / 5'),
+  monster1: slot('monster', "Image d'un monstre moddé", '1 / 1'),
+  monster2: slot('monster', "Image d'un deuxième monstre moddé", '1 / 1'),
+  monster3: slot('monster', "Image d'un troisième monstre moddé", '1 / 1'),
+  dungeon: slot('dungeon', "Capture d'écran d'un donjon", '16 / 9'),
+  legendaryGear: slot('equipment', "Image d'un équipement légendaire", '1 / 1'),
+  classArt: slot('class', "Illustration d'une classe", '3 / 4'),
+  npc: slot('npc', "Illustration d'un PNJ", '3 / 4'),
+  event: slot('event', "Capture d'écran d'un événement", '16 / 9'),
+  guild: slot('guild', "Capture d'écran d'une guilde ou d'une faction", '16 / 9'),
+  quest: slot('quest', "Capture d'écran d'une quête", '16 / 9'),
+
+  // ---------- Page « Le serveur » ----------
+  lore: slot('landscape', "Illustration de l'histoire de MYRHAL", '16 / 9'),
+  progression: slot('equipment', 'Capture du système de progression', '16 / 10'),
+  exploration: slot('landscape', "Capture d'écran d'exploration", '16 / 9'),
+
+  // ---------- Téléchargement ----------
+  launcherPreview: slot('world', "Capture d'écran du launcher MYRHAL", '16 / 10'),
+} satisfies Record<string, ImageSlot>;

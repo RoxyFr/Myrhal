@@ -1,0 +1,58 @@
+---
+/**
+ * Statistiques RÉELLES de la communauté, lues en direct sur l'API publique
+ * des invitations Discord (membres et membres en ligne).
+ * Si la requête échoue, le bloc reste masqué : aucun chiffre inventé.
+ */
+import { links } from '../config/site';
+interface Props { variant?: 'inline' | 'panel' }
+const { variant = 'inline' } = Astro.props;
+const code = links.discordInviteCode;
+---
+{code && (
+  <div class:list={['ds', `ds-${variant}`]} data-discord-stats={code} hidden aria-live="polite">
+    <div class="ds-item">
+      <span class="ds-num" data-ds="members">–</span>
+      <span class="ds-lbl">membres sur Discord</span>
+    </div>
+    <div class="ds-item">
+      <span class="ds-num ds-online"><span class="dot dot-live" aria-hidden="true"></span><span data-ds="online">–</span></span>
+      <span class="ds-lbl">en ligne maintenant</span>
+    </div>
+  </div>
+)}
+<script>
+  const fmt = new Intl.NumberFormat('fr-FR');
+  const boxes = document.querySelectorAll<HTMLElement>('[data-discord-stats]');
+  if (boxes.length) {
+    const code = boxes[0].dataset.discordStats;
+    const KEY = 'myrhal-ds-cache';
+    const apply = (d: { m: number; o: number }) => boxes.forEach((b) => {
+      b.querySelector('[data-ds="members"]')!.textContent = fmt.format(d.m);
+      b.querySelector('[data-ds="online"]')!.textContent = fmt.format(d.o);
+      b.hidden = false;
+    });
+    let cached: { m: number; o: number; t: number } | null = null;
+    try { cached = JSON.parse(sessionStorage.getItem(KEY) ?? 'null'); } catch {}
+    if (cached && Date.now() - cached.t < 60_000) apply(cached);
+    else fetch(`https://discord.com/api/v10/invites/${code}?with_counts=true`)
+      .then((r) => (r.ok ? r.json() : Promise.reject(r.status)))
+      .then((j) => {
+        const d = { m: j.approximate_member_count, o: j.approximate_presence_count, t: Date.now() };
+        if (typeof d.m !== 'number') return;
+        apply(d);
+        try { sessionStorage.setItem(KEY, JSON.stringify(d)); } catch {}
+      })
+      .catch(() => {});
+  }
+</script>
+<style>
+  .ds { display: flex; flex-wrap: wrap; gap: 12px 40px; }
+  .ds-item { display: grid; }
+  .ds-num { font-family: var(--f-titre); font-size: 2.25rem; font-weight: 600; line-height: 1.1; display: inline-flex; align-items: center; gap: 10px; }
+  .ds-online { color: var(--givre); }
+  .ds-online .dot { width: 10px; height: 10px; box-shadow: 0 0 10px currentColor; }
+  .ds-lbl { color: var(--parchemin-doux); font-size: .9375rem; }
+  .ds-inline { justify-content: center; }
+  .ds-inline .ds-item { text-align: center; justify-items: center; }
+</style>

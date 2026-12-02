@@ -1,0 +1,94 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PageHero from '../components/PageHero.astro';
+import Icon from '../components/Icon.astro';
+import { sections, sanctions, rulesIntro, rulesUpdated } from '../data/rules';
+import { links } from '../config/site';
+import { formatDate } from '../lib/url';
+let n = 0;
+---
+<BaseLayout title="Règlement" description="Règlement de la communauté MYRHAL : respect, contenu, triche, sanctions.">
+  <PageHero title="Règlement" intro={rulesIntro} crumbs={[{ label: 'Règlement' }]}>
+    <p class="upd">Dernière mise à jour : <time datetime={rulesUpdated}>{formatDate(new Date(rulesUpdated))}</time></p>
+  </PageHero>
+
+  <section class="section-tight">
+    <div class="wrap rules">
+      <nav class="rules-toc" aria-label="Sommaire du règlement">
+        <ul>
+          {sections.map((s) => <li><a href={`#${s.id}`}>{s.title}</a></li>)}
+          <li><a href="#sanctions">Sanctions</a></li>
+        </ul>
+        <button class="btn" type="button" onclick="window.print()">Imprimer</button>
+      </nav>
+
+      <div class="rules-main">
+        {sections.map((s) => (
+          <section id={s.id} class="rules-sec">
+            <h2>{s.title}</h2>
+            {s.note && <p class="muted">{s.note}</p>}
+            {s.rules.length ? (
+              <ol class="rule-list">
+                {s.rules.map((r) => { n++; return (
+                  <li id={`article-${n}`}>
+                    <a class="rule-num" href={`#article-${n}`} aria-label={`Lien vers l'article ${n}`}>{n}</a>
+                    <div><h3>{r.title}</h3><p>{r.text}</p></div>
+                  </li>
+                ); })}
+              </ol>
+            ) : (
+              <p class="pending"><Icon name="clock" size={18} />À venir.</p>
+            )}
+          </section>
+        ))}
+
+        <section id="sanctions" class="rules-sec">
+          <h2>Sanctions</h2>
+          <p>{sanctions.text}</p>
+          <ol class="scale" aria-label="Échelle des sanctions, de la plus légère à la plus lourde">
+            {sanctions.scale.map((s) => <li>{s}</li>)}
+          </ol>
+          <p class="muted">{sanctions.footer}</p>
+        </section>
+
+        <div class="contest frame frame-corners">
+          <Icon name="flag" size={24} />
+          <div>
+            <h2>Contester une sanction</h2>
+            <p>Ouvre un ticket sur Discord plutôt que d’en débattre publiquement.</p>
+            {links.discord && <a class="btn btn-discord" href={links.discord} target="_blank" rel="noopener">Ouvrir le Discord</a>}
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .upd { color: var(--brume); margin: 0; }
+  .rules { display: grid; grid-template-columns: 240px 1fr; gap: clamp(32px, 5vw, 72px); align-items: start; }
+  .rules-toc { position: sticky; top: calc(var(--header-h) + 24px); display: grid; gap: 20px; }
+  .rules-toc ul { list-style: none; padding: 0; margin: 0; }
+  .rules-toc a { display: block; padding: 10px 12px; border-left: 1px solid var(--cendre); text-decoration: none; color: var(--parchemin-doux); }
+  .rules-toc a:hover { color: var(--parchemin); border-left-color: var(--or); }
+  .rules-toc .btn { justify-self: start; min-height: 40px; }
+  .rules-sec { margin-bottom: 56px; }
+  .rules-sec h2 { font-size: var(--t-3); }
+  .rule-list { list-style: none; padding: 0; margin: 24px 0 0; display: grid; gap: 0; }
+  .rule-list li { display: grid; grid-template-columns: 52px 1fr; gap: 20px; padding: 20px 0; border-top: 1px solid var(--cendre); }
+  .rule-num { width: 40px; height: 40px; display: grid; place-items: center; font-family: var(--f-titre); color: var(--or-clair); border: 1px solid rgb(201 161 90 / .4); text-decoration: none; border-radius: 50%; }
+  .rule-list h3 { margin-bottom: .25em; }
+  .rule-list p { margin: 0; color: var(--parchemin-doux); }
+  .rule-list li:target { background: linear-gradient(90deg, rgb(201 161 90 / .12), transparent); }
+  .pending { display: flex; align-items: center; gap: 8px; color: var(--brume); }
+  .scale { list-style: none; padding: 0; margin: 24px 0; display: grid; grid-template-columns: repeat(4, 1fr); gap: 4px; counter-reset: s; }
+  .scale li { counter-increment: s; padding: 16px 14px 14px; font-weight: 500; background: var(--suie); border-top: 3px solid; }
+  .scale li:nth-child(1) { border-color: #c9a15a; } .scale li:nth-child(2) { border-color: #c97b4a; }
+  .scale li:nth-child(3) { border-color: #b3523e; } .scale li:nth-child(4) { border-color: #8e2b25; }
+  .scale li::before { content: counter(s); display: block; font-family: var(--f-titre); color: var(--brume); font-size: .875rem; }
+  .contest { display: flex; gap: 20px; padding: 28px; color: var(--or-clair); }
+  .contest h2 { font-size: var(--t-2); color: var(--parchemin); }
+  .contest p { color: var(--parchemin-doux); }
+  @media (max-width: 860px) { .rules { grid-template-columns: 1fr; } .rules-toc { position: static; } .scale { grid-template-columns: 1fr 1fr; } }
+  @media print { :global(.hdr), :global(.ftr), :global(.ann), .rules-toc, .contest { display: none !important; } :global(body) { background: #fff; color: #000; } .rule-list p, .muted { color: #222 !important; } }
+</style>

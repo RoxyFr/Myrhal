@@ -1,0 +1,178 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PageHero from '../components/PageHero.astro';
+import ImageSlot from '../components/ImageSlot.astro';
+import Icon from '../components/Icon.astro';
+import TempNote from '../components/TempNote.astro';
+import { brand, images } from '../config/images';
+import { links } from '../config/site';
+import { pitch, systems, statusLabels, roadmap, roadmapStateLabels, lore, classes, races } from '../data/project';
+import { url, asset } from '../lib/url';
+
+/**
+ * Sections de la page. Pour modifier un texte : change-le ici
+ * ou dans src/data/project.ts. `provisoire: true` = étiquette « Texte provisoire ».
+ */
+const pillars = [
+  { title: 'Un mod original', text: 'Le serveur repose sur un mod personnalisé, développé spécialement pour MYRHAL, plutôt que sur un assemblage de plugins.', provisoire: false },
+  { title: 'Un vrai jeu de rôle', text: 'Objectif annoncé : une expérience de jeu de rôle complète et cohérente, inspirée des RPG et des MMORPG.', provisoire: false },
+  { title: 'Construit avec la communauté', text: 'Suggestions, signalements de bugs et retours des bêta-testeurs sont recueillis sur le Discord tout au long du développement.', provisoire: false },
+];
+---
+<BaseLayout title="Le serveur" description="Présentation de MYRHAL : univers médiéval-fantastique, mod original, systèmes MMORPG en conception et feuille de route.">
+  <PageHero title="Le serveur" intro={pitch.short} crumbs={[{ label: 'Le serveur' }]} />
+
+  <!-- Bannière officielle, en format d'origine -->
+  <section class="section-tight">
+    <div class="wrap official">
+      <img src={asset(brand.banner)} width={brand.bannerSize.width} height={brand.bannerSize.height} alt="Bannière officielle MYRHAL" />
+    </div>
+  </section>
+
+  <nav class="wrap toc" aria-label="Sommaire de la page">
+    <a href="#histoire">Histoire</a><a href="#univers">Univers</a><a href="#particularites">Particularités</a>
+    <a href="#gameplay">Gameplay</a><a href="#progression">Progression</a><a href="#feuille-de-route">Feuille de route</a>
+  </nav>
+
+  <!-- HISTOIRE -->
+  <section class="section" id="histoire">
+    <div class="wrap split">
+      <div class="reveal">
+        <div class="sec-head"><h2>L’histoire de MYRHAL</h2></div>
+        {lore.revealed && lore.chapters.length ? (
+          lore.chapters.map((c) => <><h3>{c.title}</h3><p>{c.text}</p></>)
+        ) : (
+          <>
+            <p class="lead">{lore.teaser}</p>
+            <p class="muted">Les chapitres de l’histoire s’ajouteront ici à mesure qu’ils seront révélés.</p>
+          </>
+        )}
+      </div>
+      <div class="reveal"><ImageSlot {...images.lore} /></div>
+    </div>
+  </section>
+
+  <!-- UNIVERS -->
+  <section class="section band" id="univers">
+    <div class="wrap">
+      <div class="sec-head reveal"><h2>Son univers</h2></div>
+      <div class="universe reveal">
+        <ImageSlot {...images.heroWorld} />
+        <div class="universe-text frame frame-corners">
+          <p>Un monde <strong>médiéval-fantastique</strong>, inspiré des RPG et des MMORPG. Paysages, villes, donjons et créatures seront présentés ici au fil des révélations de l’équipe.</p>
+          <a class="btn btn-gold" href={url('/galerie/')}>Voir la galerie</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PARTICULARITÉS -->
+  <section class="section" id="particularites">
+    <div class="wrap">
+      <div class="sec-head reveal"><h2>Ses particularités</h2></div>
+      <ol class="pillars reveal">
+        {pillars.map((p) => (
+          <li>
+            <h3>{p.title}</h3>
+            <p>{p.text}</p>
+            {p.provisoire && <TempNote />}
+          </li>
+        ))}
+      </ol>
+    </div>
+  </section>
+
+  <!-- GAMEPLAY / MÉCANIQUES -->
+  <section class="section band" id="gameplay">
+    <div class="wrap">
+      <div class="sec-head reveal">
+        <h2>Gameplay et mécaniques MMORPG</h2>
+        <p>{pitch.disclaimer}</p>
+      </div>
+      <div class="mech reveal">
+        {systems.map((s) => (
+          <article class="mech-item">
+            <Icon name={s.icon} size={28} />
+            <h3>{s.name}</h3>
+            <p>{s.text}</p>
+            <span class="tag">{statusLabels[s.status]}</span>
+          </article>
+        ))}
+      </div>
+      <p class="mech-note reveal"><TempNote text="Descriptions provisoires" /> Les détails de chaque système seront publiés par l’équipe.</p>
+    </div>
+  </section>
+
+  <!-- PROGRESSION -->
+  <section class="section" id="progression">
+    <div class="wrap split reverse">
+      <div class="reveal"><ImageSlot {...images.progression} /></div>
+      <div class="reveal">
+        <div class="sec-head"><h2>Système de progression</h2></div>
+        <p class="lead">Classes, compétences et équipement formeront la progression de ton personnage.</p>
+        <p class="muted">Le fonctionnement détaillé (niveaux, arbres de compétences, raretés…) sera présenté quand il sera officialisé.</p>
+        <TempNote />
+        {(classes.length > 0 || races.length > 0) && (
+          <ul>{classes.map((c) => <li>{c.name}</li>)}</ul>
+        )}
+      </div>
+    </div>
+  </section>
+
+  <!-- ROADMAP -->
+  <section class="section band" id="feuille-de-route">
+    <div class="wrap-narrow">
+      <div class="sec-head reveal"><h2>Feuille de route</h2><p>Aucune date n’est fixée pour le moment.</p></div>
+      <ol class="timeline reveal">
+        {roadmap.map((r) => (
+          <li class:list={[`is-${r.state}`]}>
+            <span class="tl-mark" aria-hidden="true"></span>
+            <div>
+              <h3>{r.step} <span class:list={['tag', { 'tag-frost': r.state === 'en-cours' }]}>{roadmapStateLabels[r.state]}</span></h3>
+              <p>{r.text}</p>
+            </div>
+          </li>
+        ))}
+      </ol>
+      {links.discord && <a class="btn btn-discord" href={links.discord} target="_blank" rel="noopener"><Icon name="discord" />Suivre le développement sur Discord</a>}
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .official { display: grid; place-items: center; }
+  .official img { width: min(769px, 100%); height: auto; border-radius: var(--rayon-m); box-shadow: 0 20px 60px rgb(0 0 0 / .5), 0 0 0 1px var(--cendre); }
+  .toc { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; margin-top: 8px; }
+  .toc a { padding: 8px 14px; border: 1px solid var(--cendre); border-radius: 99px; text-decoration: none; color: var(--parchemin-doux); font-size: .9375rem; }
+  .toc a:hover { color: var(--parchemin); border-color: var(--or); }
+  .split { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(32px, 6vw, 80px); align-items: center; }
+  .band { background: rgb(31 25 21 / .55); border-block: 1px solid rgb(58 47 38 / .6); }
+  .universe { position: relative; }
+  .universe-text { position: absolute; right: 24px; bottom: 24px; max-width: 420px; padding: 24px 28px; background: rgb(21 17 14 / .9); backdrop-filter: blur(6px); }
+  .pillars { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: repeat(3, 1fr); gap: 40px; counter-reset: p; }
+  .pillars li { counter-increment: p; border-top: 1px solid var(--or); padding-top: 20px; }
+  .pillars li::before { content: counter(p, upper-roman); font-family: var(--f-titre); color: var(--or-clair); font-size: 1.25rem; display: block; margin-bottom: 8px; }
+  .pillars p { color: var(--parchemin-doux); }
+  .mech { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1px; background: var(--cendre); border: 1px solid var(--cendre); }
+  .mech-item { background: var(--nuit); padding: 28px 24px; display: grid; align-content: start; gap: 8px; }
+  .mech-item :global(svg) { color: var(--or-clair); }
+  .mech-item h3 { margin: 8px 0 0; }
+  .mech-item p { color: var(--parchemin-doux); font-size: 1rem; margin: 0; }
+  .mech-item .tag { justify-self: start; margin-top: 6px; }
+  .mech-note { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; color: var(--brume); margin-top: 20px; }
+  .timeline { list-style: none; padding: 0; margin: 0 0 36px; display: grid; gap: 0; }
+  .timeline li { display: grid; grid-template-columns: 28px 1fr; gap: 20px; position: relative; padding-bottom: 28px; }
+  .timeline li:not(:last-child)::before { content: ''; position: absolute; left: 13px; top: 24px; bottom: 0; width: 1px; background: var(--cendre); }
+  .tl-mark { width: 14px; height: 14px; margin: 8px 7px; transform: rotate(45deg); border: 1px solid var(--cendre); background: var(--nuit); }
+  .is-en-cours .tl-mark { border-color: var(--givre); background: var(--givre); box-shadow: 0 0 14px var(--givre); }
+  .timeline h3 { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; }
+  .timeline p { color: var(--parchemin-doux); }
+  @media (max-width: 900px) {
+    .split { grid-template-columns: 1fr; }
+    .split.reverse > :first-child { order: 2; }
+    .pillars { grid-template-columns: 1fr; gap: 28px; }
+    .mech { grid-template-columns: 1fr 1fr; }
+    .universe-text { position: static; max-width: none; margin-top: 16px; }
+  }
+  @media (max-width: 520px) { .mech { grid-template-columns: 1fr; } }
+</style>

@@ -1,0 +1,33 @@
+---
+import ImageSlot from './ImageSlot.astro';
+import { url, newsCategories, formatDate, isoDate } from '../lib/url';
+import type { CollectionEntry } from 'astro:content';
+import type { Scene } from '../config/images';
+interface Props { entry: CollectionEntry<'news'>; size?: 'big' | 'small'; seed?: number }
+const { entry, size = 'small', seed = 1 } = Astro.props;
+const d = entry.data;
+---
+<article class:list={['nc', `nc-${size}`]} data-category={d.category}>
+  <a href={url(`/actualites/${entry.id}/`)} class="nc-link">
+    <ImageSlot src={d.image ?? null} label={`Image de l'actualité « ${d.title} »`} scene={d.imageScene as Scene} ratio={size === 'big' ? '16 / 9' : '16 / 10'} compact={size === 'small'} seed={seed} />
+    <div class="nc-body">
+      <p class="nc-meta">
+        <span class="tag tag-gold">{newsCategories[d.category]}</span>
+        <time datetime={isoDate(d.date)}>{formatDate(d.date)}</time>
+      </p>
+      <h3>{d.title}</h3>
+      <p class="nc-ex">{d.excerpt}</p>
+    </div>
+  </a>
+</article>
+<style>
+  .nc-link { display: grid; gap: 16px; text-decoration: none; height: 100%; }
+  .nc :global(.slot) { transition: filter .3s; }
+  .nc-link:hover :global(.slot) { filter: brightness(1.15); }
+  .nc-link:hover h3 { color: var(--or-clair); }
+  .nc-meta { display: flex; align-items: center; flex-wrap: wrap; gap: 12px; margin: 0 0 8px; font-size: .9375rem; color: var(--brume); }
+  .nc h3 { transition: color .2s; margin-bottom: .35em; }
+  .nc-big h3 { font-size: var(--t-3); }
+  .nc-ex { color: var(--parchemin-doux); margin: 0; }
+  .nc-small .nc-ex { display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
+</style>

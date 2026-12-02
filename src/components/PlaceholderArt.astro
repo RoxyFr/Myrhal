@@ -1,0 +1,177 @@
+---
+/**
+ * Illustration de remplacement dessinée en SVG (aucune image externe).
+ * Utilisée tant qu'une vraie image n'a pas été fournie.
+ */
+import type { Scene } from '../config/images';
+interface Props { scene: Scene; seed?: number }
+const { scene, seed = 1 } = Astro.props;
+
+const uid = `pa${Math.random().toString(36).slice(2, 8)}`;
+let s = seed * 9301 + scene.length * 49297;
+const rnd = () => ((s = (s * 9301 + 49297) % 233280) / 233280);
+
+function ridge(base: number, amp: number, steps = 9) {
+  let d = `M0 300 L0 ${base}`;
+  for (let i = 1; i <= steps; i++) {
+    const x = (400 / steps) * i;
+    const y = base - rnd() * amp;
+    const px = x - 400 / steps / 2;
+    d += ` L${px.toFixed(0)} ${(y - amp * 0.35).toFixed(0)} L${x.toFixed(0)} ${(y).toFixed(0)}`;
+  }
+  return d + ' L400 300 Z';
+}
+
+const cold = ['dungeon', 'monster', 'boss'].includes(scene);
+const skyTop = cold ? '#0f1416' : '#1a1410';
+const skyBot = scene === 'boss' ? '#3a1714' : cold ? '#1d2a2e' : '#3b2c1f';
+const moonX = 80 + rnd() * 240;
+const far = ridge(190, 60);
+const mid = ridge(225, 45);
+const near = ridge(262, 28, 7);
+const stars = Array.from({ length: 26 }, () => [rnd() * 400, rnd() * 150, rnd() * 1.2 + 0.3]);
+const windows = Array.from({ length: 14 }, () => [110 + rnd() * 180, 150 + rnd() * 80]);
+const sparks = Array.from({ length: 40 }, () => [rnd() * 400, 40 + rnd() * 160, rnd() * 1.8 + 0.4]);
+---
+<svg viewBox="0 0 400 300" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" class="pa">
+  <defs>
+    <linearGradient id={`${uid}s`} x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color={skyTop} />
+      <stop offset="1" stop-color={skyBot} />
+    </linearGradient>
+    <radialGradient id={`${uid}g`}>
+      <stop offset="0" stop-color={scene === 'boss' ? '#ff8a5c' : '#f6e7c4'} stop-opacity=".55" />
+      <stop offset="1" stop-color={scene === 'boss' ? '#ff8a5c' : '#f6e7c4'} stop-opacity="0" />
+    </radialGradient>
+    <linearGradient id={`${uid}f`} x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#15110e" stop-opacity="0" />
+      <stop offset="1" stop-color="#15110e" stop-opacity=".95" />
+    </linearGradient>
+    <pattern id={`${uid}c`} width="34" height="34" patternUnits="userSpaceOnUse">
+      <path d="M17 4l9 5v10l-9 5-9-5V9z" fill="none" stroke="#efe3c8" stroke-opacity=".05" />
+    </pattern>
+  </defs>
+
+  <rect width="400" height="300" fill={`url(#${uid}s)`} />
+  {stars.map(([x, y, r]) => <circle cx={x} cy={y} r={r} fill="#efe3c8" opacity=".5" />)}
+  <circle cx={moonX} cy="70" r="90" fill={`url(#${uid}g)`} />
+  <circle cx={moonX} cy="70" r="16" fill="#f3e6c8" opacity={cold ? 0.5 : 0.85} />
+
+  <path d={far} fill="#2a211a" opacity=".85" />
+
+  {scene === 'world' && (
+    <g>
+      <path d={mid} fill="#211a15" />
+      <path d="M120 160 Q200 120 280 160 L250 200 Q200 230 150 200 Z" fill="#191410" />
+      <path d="M178 150 v-44 l8-10 8 10 v44 M200 150 v-62 l9-12 9 12 v62 M224 150 v-36 l7-8 7 8 v36" fill="#120e0b" stroke="#e9c77b" stroke-opacity=".35" />
+      <circle cx="209" cy="104" r="2.5" fill="#ffd98a" />
+      <path d="M150 200 l10 30 M250 200 l-12 26 M200 228 l0 22" stroke="#191410" stroke-width="4" />
+    </g>
+  )}
+  {scene === 'landscape' && (
+    <g>
+      <path d={mid} fill="#221b15" />
+      {Array.from({ length: 12 }, (_, i) => {
+        const x = i * 36 + rnd() * 10; const h = 30 + rnd() * 26;
+        return <path d={`M${x} 262 l9 -${h} l9 ${h} z`} fill="#16120e" />;
+      })}
+    </g>
+  )}
+  {scene === 'city' && (
+    <g>
+      <path d={mid} fill="#211a15" />
+      <path d="M90 250 V170 h20 v-14 h10 v14 h30 v-40 l14-20 14 20 v40 h26 v-60 l18-26 18 26 v60 h26 v-30 l12-16 12 16 v30 h22 V250 Z" fill="#120e0b" />
+      {windows.map(([x, y]) => <rect x={x} y={y} width="3" height="5" fill="#ffcf7a" opacity=".8" />)}
+    </g>
+  )}
+  {scene === 'dungeon' && (
+    <g>
+      <rect width="400" height="300" fill="#0f0c0a" opacity=".55" />
+      <path d="M110 300 V150 Q200 40 290 150 V300 Z" fill="#070605" stroke="#3a2f26" stroke-width="10" />
+      <path d="M150 300 l20 -40 h60 l20 40" fill="#14100d" />
+      {[95, 305].map((x) => (
+        <g>
+          <rect x={x - 3} y="150" width="6" height="22" fill="#3a2f26" />
+          <circle cx={x} cy="145" r="22" fill={`url(#${uid}g)`} />
+          <path d={`M${x} 134 q6 8 0 14 q-6 -6 0 -14`} fill="#ffb35c" />
+        </g>
+      ))}
+      <circle cx="185" cy="190" r="2" fill="#8fb8c9" /><circle cx="215" cy="190" r="2" fill="#8fb8c9" />
+    </g>
+  )}
+  {scene === 'boss' && (
+    <g>
+      <path d={mid} fill="#1e1512" />
+      <path d="M200 70 C150 70 128 110 124 150 L80 130 L112 176 C100 210 96 250 92 300 H308 C304 250 300 210 288 176 L320 130 L276 150 C272 110 250 70 200 70 Z" fill="#0b0807" />
+      <path d="M150 92 L118 40 L168 82 M250 92 L282 40 L232 82" fill="#0b0807" stroke="#0b0807" stroke-width="6" />
+      <path d="M172 128 l18 6 -18 4z M228 128 l-18 6 18 4z" fill="#ff7a4a" />
+      <circle cx="181" cy="134" r="18" fill={`url(#${uid}g)`} /><circle cx="219" cy="134" r="18" fill={`url(#${uid}g)`} />
+    </g>
+  )}
+  {scene === 'monster' && (
+    <g>
+      <path d={mid} fill="#1a2022" />
+      <path d="M110 262 C120 200 150 170 200 170 C240 170 270 190 290 230 L320 262 Z" fill="#0b0d0e" />
+      <path d="M160 180 l-16 -30 26 24 M236 178 l18 -28 -6 32" fill="#0b0d0e" />
+      <circle cx="184" cy="200" r="3.5" fill="#8fe0c9" /><circle cx="214" cy="200" r="3.5" fill="#8fe0c9" />
+    </g>
+  )}
+  {scene === 'equipment' && (
+    <g>
+      <path d={mid} fill="#211a15" />
+      <circle cx="200" cy="140" r="80" fill={`url(#${uid}g)`} />
+      <path d="M196 40 h8 l4 12 v118 h-16 V52 z" fill="#d9cdb2" opacity=".9" />
+      <path d="M200 46 v124" stroke="#fff" stroke-opacity=".5" />
+      <rect x="168" y="168" width="64" height="9" rx="2" fill="#c9a15a" />
+      <rect x="195" y="177" width="10" height="34" fill="#5a4330" />
+      <circle cx="200" cy="216" r="7" fill="#c9a15a" />
+      <path d="M140 262 q60 -40 120 0z" fill="#16120e" />
+    </g>
+  )}
+  {(scene === 'class' || scene === 'npc') && (
+    <g>
+      <path d={mid} fill="#211a15" />
+      <path d="M200 92 c-22 0 -34 20 -34 40 c0 8 2 14 6 18 L150 270 h100 L228 150 c4 -4 6 -10 6 -18 c0 -20 -12 -40 -34 -40 z" fill="#0f0c0a" />
+      {scene === 'class' ? (
+        <g><path d="M262 80 V270" stroke="#3a2f26" stroke-width="5" /><circle cx="262" cy="78" r="9" fill="#8fb8c9" /><circle cx="262" cy="78" r="34" fill={`url(#${uid}g)`} /></g>
+      ) : (
+        <g><path d="M150 190 v24" stroke="#3a2f26" stroke-width="2" /><rect x="142" y="214" width="16" height="20" rx="3" fill="#ffcf7a" /><circle cx="150" cy="224" r="40" fill={`url(#${uid}g)`} /></g>
+      )}
+    </g>
+  )}
+  {(scene === 'event' || scene === 'guild') && (
+    <g>
+      <path d={mid} fill="#211a15" />
+      {[110, 200, 290].map((x, i) => (
+        <g>
+          <path d={`M${x} 262 V${100 + i % 2 * 20}`} stroke="#3a2f26" stroke-width="4" />
+          <path d={`M${x} ${104 + i % 2 * 20} h44 v70 l-22 -14 -22 14 z`} fill={['#6b2a24', '#c9a15a', '#2f4a56'][i]} opacity=".9" />
+        </g>
+      ))}
+      {scene === 'event' && sparks.map(([x, y, r]) => <circle cx={x} cy={y} r={r} fill="#ffd98a" opacity=".7" />)}
+    </g>
+  )}
+  {scene === 'quest' && (
+    <g>
+      <path d={mid} fill="#211a15" />
+      <rect x="130" y="110" width="140" height="110" rx="6" fill="#c7b89b" opacity=".9" />
+      <path d="M150 140 h100 M150 160 h80 M150 180 h90" stroke="#3a2f26" stroke-width="3" />
+      <circle cx="262" cy="214" r="26" fill="#15110e" stroke="#c9a15a" stroke-width="3" />
+      <path d="M262 196 l6 18 -6 18 -6 -18z" fill="#e9c77b" />
+    </g>
+  )}
+  {scene === 'avatar' && (
+    <g>
+      <rect x="130" y="70" width="140" height="140" fill="#2a221c" stroke="#3a2f26" stroke-width="4" />
+      <rect x="160" y="130" width="22" height="16" fill="#efe3c8" opacity=".7" /><rect x="218" y="130" width="22" height="16" fill="#efe3c8" opacity=".7" />
+      <rect x="180" y="170" width="40" height="10" fill="#15110e" />
+    </g>
+  )}
+
+  <path d={near} fill="#120e0b" />
+  <rect width="400" height="300" fill={`url(#${uid}c)`} />
+  <rect y="150" width="400" height="150" fill={`url(#${uid}f)`} />
+</svg>
+<style>
+  .pa { width: 100%; height: 100%; }
+</style>

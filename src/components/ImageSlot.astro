@@ -1,0 +1,68 @@
+---
+/**
+ * Emplacement d'image. Affiche la vraie image si `src` est renseigné
+ * (dans src/config/images.ts ou les fichiers de données), sinon une
+ * illustration de remplacement avec la mention « À remplacer ».
+ */
+import PlaceholderArt from './PlaceholderArt.astro';
+import { asset } from '../lib/url';
+import type { Scene } from '../config/images';
+
+interface Props {
+  src?: string | null;
+  alt?: string;
+  label: string;
+  ratio?: string;
+  scene?: Scene;
+  seed?: number;
+  class?: string;
+  eager?: boolean;
+  /** Masque la mention « À remplacer » (ex. petites vignettes). */
+  compact?: boolean;
+  /** Ajoute data-lightbox pour l'affichage en grand. */
+  zoomable?: boolean;
+}
+const { src, alt, label, ratio = '16 / 9', scene = 'landscape', seed = 1, class: cls, eager, compact, zoomable } = Astro.props;
+---
+<figure
+  class:list={['slot', cls, { 'is-placeholder': !src }]}
+  style={`aspect-ratio:${ratio}`}
+  data-lightbox={zoomable ? '' : undefined}
+  data-title={zoomable ? label : undefined}
+  data-scene={zoomable && !src ? scene : undefined}
+>
+  {src ? (
+    <img src={asset(src)} alt={alt ?? label} loading={eager ? 'eager' : 'lazy'} decoding="async" />
+  ) : (
+    <>
+      <PlaceholderArt scene={scene} seed={seed} />
+      {!compact && (
+        <figcaption class="slot-label">
+          <span class="slot-kicker">À remplacer</span>
+          <span>{label}</span>
+        </figcaption>
+      )}
+      <span class="sr-only">Image temporaire : {label}</span>
+    </>
+  )}
+</figure>
+
+<style>
+  .slot {
+    position: relative; margin: 0; overflow: hidden; width: 100%;
+    background: var(--suie); border-radius: var(--rayon-s);
+  }
+  .slot img { width: 100%; height: 100%; object-fit: cover; }
+  .slot :global(svg.pa) { position: absolute; inset: 0; }
+  .slot-label {
+    position: absolute; left: 12px; bottom: 12px; right: 12px;
+    display: flex; flex-direction: column; gap: 2px; align-items: flex-start;
+    font-size: .8125rem; line-height: 1.3; color: var(--parchemin-doux);
+  }
+  .slot-label span:last-child {
+    background: rgb(21 17 14 / .78); padding: 4px 8px; border: 1px dashed rgb(199 184 155 / .35);
+    border-radius: var(--rayon-s); max-width: 100%;
+  }
+  .slot-kicker { font-size: .6875rem; color: var(--or); padding-left: 2px; letter-spacing: .04em; }
+  [data-lightbox] { cursor: zoom-in; }
+</style>

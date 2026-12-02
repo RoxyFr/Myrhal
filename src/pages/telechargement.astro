@@ -1,0 +1,117 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PageHero from '../components/PageHero.astro';
+import ImageSlot from '../components/ImageSlot.astro';
+import Icon from '../components/Icon.astro';
+import { launcher } from '../config/launcher';
+import { links } from '../config/site';
+import { images } from '../config/images';
+import { url } from '../lib/url';
+const anyReady = launcher.builds.some((b) => b.url);
+---
+<BaseLayout title="Télécharger le launcher" description="Téléchargement du launcher officiel MYRHAL pour Windows et Linux.">
+  <PageHero title="Le launcher MYRHAL" intro="Le launcher installe le mod MYRHAL et te connecte au serveur, sans configuration manuelle." crumbs={[{ label: 'Téléchargement' }]}>
+    {!anyReady && <p class="soon-banner"><span class="dot dot-live" aria-hidden="true"></span>Le launcher sera bientôt disponible.</p>}
+    {launcher.version && <p class="tag tag-gold">Version {launcher.version}</p>}
+  </PageHero>
+
+  <section class="section">
+    <div class="wrap dl">
+      <div class="dl-cards">
+        {launcher.builds.map((b) => (
+          <article class:list={['dl-card', { 'is-ready': !!b.url }]} data-platform={b.platform}>
+            <span class="rec tag tag-frost" hidden data-rec>Recommandé pour ton appareil</span>
+            <Icon name={b.platform} size={44} />
+            <h2>{b.label}</h2>
+            <p class="muted">Fichier {b.fileType}<br />{b.requirements}</p>
+            {b.url ? (
+              <a class="btn btn-primary dl-btn" href={b.url} download>
+                <Icon name="download" />Télécharger pour {b.label} ({b.fileType})
+              </a>
+            ) : (
+              <button class="btn btn-primary dl-btn" type="button" aria-disabled="true" data-soon={b.label}>
+                <Icon name="download" />Télécharger pour {b.label} ({b.fileType})
+              </button>
+            )}
+            <p class="dl-meta">
+              {b.url ? <>{[b.version && `Version ${b.version}`, b.size].filter(Boolean).join(", ")}</> : 'Bientôt disponible'}
+            </p>
+          </article>
+        ))}
+      </div>
+      <p class="dl-msg" role="status" aria-live="polite" data-soon-msg></p>
+      <p class="dl-legal">En téléchargeant le launcher, tu acceptes les <a href={url('/conditions/')}>conditions d’utilisation</a>. Le mod et ses ressources sont réservés au serveur officiel MYRHAL.</p>
+
+      <div class="dl-side">
+        <ImageSlot {...images.launcherPreview} />
+      </div>
+    </div>
+  </section>
+
+  <section class="section band">
+    <div class="wrap">
+      <div class="sec-head"><h2>Installation</h2></div>
+      <ol class="steps">
+        <li><span class="n">1</span><h3>Télécharger</h3><p>Choisis la version de ton système ci-dessus.</p></li>
+        <li><span class="n">2</span><h3>Installer et lancer</h3><p><strong>Windows :</strong> lance l’installateur. Si Windows affiche « Windows a protégé votre ordinateur », clique sur « Informations complémentaires » puis « Exécuter quand même ». <strong>Linux :</strong> rends le fichier .AppImage exécutable (clic droit › Propriétés › Autoriser l’exécution).</p></li>
+        <li><span class="n">3</span><h3>Jouer</h3><p>Connecte-toi avec le compte Microsoft qui possède Minecraft Java Edition, puis clique sur « Jouer » : le launcher installe Minecraft, Java et les mods tout seul, et se met à jour automatiquement.</p></li>
+      </ol>
+      <p class="note"><span class="tag tag-temp">Provisoire</span> Le serveur est encore en développement : son ouverture sera annoncée sur Discord.</p>
+    </div>
+  </section>
+
+  <section class="section-tight">
+    <div class="wrap-narrow center">
+      <h2>Suivre les nouveautés</h2>
+      <p class="muted">L’ouverture du serveur et les nouvelles versions sont annoncées sur Discord et dans les actualités.</p>
+      <div class="btn-row center-row">
+        {links.discord && <a class="btn btn-discord" href={links.discord} target="_blank" rel="noopener"><Icon name="discord" />Rejoindre le Discord</a>}
+        <a class="btn" href={url('/actualites/')}>Voir les actualités</a>
+      </div>
+    </div>
+  </section>
+</BaseLayout>
+
+<script>
+  // Mise en avant de la version adaptée au système du visiteur
+  const ua = navigator.userAgent.toLowerCase();
+  const os = ua.includes('windows') ? 'windows' : ua.includes('linux') && !ua.includes('android') ? 'linux' : null;
+  if (os) document.querySelector<HTMLElement>(`[data-platform="${os}"] [data-rec]`)?.removeAttribute('hidden');
+
+  // Aucun téléchargement tant que le launcher n'existe pas : message à la place
+  const msg = document.querySelector<HTMLElement>('[data-soon-msg]')!;
+  document.querySelectorAll<HTMLButtonElement>('[data-soon]').forEach((b) =>
+    b.addEventListener('click', () => {
+      msg.textContent = `Le launcher ${b.dataset.soon} n’est pas encore disponible. Sa sortie sera annoncée sur Discord et dans les actualités.`;
+      msg.classList.remove('flash'); void msg.offsetWidth; msg.classList.add('flash');
+    }),
+  );
+</script>
+
+<style>
+  .soon-banner { display: inline-flex; align-items: center; gap: 10px; color: var(--or-clair); font-weight: 500; margin: 0; }
+  .dl { display: grid; grid-template-columns: 1.2fr 1fr; gap: 40px; align-items: start; }
+  .dl-cards { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+  .dl-card { position: relative; display: grid; justify-items: start; gap: 6px; padding: 32px 28px 24px; border: 1px solid var(--cendre); background: linear-gradient(160deg, var(--suie-2), var(--suie)); border-radius: var(--rayon-m); }
+  .dl-card > :global(svg) { color: var(--or-clair); margin-bottom: 8px; }
+  .dl-card h2 { font-size: var(--t-3); margin: 0; }
+  .dl-card .muted { font-size: .9375rem; }
+  .rec { position: absolute; top: 14px; right: 14px; }
+  .dl-btn { width: 100%; margin-top: 12px; font-size: .9375rem; padding: 0 1em; }
+  .dl-meta { margin: 6px 0 0; font-size: .875rem; color: var(--brume); }
+  .dl-msg { grid-column: 1; margin: 0; min-height: 1.6em; color: var(--or-clair); }
+  .dl-legal { grid-column: 1; margin: 0; font-size: .875rem; color: var(--brume); }
+  .dl-legal a { color: var(--or-clair); }
+  .dl-msg.flash { animation: flash .6s ease; }
+  @keyframes flash { from { opacity: 0; transform: translateY(-4px); } }
+  .dl-side { grid-column: 2; grid-row: 1 / span 3; }
+  .band { background: rgb(31 25 21 / .55); border-block: 1px solid rgb(58 47 38 / .6); }
+  .steps { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: repeat(3, 1fr); gap: 32px; }
+  .steps .n { display: grid; place-items: center; width: 44px; height: 44px; border: 1px solid var(--or); color: var(--or-clair); font-family: var(--f-titre); font-size: 1.25rem; border-radius: 50%; margin-bottom: 14px; }
+  .steps p { color: var(--parchemin-doux); }
+  .note { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; color: var(--brume); margin-top: 24px; }
+  .center { text-align: center; } .center p { margin-inline: auto; }
+  .center-row { justify-content: center; margin-top: 20px; }
+  @media (max-width: 960px) { .dl { grid-template-columns: 1fr; } .dl-side, .dl-msg, .dl-legal { grid-column: auto; grid-row: auto; } }
+  @media (max-width: 640px) { .dl-cards, .steps { grid-template-columns: 1fr; } }
+</style>
