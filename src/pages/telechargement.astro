@@ -9,7 +9,7 @@ import { images } from '../config/images';
 import { url } from '../lib/url';
 const anyReady = launcher.builds.some((b) => b.url);
 ---
-<BaseLayout title="Télécharger le launcher" description="Téléchargement du launcher officiel MYRHAL pour Windows et Linux.">
+<BaseLayout title="Télécharger le launcher" description="Téléchargement du launcher officiel MYRHAL pour Windows et Linux, bientôt sur macOS.">
   <PageHero title="Le launcher MYRHAL" intro="Le launcher installe le mod MYRHAL et te connecte au serveur, sans configuration manuelle." crumbs={[{ label: 'Téléchargement' }]}>
     {!anyReady && <p class="soon-banner"><span class="dot dot-live" aria-hidden="true"></span>Le launcher sera bientôt disponible.</p>}
     {launcher.version && <p class="tag tag-gold">Version {launcher.version}</p>}
@@ -25,12 +25,12 @@ const anyReady = launcher.builds.some((b) => b.url);
             <h2>{b.label}</h2>
             <p class="muted">Fichier {b.fileType}<br />{b.requirements}</p>
             {b.url ? (
-              <a class="btn btn-primary dl-btn" href={b.url} download>
-                <Icon name="download" />Télécharger pour {b.label} ({b.fileType})
+              <a class="btn btn-primary dl-btn" href={b.url} download aria-label={`Télécharger pour ${b.label} (${b.fileType})`}>
+                <Icon name="download" />Télécharger ({b.fileType})
               </a>
             ) : (
-              <button class="btn btn-primary dl-btn" type="button" aria-disabled="true" data-soon={b.label}>
-                <Icon name="download" />Télécharger pour {b.label} ({b.fileType})
+              <button class="btn btn-primary dl-btn" type="button" aria-disabled="true" data-soon={b.label} aria-label={`Télécharger pour ${b.label} (${b.fileType})`}>
+                <Icon name="download" />Télécharger ({b.fileType})
               </button>
             )}
             <p class="dl-meta">
@@ -75,7 +75,7 @@ const anyReady = launcher.builds.some((b) => b.url);
 <script>
   // Mise en avant de la version adaptée au système du visiteur
   const ua = navigator.userAgent.toLowerCase();
-  const os = ua.includes('windows') ? 'windows' : ua.includes('linux') && !ua.includes('android') ? 'linux' : null;
+  const os = ua.includes('windows') ? 'windows' : /macintosh|mac os x/.test(ua) && !/iphone|ipad/.test(ua) ? 'macos' : ua.includes('linux') && !ua.includes('android') ? 'linux' : null;
   if (os) document.querySelector<HTMLElement>(`[data-platform="${os}"] [data-rec]`)?.removeAttribute('hidden');
 
   // Aucun téléchargement tant que le launcher n'existe pas : message à la place
@@ -90,8 +90,8 @@ const anyReady = launcher.builds.some((b) => b.url);
 
 <style>
   .soon-banner { display: inline-flex; align-items: center; gap: 10px; color: var(--or-clair); font-weight: 500; margin: 0; }
-  .dl { display: grid; grid-template-columns: 1.2fr 1fr; gap: 40px; align-items: start; }
-  .dl-cards { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+  .dl { display: grid; grid-template-columns: 1fr; gap: 24px; }
+  .dl-cards { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
   .dl-card { position: relative; display: grid; justify-items: start; gap: 6px; padding: 32px 28px 24px; border: 1px solid var(--cendre); background: linear-gradient(160deg, var(--suie-2), var(--suie)); border-radius: var(--rayon-m); }
   .dl-card > :global(svg) { color: var(--or-clair); margin-bottom: 8px; }
   .dl-card h2 { font-size: var(--t-3); margin: 0; }
@@ -99,12 +99,12 @@ const anyReady = launcher.builds.some((b) => b.url);
   .rec { position: absolute; top: 14px; right: 14px; }
   .dl-btn { width: 100%; margin-top: 12px; font-size: .9375rem; padding: 0 1em; }
   .dl-meta { margin: 6px 0 0; font-size: .875rem; color: var(--brume); }
-  .dl-msg { grid-column: 1; margin: 0; min-height: 1.6em; color: var(--or-clair); }
-  .dl-legal { grid-column: 1; margin: 0; font-size: .875rem; color: var(--brume); }
+  .dl-msg { margin: 0; min-height: 1.6em; color: var(--or-clair); }
+  .dl-legal { margin: 0; font-size: .875rem; color: var(--brume); }
   .dl-legal a { color: var(--or-clair); }
   .dl-msg.flash { animation: flash .6s ease; }
   @keyframes flash { from { opacity: 0; transform: translateY(-4px); } }
-  .dl-side { grid-column: 2; grid-row: 1 / span 3; }
+  .dl-side { width: min(760px, 100%); margin: 24px auto 0; }
   .band { background: rgb(31 25 21 / .55); border-block: 1px solid rgb(58 47 38 / .6); }
   .steps { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: repeat(3, 1fr); gap: 32px; }
   .steps .n { display: grid; place-items: center; width: 44px; height: 44px; border: 1px solid var(--or); color: var(--or-clair); font-family: var(--f-titre); font-size: 1.25rem; border-radius: 50%; margin-bottom: 14px; }
@@ -112,6 +112,8 @@ const anyReady = launcher.builds.some((b) => b.url);
   .note { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; color: var(--brume); margin-top: 24px; }
   .center { text-align: center; } .center p { margin-inline: auto; }
   .center-row { justify-content: center; margin-top: 20px; }
-  @media (max-width: 960px) { .dl { grid-template-columns: 1fr; } .dl-side, .dl-msg, .dl-legal { grid-column: auto; grid-row: auto; } }
+  @media (max-width: 960px) { .dl-cards { grid-template-columns: 1fr 1fr; } }
   @media (max-width: 640px) { .dl-cards, .steps { grid-template-columns: 1fr; } }
+  .dl-card:not(.is-ready) { border-style: dashed; }
+  .dl-card:not(.is-ready) > :global(svg) { color: var(--brume); }
 </style>

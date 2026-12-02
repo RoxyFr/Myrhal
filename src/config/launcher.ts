@@ -11,7 +11,7 @@
  */
 
 export interface LauncherBuild {
-  platform: 'windows' | 'linux';
+  platform: 'windows' | 'linux' | 'macos';
   label: string;
   fileType: string;
   url: string | null;
@@ -43,6 +43,15 @@ export const launcher = {
       version: '0.5.0',
       size: '124 Mo',
       requirements: 'Distribution 64 bits récente',
+    },
+    {
+      platform: 'macos',
+      label: 'macOS',
+      fileType: '.dmg',
+      url: null,
+      version: null,
+      size: null,
+      requirements: 'Mac récent (Intel ou Apple Silicon)',
     },
   ] satisfies LauncherBuild[],
 };
