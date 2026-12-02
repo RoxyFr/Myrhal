@@ -19,9 +19,9 @@ export const faq = [
     id: 'jouer',
     title: 'Jouer',
     items: [
-      { q: 'Comment rejoindre le serveur ?', a: 'Via le launcher officiel MYRHAL, qui installe automatiquement le mod. Il est disponible pour Windows et Linux sur la <a href="{base}telechargement/">page Téléchargement</a>.' },
+      { q: 'Comment rejoindre le serveur ?', a: 'Via le launcher officiel MYRHAL, qui installe automatiquement le mod. Il est disponible pour Windows, macOS et Linux sur la <a href="{base}telechargement/">page Téléchargement</a>.' },
       { q: 'Quelle version de Minecraft faut-il ?', a: 'MYRHAL tourne en Minecraft 26.3 avec Fabric. Le launcher officiel installe tout automatiquement : rien à configurer. L’adresse et les modalités d’accès seront communiquées sur Discord au moment de l’ouverture.' },
-      { q: 'Le launcher est-il disponible sur Mac ?', a: 'Pas encore : le launcher existe pour Windows (.exe) et Linux (.AppImage). Une version macOS est prévue, sa sortie sera annoncée sur Discord et sur la <a href="{base}telechargement/">page Téléchargement</a>.' },
+      { q: 'Le launcher est-il disponible sur Mac ?', a: 'Pas encore : le launcher existe pour Windows (.exe), macOS (.dmg) et Linux (.AppImage). Une version macOS est prévue, sa sortie sera annoncée sur Discord et sur la <a href="{base}telechargement/">page Téléchargement</a>.' },
     ],
   },
   {

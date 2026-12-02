@@ -16,7 +16,7 @@ export const GET: APIRoute = async () => {
   const entries = [
     { type: 'Page', title: 'Accueil', href: url('/'), text: pitch.long },
     { type: 'Page', title: 'Le serveur', href: url('/serveur/'), text: `${pitch.long} ${systems.map((s) => `${s.name} ${s.text}`).join(' ')} ${roadmap.map((r) => r.step).join(' ')}` },
-    { type: 'Page', title: 'Télécharger le launcher', href: url('/telechargement/'), text: 'Launcher officiel MYRHAL pour Windows (.exe) et Linux (.AppImage). Installation mod téléchargement.' },
+    { type: 'Page', title: 'Télécharger le launcher', href: url('/telechargement/'), text: 'Launcher officiel MYRHAL pour Windows (.exe), macOS (.dmg) et Linux (.AppImage). Installation mod téléchargement.' },
     { type: 'Page', title: 'Galerie', href: url('/galerie/'), text: 'Captures d’écran et illustrations : paysages, villes, donjons, créatures, boss, équipements, événements.' },
     { type: 'Page', title: 'L’équipe', href: url('/equipe/'), text: `Staff, fondateur, modérateurs, développeurs. Recrutement : ${recruitment.positions.map((p) => p.title).join(', ')}. ${recruitment.howTo}` },
     { type: 'Page', title: 'Centre d’aide', href: url('/aide/'), text: `Tickets, support, contact du staff. ${ticketReasons.map((r) => r.title).join(', ')}` },
