@@ -93,8 +93,8 @@ Vraies captures du jeu. Clique sur une image pour ouvrir la galerie du site.
 </table>
 
 > [!TIP]
-> **🎬 Aperçu exclusif :** une vidéo en avant-première est cachée sur le [site](https://roxyfr.github.io/Myrhal/).
-> Depuis un ordinateur, tape **R I C K** au clavier sur n'importe quelle page pour la débloquer.
+> **🤫 Message secret :** l'équipe a caché un message vidéo sur le [site](https://roxyfr.github.io/Myrhal/), réservé aux curieux.
+> Depuis un ordinateur, tape **R I C K** au clavier sur n'importe quelle page pour le découvrir.
 
 ## 📥 Jouer
 
