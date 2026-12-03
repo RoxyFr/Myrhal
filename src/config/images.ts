@@ -47,17 +47,17 @@ const slot = (scene: Scene, label: string, ratio = '16 / 9', alt = label): Image
 
 export const images = {
   // ---------- Accueil ----------
-  heroWorld: slot('world', 'Image de présentation du monde MYRHAL', '21 / 9'),
-  universe: slot('landscape', "Image d'un paysage de MYRHAL", '4 / 5'),
-  city: slot('city', "Capture d'écran d'une ville", '16 / 10'),
-  boss: slot('boss', 'Illustration du Capitaine des bandits', '4 / 5'),
-  boss2: slot('boss', 'Illustration du Sorcier de braise', '4 / 5'),
-  boss3: slot('boss', 'Illustration du Doyen des géants', '4 / 5'),
-  monster1: slot('monster', 'Image des bandits', '1 / 1'),
-  monster2: slot('monster', 'Image des géants des cavernes', '1 / 1'),
-  monster3: slot('monster', 'Image de la faune sauvage', '1 / 1'),
-  dungeon: slot('dungeon', 'Capture de la Forteresse ensevelie', '16 / 9'),
-  dungeon2: slot('dungeon', 'Capture des Cavernes des géants', '16 / 9'),
+  heroWorld: { ...slot('world', 'Image de présentation du monde MYRHAL', '21 / 9'), src: 'images/site/monde.webp' },
+  universe: { ...slot('landscape', "Image d'un paysage de MYRHAL", '4 / 5'), src: 'images/site/univers.webp' },
+  city: { ...slot('city', "Capture d'écran d'une ville", '16 / 10'), src: 'images/site/ville.webp' },
+  boss: { ...slot('boss', 'Illustration du Capitaine des bandits', '4 / 5'), src: 'images/site/capitaine.webp' },
+  boss2: { ...slot('boss', 'Illustration du Sorcier de braise', '4 / 5'), src: 'images/site/sorcier.webp' },
+  boss3: { ...slot('boss', 'Illustration du Doyen des géants', '4 / 5'), src: 'images/site/doyen.webp' },
+  monster1: { ...slot('monster', 'Image des bandits', '1 / 1'), src: 'images/site/bandits.webp' },
+  monster2: { ...slot('monster', 'Image des géants des cavernes', '1 / 1'), src: 'images/site/geants.webp' },
+  monster3: { ...slot('monster', 'Image de la faune sauvage', '1 / 1'), src: 'images/site/faune.webp' },
+  dungeon: { ...slot('dungeon', 'Capture de la Forteresse ensevelie', '16 / 9'), src: 'images/site/forteresse.webp' },
+  dungeon2: { ...slot('dungeon', 'Capture des Cavernes des géants', '16 / 9'), src: 'images/site/cavernes.webp' },
   legendaryGear: slot('equipment', "Image d'un équipement légendaire", '1 / 1'),
   classArt: slot('class', "Illustration d'une classe", '3 / 4'),
   npc: slot('npc', "Illustration d'un PNJ", '3 / 4'),
@@ -66,7 +66,7 @@ export const images = {
   quest: slot('quest', "Capture d'écran d'une quête", '16 / 9'),
 
   // ---------- Page « Le serveur » ----------
-  lore: slot('landscape', "Illustration de l'histoire de MYRHAL", '16 / 9'),
+  lore: { ...slot('landscape', "Illustration de l'histoire de MYRHAL", '16 / 9'), src: 'images/site/histoire.webp' },
   progression: slot('equipment', 'Capture du système de progression', '16 / 10'),
   exploration: slot('landscape', "Capture d'écran d'exploration", '16 / 9'),
 

@@ -3,6 +3,7 @@ title: Le développement du mod est en cours
 date: 2026-11-25
 category: developpement
 excerpt: MYRHAL repose sur un mod personnalisé. Classes, compétences, équipement, artisanat, quêtes, donjons, économie et exploration sont en conception.
+image: images/news/developpement.webp
 imageScene: equipment
 ---
 

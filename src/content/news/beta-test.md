@@ -3,6 +3,7 @@ title: Une phase de bêta-test avant l'ouverture
 date: 2026-11-25
 category: annonce
 excerpt: Des bêta-testeurs sélectionnés testeront le mod avant l'ouverture publique. Les modalités d'inscription seront annoncées sur Discord.
+image: images/news/beta-test.webp
 imageScene: dungeon
 ---
 

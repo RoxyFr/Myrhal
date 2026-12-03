@@ -3,6 +3,7 @@ title: Le site officiel de MYRHAL est en ligne
 date: 2026-12-02
 category: annonce
 excerpt: Actualités, présentation du projet, règlement, FAQ et bientôt le launcher. Le site officiel accompagnera MYRHAL jusqu'à son ouverture, et après.
+image: images/news/site-en-ligne.webp
 imageScene: world
 pinned: true
 ---
