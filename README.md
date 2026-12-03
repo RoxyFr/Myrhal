@@ -38,8 +38,7 @@
   <a href="#-le-jeu"><b>Le jeu</b></a> &nbsp;·&nbsp;
   <a href="#️-galerie"><b>Galerie</b></a> &nbsp;·&nbsp;
   <a href="#-jouer"><b>Jouer</b></a> &nbsp;·&nbsp;
-  <a href="#-le-site"><b>Le site</b></a> &nbsp;·&nbsp;
-  <a href="#️-modifier-le-site"><b>Modifier le site</b></a>
+  <a href="#-le-site"><b>Le site</b></a>
 </p>
 
 ---
@@ -114,73 +113,10 @@ Vraies captures du jeu. Clique sur une image pour ouvrir la galerie du site.
 | 👥 Équipe, ❓ FAQ, 📜 Règlement | Avec recherche sur tout le site (`Ctrl+K`) |
 | ⚖️ Conditions, Mentions légales | Propriété du mod et du launcher, éditeur, hébergeur, contact |
 
-Site **100 % statique** : [Astro](https://astro.build) 7, TypeScript, CSS maison, hébergé sur GitHub Pages.
-Responsive, accessible au clavier, sans cookie ni mesure d'audience.
-
-## ⚙️ Modifier le site
-
-<details>
-<summary><b>Lancer le site en local</b></summary>
-<br>
-
-Prérequis : [Node.js](https://nodejs.org) 22.22 ou plus récent et Git.
-
-```bash
-git clone https://github.com/RoxyFr/Myrhal.git
-cd Myrhal
-npm install
-npm run dev
-```
-
-Puis ouvre <http://localhost:4321/Myrhal/>. `npm test` construit le site et vérifie tous les liens et images.
-</details>
-
-<details>
-<summary><b>Où modifier quoi</b></summary>
-<br>
-
-| Je veux… | Fichier |
-|---|---|
-| Liens Discord, YouTube, TikTok, adresse du serveur, bandeau, maintenance | `src/config/site.ts` |
-| Remplacer une image | `src/config/images.ts` (+ fichier dans `public/images/`) |
-| Mettre à jour le launcher | `src/config/launcher.ts` |
-| Contenu du jeu (armes, sorts, boss, donjons, métiers, lieux) | `src/data/game.ts` |
-| Présentation, systèmes, feuille de route | `src/data/project.ts` |
-| Galerie | `src/data/gallery.ts` |
-| FAQ, règlement, conditions, équipe, aide | `src/data/faq.ts`, `rules.ts`, `legal.ts`, `staff.ts`, `help.ts` |
-| Mentions légales | `src/pages/mentions-legales.astro` |
-| Couleurs et polices | `src/styles/global.css` |
-</details>
-
-<details>
-<summary><b>Ajouter une actualité</b></summary>
-<br>
-
-Copie `src/content/news/_MODELE.md.txt` en `src/content/news/mon-article.md` et remplis l'en-tête :
-
-```markdown
----
-title: Titre de l'actualité
-date: 2026-12-31
-category: annonce   # annonce | developpement | evenement | communaute | mise-a-jour | recrutement
-excerpt: Résumé affiché dans la liste.
-image: images/news/mon-image.webp   # optionnel
-pinned: false
----
-
-Texte en **Markdown**.
-```
-</details>
-
-<details>
-<summary><b>Logo, bannière et déploiement</b></summary>
-<br>
-
-Les fichiers officiels sont dans `public/brand/original/`. Les versions à fond transparent se régénèrent avec `python3 scripts/detourer.py`.
-
-Chaque envoi sur `main` lance `.github/workflows/deploy.yml` : construction, vérification des liens, puis mise en ligne sur GitHub Pages.
-Pour un nom de domaine : **Settings › Pages › Custom domain**, puis `SITE` et `BASE` dans `astro.config.mjs`.
-</details>
+> [!IMPORTANT]
+> **Tous droits réservés.** Le code, les textes, les images, le logo et le nom MYRHAL appartiennent à l'équipe MYRHAL.
+> Les copier, les réutiliser ou les redistribuer sans autorisation est interdit.
+> Voir les [conditions d'utilisation](https://roxyfr.github.io/Myrhal/conditions/).
 
 ---
 
