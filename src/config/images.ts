@@ -67,7 +67,7 @@ export const images = {
 
   // ---------- Page « Le serveur » ----------
   lore: { ...slot('landscape', "Illustration de l'histoire de MYRHAL", '16 / 9'), src: 'images/site/histoire.webp' },
-  progression: { ...slot('equipment', 'Le Panneau du Destin', '16 / 9'), src: 'images/site/panneau-destin.webp' },
+  progression: { ...slot('equipment', 'Le Panneau du Destin', '1245 / 719'), src: 'images/site/panneau-destin.webp' },
   exploration: slot('landscape', "Capture d'écran d'exploration", '16 / 9'),
 
   // ---------- Téléchargement ----------
