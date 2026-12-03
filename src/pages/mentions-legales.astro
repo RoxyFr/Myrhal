@@ -1,0 +1,53 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PageHero from '../components/PageHero.astro';
+import { links } from '../config/site';
+import { url } from '../lib/url';
+
+const contacts = ['moi.0495', 'roxy.ytb.fr'];
+---
+<BaseLayout title="Mentions légales" description="Mentions légales du site officiel de MYRHAL : éditeur, hébergeur et contact.">
+  <PageHero title="Mentions légales" intro="Informations prévues par la loi n° 2004-575 du 21 juin 2004 pour la confiance dans l’économie numérique (LCEN)." crumbs={[{ label: 'Mentions légales' }]} />
+
+  <section class="section-tight">
+    <div class="wrap ml">
+      <section>
+        <h2>Éditeur du site</h2>
+        <p>Site édité à titre non professionnel par l’équipe du projet MYRHAL (OrroDator, fondateur, et RoxyFr, co-fondateur).</p>
+        <p>Directeur de la publication : RoxyFr.</p>
+      </section>
+
+      <section>
+        <h2>Contact</h2>
+        <p>Par message privé sur Discord :</p>
+        <ul>{contacts.map((c) => <li><strong>{c}</strong></li>)}</ul>
+        {links.discord && <p>Ou sur le <a href={links.discord} target="_blank" rel="noopener">Discord officiel de MYRHAL</a>.</p>}
+      </section>
+
+      <section>
+        <h2>Hébergeur</h2>
+        <p>GitHub, Inc. (service GitHub Pages)<br />88 Colin P. Kelly Jr. Street, San Francisco, CA 94107, États-Unis<br /><a href="https://github.com" target="_blank" rel="noopener">github.com</a></p>
+      </section>
+
+      <section>
+        <h2>Propriété intellectuelle</h2>
+        <p>Les contenus du site et de MYRHAL sont protégés. Voir les <a href={url('/conditions/')}>conditions d’utilisation</a>.</p>
+        <p>MYRHAL n’est pas affilié à Mojang Studios ni à Microsoft. Minecraft est une marque de Mojang Studios.</p>
+      </section>
+
+      <section>
+        <h2>Données personnelles et cookies</h2>
+        <p>Le site ne dépose aucun cookie, ne contient aucun outil de mesure d’audience et ne collecte aucune donnée personnelle.</p>
+        <p>Quelques préférences (bandeau refermé, dernière actualité vue) sont enregistrées uniquement dans ton navigateur. Le nombre de membres du Discord est lu sur l’API publique de Discord, qui reçoit alors ton adresse IP comme pour toute visite d’un site.</p>
+      </section>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .ml { max-width: 760px; display: grid; gap: 36px; }
+  .ml h2 { font-size: 1.35rem; margin: 0 0 10px; }
+  .ml p, .ml li { color: var(--brume); }
+  .ml p { margin: 0 0 8px; }
+  .ml ul { margin: 0 0 8px; padding-left: 20px; }
+</style>

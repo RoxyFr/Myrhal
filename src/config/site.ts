@@ -93,6 +93,7 @@ export const footerNav = [
       { label: 'Launcher', href: '/telechargement/' },
       { label: 'Règlement', href: '/reglement/' },
       { label: "Conditions d'utilisation", href: '/conditions/' },
+      { label: 'Mentions légales', href: '/mentions-legales/' },
       { label: 'FAQ', href: '/faq/' },
     ],
   },

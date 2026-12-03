@@ -42,6 +42,7 @@ dans un fichier dédié, sans toucher à la mise en page.
   message « bientôt disponible » tant que les fichiers n'existent pas.
 - **FAQ** interactive (catégories, questions dépliables, filtre instantané, données structurées Google).
 - **Conditions d'utilisation** : propriété intellectuelle du mod et du launcher, usages interdits, sanctions.
+- **Mentions légales** : éditeur, contact, hébergeur, données personnelles (`src/pages/mentions-legales.astro`).
 - **Règlement** avec sommaire, ancres par article, échelle des sanctions, version imprimable.
 - **Équipe** par rôle avec avatars (image perso ou tête Minecraft automatique) et bloc recrutement.
 - **Centre d'aide**, **recherche sur tout le site** (`Ctrl+K` ou `/`), **bandeau d'annonce** refermable,
