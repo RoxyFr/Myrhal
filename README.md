@@ -115,7 +115,14 @@ Vraies captures du jeu. Clique sur une image pour ouvrir la galerie du site.
 
 > [!IMPORTANT]
 > **Tous droits réservés.** Le code, les textes, les images, le logo et le nom MYRHAL appartiennent à l'équipe MYRHAL.
-> Les copier, les réutiliser ou les redistribuer sans autorisation est interdit.
+>
+> **Sanctions et poursuites.** Toute reproduction, diffusion ou utilisation des contenus de MYRHAL sans autorisation constitue une contrefaçon (articles L335-2 et L335-3 du Code de la propriété intellectuelle). La loi prévoit des peines pouvant aller jusqu'à **3 ans d'emprisonnement et 300 000 € d'amende**, sans compter les dommages et intérêts qui peuvent être demandés devant les tribunaux.
+>
+> En cas d'utilisation non autorisée, l'équipe MYRHAL se réserve le droit de :
+> - demander le retrait immédiat des contenus copiés auprès des plateformes concernées ;
+> - bannir définitivement les comptes impliqués du serveur et du Discord ;
+> - porter plainte et engager toute action en justice pour obtenir réparation.
+>
 > Voir les [conditions d'utilisation](https://roxyfr.github.io/Myrhal/conditions/).
 
 ---
