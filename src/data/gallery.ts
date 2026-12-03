@@ -41,5 +41,4 @@ export const gallery: GalleryItem[] = [
   { src: 'images/gallery/salle-forteresse.webp', title: 'Une salle de la Forteresse ensevelie', category: 'donjons', scene: 'dungeon', ratio: '16 / 10' },
   { src: 'images/gallery/sorcier-arene.webp', title: 'Le Sorcier de braise', category: 'creatures', scene: 'boss', ratio: '4 / 5' },
   { src: 'images/gallery/equipements.webp', title: 'Armures et armes', category: 'equipements', scene: 'equipment', ratio: '16 / 10' },
-  { src: 'images/gallery/place-du-village.webp', title: 'Le Château rouge et son village', category: 'villes', scene: 'city', ratio: '16 / 10' },
 ];

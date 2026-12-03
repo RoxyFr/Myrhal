@@ -71,5 +71,5 @@ export const images = {
   exploration: slot('landscape', "Capture d'écran d'exploration", '16 / 9'),
 
   // ---------- Téléchargement ----------
-  launcherPreview: slot('world', "Capture d'écran du launcher MYRHAL", '16 / 10'),
+  launcherPreview: { ...slot('world', "Capture d'écran du launcher MYRHAL", '1920 / 1040'), src: 'images/site/launcher.webp' },
 } satisfies Record<string, ImageSlot>;
