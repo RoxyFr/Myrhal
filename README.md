@@ -98,7 +98,8 @@ Puis ouvre <http://localhost:4321/myrhal-site/>. Les modifications s'affichent i
 | Remplacer une image temporaire | `src/config/images.ts` (+ fichier dans `public/images/`) |
 | Ajouter le launcher | `src/config/launcher.ts` |
 | Ajouter une actualité | `src/content/news/` (voir ci-dessous) |
-| Modifier la présentation, les systèmes, la feuille de route, les classes, le bestiaire | `src/data/project.ts` |
+| Modifier la présentation, les systèmes, la feuille de route | `src/data/project.ts` |
+| Modifier le contenu du jeu (armes, sorts, armures, boss, donjons, métiers, lieux) | `src/data/game.ts` |
 | Modifier le règlement | `src/data/rules.ts` |
 | Modifier les conditions d'utilisation | `src/data/legal.ts` |
 | Modifier la FAQ | `src/data/faq.ts` |

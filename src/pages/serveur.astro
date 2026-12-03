@@ -6,7 +6,8 @@ import Icon from '../components/Icon.astro';
 import TempNote from '../components/TempNote.astro';
 import { brand, images } from '../config/images';
 import { links } from '../config/site';
-import { pitch, systems, statusLabels, roadmap, roadmapStateLabels, lore, classes, races } from '../data/project';
+import { pitch, systems, statusLabels, roadmap, roadmapStateLabels, lore } from '../data/project';
+import { progression, professions, economy, places } from '../data/game';
 import { url, asset } from '../lib/url';
 
 /**
@@ -31,7 +32,7 @@ const pillars = [
 
   <nav class="wrap toc" aria-label="Sommaire de la page">
     <a href="#histoire">Histoire</a><a href="#univers">Univers</a><a href="#particularites">Particularités</a>
-    <a href="#gameplay">Gameplay</a><a href="#progression">Progression</a><a href="#feuille-de-route">Feuille de route</a>
+    <a href="#gameplay">Gameplay</a><a href="#progression">Progression</a><a href="#metiers">Métiers</a><a href="#feuille-de-route">Feuille de route</a>
   </nav>
 
   <!-- HISTOIRE -->
@@ -59,9 +60,17 @@ const pillars = [
       <div class="universe reveal">
         <ImageSlot {...images.heroWorld} />
         <div class="universe-text frame frame-corners">
-          <p>Un monde <strong>médiéval-fantastique</strong>, inspiré des RPG et des MMORPG. Paysages, villes, donjons et créatures seront présentés ici au fil des révélations de l’équipe.</p>
+          <p>Un monde <strong>médiéval-fantastique</strong> de châteaux, de temples et de villages, relié par des routes, avec ses îles, ses ruines et ses donjons.</p>
           <a class="btn btn-gold" href={url('/galerie/')}>Voir la galerie</a>
         </div>
+      </div>
+      <div class="places reveal">
+        {places.map((g) => (
+          <div class="place-group">
+            <h3>{g.group}</h3>
+            <ul>{g.items.map((i) => <li>{i}</li>)}</ul>
+          </div>
+        ))}
       </div>
     </div>
   </section>
@@ -99,7 +108,7 @@ const pillars = [
           </article>
         ))}
       </div>
-      <p class="mech-note reveal"><TempNote text="Descriptions provisoires" /> Les détails de chaque système seront publiés par l’équipe.</p>
+      <p class="mech-note reveal">Armes, sorts, monstres et donjons sont détaillés sur la <a href={url('/#armes')}>page d’accueil</a>.</p>
     </div>
   </section>
 
@@ -109,12 +118,28 @@ const pillars = [
       <div class="reveal"><ImageSlot {...images.progression} /></div>
       <div class="reveal">
         <div class="sec-head"><h2>Système de progression</h2></div>
-        <p class="lead">Classes, compétences et équipement formeront la progression de ton personnage.</p>
-        <p class="muted">Le fonctionnement détaillé (niveaux, arbres de compétences, raretés…) sera présenté quand il sera officialisé.</p>
-        <TempNote />
-        {(classes.length > 0 || races.length > 0) && (
-          <ul>{classes.map((c) => <li>{c.name}</li>)}</ul>
-        )}
+        <p class="lead">Ici, on progresse en pratiquant : plus tu utilises une arme, une armure ou un métier, plus tu le maîtrises.</p>
+        <ul class="prog-list">{progression.points.map((t) => <li>{t}</li>)}</ul>
+        <div class="prog-scale">
+          <div><span class="muted">Tiers</span><ol>{progression.tiers.map((t, i) => <li><b>{['I', 'II', 'III', 'IV'][i]}</b>{t}</li>)}</ol></div>
+          <div><span class="muted">Qualités</span><ol class="q">{progression.qualities.map((q) => <li>{q}</li>)}</ol></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- MÉTIERS ET ÉCONOMIE -->
+  <section class="section band" id="metiers">
+    <div class="wrap split">
+      <div class="reveal">
+        <div class="sec-head"><h2>Métiers et récolte</h2></div>
+        <p>Les ressources brutes sont transformées par dix artisans :</p>
+        <ul class="chips">{professions.artisans.map((a) => <li>{a}</li>)}</ul>
+        <ul class="prog-list">{professions.gathering.map((g) => <li>{g}</li>)}</ul>
+      </div>
+      <div class="reveal">
+        <div class="sec-head"><h2>Économie et vie sociale</h2></div>
+        <ul class="prog-list">{economy.map((e) => <li>{e}</li>)}</ul>
       </div>
     </div>
   </section>
@@ -159,6 +184,19 @@ const pillars = [
   .mech-item h3 { margin: 8px 0 0; }
   .mech-item p { color: var(--parchemin-doux); font-size: 1rem; margin: 0; }
   .mech-item .tag { justify-self: start; margin-top: 6px; }
+  .places { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 200px), 1fr)); gap: 24px 32px; margin-top: 40px; }
+  .place-group h3 { font-size: 1.0625rem; color: var(--or-clair); margin-bottom: 10px; }
+  .place-group ul { list-style: none; padding: 0; margin: 0; display: grid; gap: 6px; color: var(--parchemin-doux); font-size: .9375rem; }
+  .prog-list { padding-left: 1.2em; color: var(--parchemin-doux); display: grid; gap: 8px; margin: 0 0 20px; }
+  .prog-list li::marker { color: var(--or); }
+  .prog-scale { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+  .prog-scale ol { list-style: none; padding: 0; margin: 8px 0 0; display: grid; gap: 6px; }
+  .prog-scale li { display: flex; gap: 10px; align-items: center; }
+  .prog-scale b { width: 28px; font-family: var(--f-titre); color: var(--or-clair); }
+  .prog-scale .q li:nth-child(1) { color: #a89e92; } .prog-scale .q li:nth-child(2) { color: #f2e6d0; } .prog-scale .q li:nth-child(3) { color: #7cd84a; } .prog-scale .q li:nth-child(4) { color: #8fb8ff; } .prog-scale .q li:nth-child(5) { color: #f2c24a; }
+  .chips { list-style: none; padding: 0; margin: 0 0 20px; display: flex; flex-wrap: wrap; gap: 8px; }
+  .chips li { padding: 6px 12px; border: 1px solid var(--cendre); border-radius: 99px; font-size: .9375rem; color: var(--parchemin-doux); }
+  .mech-note a { color: var(--or-clair); }
   .mech-note { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; color: var(--brume); margin-top: 20px; }
   .timeline { list-style: none; padding: 0; margin: 0 0 36px; display: grid; gap: 0; }
   .timeline li { display: grid; grid-template-columns: 28px 1fr; gap: 20px; position: relative; padding-bottom: 28px; }

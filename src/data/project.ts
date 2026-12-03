@@ -16,26 +16,26 @@ export const pitch = {
 };
 
 /**
- * Systèmes en cours de conception (annoncés officiellement).
+ * Systèmes de jeu (repris du mod MMORPG Core, voir aussi src/data/game.ts).
  * `status` : 'conception' | 'developpement' | 'beta' | 'disponible'
  */
 export const systems = [
-  { id: 'classes', name: 'Classes', icon: 'shield', status: 'conception',
-    text: 'Choisir sa voie et la faire évoluer au fil de l’aventure.', provisoire: true },
-  { id: 'competences', name: 'Compétences', icon: 'spark', status: 'conception',
-    text: 'Des capacités à débloquer et à combiner pour forger son style de jeu.', provisoire: true },
-  { id: 'equipement', name: 'Équipement', icon: 'sword', status: 'conception',
-    text: 'Armes, armures et objets rares à trouver, gagner ou fabriquer.', provisoire: true },
-  { id: 'artisanat', name: 'Artisanat', icon: 'anvil', status: 'conception',
-    text: 'Récolter, transformer et créer ce dont les aventuriers ont besoin.', provisoire: true },
-  { id: 'quetes', name: 'Quêtes', icon: 'scroll', status: 'conception',
-    text: 'Des missions qui racontent le monde et font avancer les personnages.', provisoire: true },
-  { id: 'donjons', name: 'Donjons et boss', icon: 'skull', status: 'conception',
-    text: 'Des lieux dangereux à affronter seul ou en groupe, gardés par des boss.', provisoire: true },
-  { id: 'economie', name: 'Économie', icon: 'coin', status: 'conception',
-    text: 'Commerce entre joueurs et valeur des ressources au cœur du monde.', provisoire: true },
-  { id: 'exploration', name: 'Exploration', icon: 'compass', status: 'conception',
-    text: 'Des terres à parcourir, des secrets à découvrir.', provisoire: true },
+  { id: 'armes', name: 'Armes et sorts', icon: 'sword', status: 'developpement',
+    text: 'Épée, dagues, arc, bâton de feu ou de soin : chaque arme a son attaque spéciale et cinq sorts.', provisoire: false },
+  { id: 'armures', name: 'Armures', icon: 'shield', status: 'developpement',
+    text: 'Six spécialisations en tissu, cuir ou plaques, de l’Arcaniste au Gardien.', provisoire: false },
+  { id: 'progression', name: 'Progression', icon: 'spark', status: 'developpement',
+    text: 'Le Panneau du Destin : armes, armures et métiers progressent avec la pratique, de Novice à Spécialiste.', provisoire: false },
+  { id: 'artisanat', name: 'Artisanat et récolte', icon: 'anvil', status: 'developpement',
+    text: 'Bois, minerais, coton et pêche, transformés par dix artisans, du forgeron à la cuisinière.', provisoire: false },
+  { id: 'donjons', name: 'Donjons et boss', icon: 'skull', status: 'developpement',
+    text: 'Des donjons générés aléatoirement, en solo ou en groupe, gardés par des boss.', provisoire: false },
+  { id: 'economie', name: 'Économie', icon: 'coin', status: 'developpement',
+    text: 'Monnaie en émeraudes, marché entre joueurs, banque et coffres aléatoires.', provisoire: false },
+  { id: 'montures', name: 'Montures et faune', icon: 'paw', status: 'developpement',
+    text: 'Cerfs, sangliers, ours et chauves-souris de selle, et toute une faune sauvage.', provisoire: false },
+  { id: 'exploration', name: 'Exploration et quêtes', icon: 'compass', status: 'developpement',
+    text: 'Châteaux, temples et villages à parcourir. Les quêtes sont encore en conception.', provisoire: false },
 ] as const;
 
 export const statusLabels: Record<string, string> = {
