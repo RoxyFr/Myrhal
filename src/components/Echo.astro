@@ -5,22 +5,52 @@
   const dlg = document.querySelector<HTMLDialogElement>('dialog.rck')!;
   const box = dlg.querySelector<HTMLElement>('.rck-frame')!;
   const WORD = __d('cmljaw==');
+  const SRC = __d('aHR0cHM6Ly93d3cueW91dHViZS1ub2Nvb2tpZS5jb20vZW1iZWQvZFF3NHc5V2dYY1E/ZW5hYmxlanNhcGk9MSZyZWw9MCZwbGF5c2lubGluZT0x');
+  const ORIGIN = __d('aHR0cHM6Ly93d3cueW91dHViZS1ub2Nvb2tpZS5jb20=');
   let pos = 0;
+  let frame: HTMLIFrameElement | null = null;
+  let ready = false;
+  let wantPlay = false;
+  let warmed = false;
+  let drop = 0;
+
+  const send = (func: string) => frame?.contentWindow?.postMessage(JSON.stringify({ event: 'command', func, args: [] }), ORIGIN);
+  const play = () => { send('unMute'); send('playVideo'); };
+
+  function warm() {
+    if (!warmed) {
+      warmed = true;
+      for (const h of [ORIGIN, 'https://www.youtube.com', 'https://i.ytimg.com', 'https://www.google.com']) {
+        const l = document.createElement('link');
+        l.rel = 'preconnect'; l.href = h; l.crossOrigin = '';
+        document.head.append(l);
+      }
+    }
+    clearTimeout(drop);
+    if (frame) return;
+    ready = false;
+    frame = document.createElement('iframe');
+    frame.src = SRC;
+    frame.allow = 'autoplay; encrypted-media; fullscreen';
+    frame.allowFullscreen = true;
+    frame.title = 'MYRHAL';
+    frame.addEventListener('load', () => { ready = true; if (wantPlay) setTimeout(play, 150); });
+    box.replaceChildren(frame);
+  }
 
   function open() {
     if (document.querySelector('dialog[open]')) return;
-    const f = document.createElement('iframe');
-    f.src = __d('aHR0cHM6Ly93d3cueW91dHViZS1ub2Nvb2tpZS5jb20vZW1iZWQvZFF3NHc5V2dYY1E/YXV0b3BsYXk9MSZyZWw9MA==');
-    f.allow = 'autoplay; encrypted-media; fullscreen';
-    f.allowFullscreen = true;
-    f.title = 'MYRHAL';
-    box.replaceChildren(f);
+    clearTimeout(drop);
+    warm();
+    wantPlay = true;
     dlg.showModal();
+    if (ready) play();
   }
   const close = () => dlg.close();
-  dlg.addEventListener('close', () => box.replaceChildren());
+  dlg.addEventListener('close', () => { wantPlay = false; box.replaceChildren(); frame = null; ready = false; });
   dlg.querySelector('.rck-x')!.addEventListener('click', close);
   dlg.addEventListener('click', (e) => { if (e.target === dlg) close(); });
+  addEventListener('message', (e) => { if (e.origin === ORIGIN && wantPlay && ready && typeof e.data === 'string' && e.data.includes('onReady')) play(); });
 
   addEventListener('keydown', (e) => {
     if (e.ctrlKey || e.metaKey || e.altKey) return;
@@ -29,15 +59,19 @@
     if (t.closest && t.closest('input, textarea, select, [contenteditable]')) return;
     const k = e.key.toLowerCase();
     pos = k === WORD[pos] ? pos + 1 : k === WORD[0] ? 1 : 0;
-    if (pos === WORD.length) { pos = 0; open(); }
+    if (pos === WORD.length) { pos = 0; open(); return; }
+    if (pos >= 2) warm();
+    else if (frame && !dlg.open) { clearTimeout(drop); drop = window.setTimeout(() => { if (!dlg.open) { box.replaceChildren(); frame = null; ready = false; } }, 8000); }
   });
 </script>
 
 <style is:global>
   .rck { padding: 0; border: 0; background: transparent; max-width: none; max-height: none; overflow: visible; }
   .rck::backdrop { background: rgb(0 0 0 / .88); }
-  .rck-frame { width: min(960px, calc(100vw - 24px)); aspect-ratio: 16 / 9; border-radius: 12px; overflow: hidden; background: #000; box-shadow: 0 30px 90px rgb(0 0 0 / .7); }
-  .rck-frame iframe { width: 100%; height: 100%; border: 0; display: block; }
+  .rck-frame { position: relative; width: min(960px, calc(100vw - 24px)); aspect-ratio: 16 / 9; border-radius: 12px; overflow: hidden; background: #000; box-shadow: 0 30px 90px rgb(0 0 0 / .7); }
+  .rck-frame::before { content: ''; position: absolute; inset: 50% auto auto 50%; width: 44px; height: 44px; margin: -22px 0 0 -22px; border: 3px solid rgb(255 255 255 / .2); border-top-color: #fff; border-radius: 50%; animation: rck-spin .8s linear infinite; }
+  @keyframes rck-spin { to { transform: rotate(360deg); } }
+  .rck-frame iframe { position: relative; width: 100%; height: 100%; border: 0; display: block; }
   .rck-x { position: absolute; top: -48px; right: 0; width: 40px; height: 40px; border-radius: 50%; background: rgb(255 255 255 / .1); border: 1px solid rgb(255 255 255 / .3); color: #fff; cursor: pointer; }
   .rck-x:hover { background: rgb(255 255 255 / .2); }
 </style>
