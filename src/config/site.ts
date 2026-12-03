@@ -39,7 +39,7 @@ export const links = {
   discord: 'https://discord.gg/7UWvUwyk9R' as string | null,
   /** Code de l'invitation Discord (sert au compteur de membres en direct). */
   discordInviteCode: '7UWvUwyk9R' as string | null,
-  youtube: null as string | null,
+  youtube: 'https://www.youtube.com/@Myrhal' as string | null,
   tiktok: 'https://www.tiktok.com/@myrhal_' as string | null,
 };
 
