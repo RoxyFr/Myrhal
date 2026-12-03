@@ -92,6 +92,10 @@ Vraies captures du jeu. Clique sur une image pour ouvrir la galerie du site.
   </tr>
 </table>
 
+> [!TIP]
+> **🎬 Aperçu exclusif :** une vidéo en avant-première est cachée sur le [site](https://roxyfr.github.io/Myrhal/).
+> Depuis un ordinateur, tape **R I C K** au clavier sur n'importe quelle page pour la débloquer.
+
 ## 📥 Jouer
 
 1. Télécharge le **launcher MYRHAL 0.7.1** pour [Windows](https://github.com/RoxyFr/myrhal-launcher/releases/download/v0.7.1/MYRHAL-Launcher-Setup-0.7.1.exe), [Linux](https://github.com/RoxyFr/myrhal-launcher/releases/download/v0.7.1/MYRHAL-Launcher-0.7.1.AppImage) ou [macOS](https://github.com/RoxyFr/myrhal-launcher/releases/download/v0.7.0/MYRHAL-Launcher-0.7.0-mac.dmg).

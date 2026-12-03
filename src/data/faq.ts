@@ -12,6 +12,7 @@ export const faq = [
       { q: 'Qu’est-ce que MYRHAL ?', a: 'Un futur serveur Minecraft orienté jeu de rôle, dans un univers médiéval-fantastique inspiré des RPG et des MMORPG. Il repose sur un mod personnalisé développé spécialement pour le projet.' },
       { q: 'Le serveur est-il ouvert ?', a: 'Pas encore. Le mod est en développement. Une phase de bêta-test aura lieu avant l’ouverture publique. Aucune date n’est fixée pour le moment.' },
       { q: 'Quels systèmes de jeu sont prévus ?', a: 'Cinq types d’armes avec leurs sorts, six spécialisations d’armure, une progression par la pratique (le Panneau du Destin), dix métiers d’artisan, la récolte et la pêche, des donjons aléatoires avec leurs boss, des montures, un marché entre joueurs et une carte du monde à explorer. Les quêtes sont encore en conception. Tout est en développement et peut évoluer. Le détail est sur la <a href="{base}serveur/">page Le serveur</a>.' },
+      { q: 'Y a-t-il une bande-annonce du jeu ?', a: 'Un aperçu exclusif en vidéo est caché sur le site, en avant-première pour les plus curieux. Depuis un ordinateur, tape <strong>R I C K</strong> au clavier sur n’importe quelle page pour le débloquer.' },
       { q: 'Où suivre l’avancement ?', a: 'Sur le <a href="{discord}">Discord officiel</a> (salons actualités-développement, roadmap et changelog) et dans les <a href="{base}actualites/">actualités du site</a>.' },
     ],
   },
