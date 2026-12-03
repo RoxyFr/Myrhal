@@ -124,7 +124,7 @@ export const professions = {
 };
 
 export const economy = [
-  'Monnaie unique : l’émeraude.',
+  'Monnaie unique : les pièces.',
   'Marché commun entre joueurs : ce sont eux qui fixent les prix.',
   'Banque, coffres aléatoires de Commun à Épique.',
   'Amis et groupes pour partir à l’aventure ensemble.',
