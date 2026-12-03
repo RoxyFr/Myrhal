@@ -31,7 +31,7 @@ export const systems = [
   { id: 'donjons', name: 'Donjons et boss', icon: 'skull', status: 'developpement',
     text: 'Des donjons générés aléatoirement, en solo ou en groupe, gardés par des boss.', provisoire: false },
   { id: 'economie', name: 'Économie', icon: 'coin', status: 'developpement',
-    text: 'Monnaie en pièces, marché entre joueurs, banque et coffres aléatoires.', provisoire: false },
+    text: 'Monnaie en pièces d’or, marché entre joueurs, banque et coffres aléatoires.', provisoire: false },
   { id: 'montures', name: 'Montures et faune', icon: 'paw', status: 'developpement',
     text: 'Cerfs, sangliers, ours et chauves-souris de selle, et toute une faune sauvage.', provisoire: false },
   { id: 'exploration', name: 'Exploration et quêtes', icon: 'compass', status: 'developpement',

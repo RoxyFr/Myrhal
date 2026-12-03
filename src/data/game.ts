@@ -101,7 +101,7 @@ export const dungeonRules = [
   'Les élites ne s’engagent qu’une fois leurs sbires tombés, ou si on les attaque.',
   'Jouable seul ou en groupe : la difficulté et le butin s’adaptent au nombre de joueurs.',
   'Certains donjons sont des zones PvP où un autre camp peut venir vous envahir.',
-  'Butin : pièces, ressources, armes, armures, capes et sacs, et parfois une monture.',
+  'Butin : pièces d’or, ressources, armes, armures, capes et sacs, et parfois une monture.',
 ];
 
 export const bosses = [
@@ -124,7 +124,7 @@ export const professions = {
 };
 
 export const economy = [
-  'Monnaie unique : les pièces.',
+  'Monnaie unique : les pièces d’or.',
   'Marché commun entre joueurs : ce sont eux qui fixent les prix.',
   'Banque, coffres aléatoires de Commun à Épique.',
   'Amis et groupes pour partir à l’aventure ensemble.',
