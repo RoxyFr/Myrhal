@@ -9,7 +9,7 @@ import { images } from '../config/images';
 import { url } from '../lib/url';
 const anyReady = launcher.builds.some((b) => b.url);
 ---
-<BaseLayout title="Télécharger le launcher" description="Téléchargement du launcher officiel MYRHAL pour Windows et Linux, bientôt sur macOS.">
+<BaseLayout title="Télécharger le launcher" description="Téléchargement du launcher officiel MYRHAL pour Windows, macOS et Linux.">
   <PageHero title="Le launcher MYRHAL" intro="Le launcher installe le mod MYRHAL et te connecte au serveur, sans configuration manuelle." crumbs={[{ label: 'Téléchargement' }]}>
     {!anyReady && <p class="soon-banner"><span class="dot dot-live" aria-hidden="true"></span>Le launcher sera bientôt disponible.</p>}
     {launcher.version && <p class="tag tag-gold">Version {launcher.version}</p>}
