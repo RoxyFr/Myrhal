@@ -13,7 +13,6 @@ const rest = news.filter((n) => n !== pinned);
 ---
 <BaseLayout title="Actualités" description="Annonces officielles, avancement du développement et vie de la communauté MYRHAL.">
   <PageHero title="Actualités" intro="Annonces officielles, avancement du mod et vie de la communauté." crumbs={[{ label: 'Actualités' }]}>
-    <a class="rss" href={url('/rss.xml')}><Icon name="rss" size={18} />S’abonner au flux RSS</a>
   </PageHero>
 
   <section class="section-tight">
@@ -63,8 +62,6 @@ const rest = news.filter((n) => n !== pinned);
 </script>
 
 <style>
-  .rss { display: inline-flex; align-items: center; gap: 8px; color: var(--or-clair); text-decoration: none; font-weight: 500; }
-  .rss:hover { text-decoration: underline; }
   .filters { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 40px; }
   .chip { display: inline-flex; align-items: center; gap: 8px; min-height: 40px; padding: 0 16px; border-radius: 99px; border: 1px solid var(--cendre); background: none; color: var(--parchemin-doux); cursor: pointer; }
   .chip span { font-size: .8125rem; color: var(--brume); }
