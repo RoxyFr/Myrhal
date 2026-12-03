@@ -38,7 +38,7 @@ export const brand = {
   logoSize: { width: 400, height: 400 },
   bannerSize: { width: 769, height: 245 },
   /** Image de partage (Discord, réseaux). Idéal : 1200×630. */
-  ogImage: 'brand/original/banniere.png',
+  ogImage: 'brand/partage.jpg',
 };
 
 const slot = (scene: Scene, label: string, ratio = '16 / 9', alt = label): ImageSlot => ({
