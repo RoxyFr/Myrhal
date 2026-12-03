@@ -1,77 +1,99 @@
-<dialog class="rck" aria-label="MYRHAL"><button type="button" class="rck-x" aria-label="Fermer">✕</button><div class="rck-frame"></div></dialog>
+<div class="rck" aria-hidden="true"><button type="button" class="rck-x" aria-label="Fermer">✕</button><div class="rck-frame"></div></div>
 
 <script>
   const __d = (s: string) => new TextDecoder().decode(Uint8Array.from(atob(s), (c) => c.charCodeAt(0)));
-  const dlg = document.querySelector<HTMLDialogElement>('dialog.rck')!;
-  const box = dlg.querySelector<HTMLElement>('.rck-frame')!;
+  const wrap = document.querySelector<HTMLElement>('.rck')!;
+  const box = wrap.querySelector<HTMLElement>('.rck-frame')!;
   const WORD = __d('cmljaw==');
-  const SRC = __d('aHR0cHM6Ly93d3cueW91dHViZS1ub2Nvb2tpZS5jb20vZW1iZWQvZFF3NHc5V2dYY1E/ZW5hYmxlanNhcGk9MSZyZWw9MCZwbGF5c2lubGluZT0x');
+  const SRC = __d('aHR0cHM6Ly93d3cueW91dHViZS1ub2Nvb2tpZS5jb20vZW1iZWQvZFF3NHc5V2dYY1E/ZW5hYmxlanNhcGk9MSZyZWw9MCZwbGF5c2lubGluZT0xJm11dGU9MQ==') + '&origin=' + encodeURIComponent(location.origin);
   const ORIGIN = __d('aHR0cHM6Ly93d3cueW91dHViZS1ub2Nvb2tpZS5jb20=');
   let pos = 0;
   let frame: HTMLIFrameElement | null = null;
   let ready = false;
-  let wantPlay = false;
-  let warmed = false;
-  let drop = 0;
+  let primed = false;
+  let shown = false;
 
-  const send = (func: string) => frame?.contentWindow?.postMessage(JSON.stringify({ event: 'command', func, args: [] }), ORIGIN);
-  const play = () => { send('unMute'); send('playVideo'); };
+  const send = (func: string, args: unknown[] = []) => frame?.contentWindow?.postMessage(JSON.stringify({ event: 'command', func, args }), ORIGIN);
 
-  function warm() {
-    if (!warmed) {
-      warmed = true;
-      for (const h of [ORIGIN, 'https://www.youtube.com', 'https://i.ytimg.com', 'https://www.google.com']) {
-        const l = document.createElement('link');
-        l.rel = 'preconnect'; l.href = h; l.crossOrigin = '';
-        document.head.append(l);
-      }
-    }
-    clearTimeout(drop);
+  function load() {
     if (frame) return;
-    ready = false;
     frame = document.createElement('iframe');
     frame.src = SRC;
     frame.allow = 'autoplay; encrypted-media; fullscreen';
     frame.allowFullscreen = true;
     frame.title = 'MYRHAL';
-    frame.addEventListener('load', () => { ready = true; if (wantPlay) setTimeout(play, 150); });
+    frame.tabIndex = -1;
+    frame.addEventListener('load', () => {
+      frame!.contentWindow?.postMessage(JSON.stringify({ event: 'listening', id: 1, channel: 'widget' }), ORIGIN);
+    });
     box.replaceChildren(frame);
   }
 
-  function open() {
-    if (document.querySelector('dialog[open]')) return;
-    clearTimeout(drop);
-    warm();
-    wantPlay = true;
-    dlg.showModal();
-    if (ready) play();
+  function start() {
+    send('seekTo', [0, true]);
+    send('unMute');
+    send('setVolume', [100]);
+    send('playVideo');
   }
-  const close = () => dlg.close();
-  dlg.addEventListener('close', () => { wantPlay = false; box.replaceChildren(); frame = null; ready = false; });
-  dlg.querySelector('.rck-x')!.addEventListener('click', close);
-  dlg.addEventListener('click', (e) => { if (e.target === dlg) close(); });
-  addEventListener('message', (e) => { if (e.origin === ORIGIN && wantPlay && ready && typeof e.data === 'string' && e.data.includes('onReady')) play(); });
+
+  addEventListener('message', (e) => {
+    if (e.origin !== ORIGIN || typeof e.data !== 'string') return;
+    let m: any;
+    try { m = JSON.parse(e.data); } catch { return; }
+    if (m.event === 'onReady' || (m.event === 'initialDelivery' && !ready)) {
+      ready = true;
+      if (shown) start();
+      else if (!primed) { send('mute'); send('playVideo'); }
+    }
+    const st = m.info && typeof m.info.playerState === 'number' ? m.info.playerState : null;
+    if (st === 1 && !primed && !shown) { primed = true; send('pauseVideo'); send('seekTo', [0, true]); }
+  });
+
+  function open() {
+    if (shown || document.querySelector('dialog[open]')) return;
+    load();
+    shown = true;
+    wrap.classList.add('is-on');
+    wrap.setAttribute('aria-hidden', 'false');
+    if (ready) start();
+  }
+  function close() {
+    if (!shown) return;
+    shown = false;
+    send('pauseVideo');
+    send('mute');
+    send('seekTo', [0, true]);
+    wrap.classList.remove('is-on');
+    wrap.setAttribute('aria-hidden', 'true');
+  }
+  wrap.querySelector('.rck-x')!.addEventListener('click', close);
+  wrap.addEventListener('click', (e) => { if (e.target === wrap) close(); });
 
   addEventListener('keydown', (e) => {
-    if (e.ctrlKey || e.metaKey || e.altKey) return;
+    if (shown && e.key === 'Escape') { close(); return; }
+    if (e.ctrlKey || e.metaKey || e.altKey || shown) return;
     if (document.querySelector('dialog[open]')) return;
     const t = e.target as HTMLElement;
     if (t.closest && t.closest('input, textarea, select, [contenteditable]')) return;
     const k = e.key.toLowerCase();
     pos = k === WORD[pos] ? pos + 1 : k === WORD[0] ? 1 : 0;
-    if (pos === WORD.length) { pos = 0; open(); return; }
-    if (pos >= 2) warm();
-    else if (frame && !dlg.open) { clearTimeout(drop); drop = window.setTimeout(() => { if (!dlg.open) { box.replaceChildren(); frame = null; ready = false; } }, 8000); }
+    if (pos === WORD.length) { pos = 0; open(); }
+    else if (pos >= 1) load();
   });
+
+  if (matchMedia('(hover: hover) and (pointer: fine)').matches) {
+    const go = () => setTimeout(() => ('requestIdleCallback' in window ? requestIdleCallback(load) : load()), 1500);
+    if (document.readyState === 'complete') go(); else addEventListener('load', go, { once: true });
+  }
 </script>
 
 <style is:global>
-  .rck { padding: 0; border: 0; background: transparent; max-width: none; max-height: none; overflow: visible; }
-  .rck::backdrop { background: rgb(0 0 0 / .88); }
+  .rck { position: fixed; inset: 0; z-index: -1; display: grid; place-items: center; opacity: 0; pointer-events: none; background: rgb(0 0 0 / .88); }
+  .rck.is-on { z-index: 1000; opacity: 1; pointer-events: auto; }
   .rck-frame { position: relative; width: min(960px, calc(100vw - 24px)); aspect-ratio: 16 / 9; border-radius: 12px; overflow: hidden; background: #000; box-shadow: 0 30px 90px rgb(0 0 0 / .7); }
   .rck-frame::before { content: ''; position: absolute; inset: 50% auto auto 50%; width: 44px; height: 44px; margin: -22px 0 0 -22px; border: 3px solid rgb(255 255 255 / .2); border-top-color: #fff; border-radius: 50%; animation: rck-spin .8s linear infinite; }
   @keyframes rck-spin { to { transform: rotate(360deg); } }
   .rck-frame iframe { position: relative; width: 100%; height: 100%; border: 0; display: block; }
-  .rck-x { position: absolute; top: -48px; right: 0; width: 40px; height: 40px; border-radius: 50%; background: rgb(255 255 255 / .1); border: 1px solid rgb(255 255 255 / .3); color: #fff; cursor: pointer; }
+  .rck-x { position: absolute; top: 16px; right: 16px; width: 44px; height: 44px; border-radius: 50%; background: rgb(255 255 255 / .1); border: 1px solid rgb(255 255 255 / .3); color: #fff; cursor: pointer; }
   .rck-x:hover { background: rgb(255 255 255 / .2); }
 </style>
