@@ -1,123 +1,162 @@
 <p align="center">
-  <img src="public/brand/original/banniere.png" alt="MYRHAL" width="560" />
+  <a href="https://roxyfr.github.io/myrhal-site/"><img src="public/brand/logo-transparent.png" width="96" alt="Logo MYRHAL"></a>
+</p>
+
+<h1 align="center">MYRHAL</h1>
+
+<p align="center">
+  <b>Le site officiel de MYRHAL, serveur Minecraft MMORPG médiéval-fantastique.</b><br>
+  Un monde à explorer, des donjons à vaincre, bâti sur un mod original.<br>
+  Serveur <b>en développement</b> · Minecraft <b>26.3</b> avec <b>Fabric</b>.
 </p>
 
 <p align="center">
-  <strong>Site officiel de MYRHAL, serveur Minecraft MMORPG médiéval-fantastique.</strong><br />
-  <a href="https://roxyfr.github.io/myrhal-site/">roxyfr.github.io/myrhal-site</a> ·
-  <a href="https://discord.gg/7UWvUwyk9R">Discord</a>
+  <img src="https://img.shields.io/badge/Statut-En_développement-c9a45c?style=for-the-badge" alt="En développement">
+  <img src="https://img.shields.io/badge/Minecraft-26.3_Fabric-5b8a3c?style=for-the-badge" alt="Minecraft 26.3 Fabric">
+  <img src="https://img.shields.io/badge/Launcher-0.7.0-8a5a2b?style=for-the-badge" alt="Launcher 0.7.0">
+</p>
+
+<p align="center">
+  <a href="https://github.com/RoxyFr/myrhal-launcher/releases/download/v0.7.0/MYRHAL-Launcher-Setup-0.7.0.exe"><img src="https://img.shields.io/badge/Télécharger-Windows-3f6fb5?style=for-the-badge&logo=windows&logoColor=white" alt="Télécharger pour Windows"></a>
+  <a href="https://github.com/RoxyFr/myrhal-launcher/releases/download/v0.7.0/MYRHAL-Launcher-0.7.0.AppImage"><img src="https://img.shields.io/badge/Télécharger-Linux-c2386f?style=for-the-badge&logo=linux&logoColor=white" alt="Télécharger pour Linux"></a>
+  <a href="https://github.com/RoxyFr/myrhal-launcher/releases/download/v0.7.0/MYRHAL-Launcher-0.7.0-mac.dmg"><img src="https://img.shields.io/badge/Télécharger-macOS-555555?style=for-the-badge&logo=apple&logoColor=white" alt="Télécharger pour macOS"></a>
+</p>
+
+<p align="center">
+  <a href="https://discord.gg/7UWvUwyk9R"><img src="https://img.shields.io/badge/Discord-Rejoindre-5865F2?style=for-the-badge&logo=discord&logoColor=white" alt="Discord"></a>
+  <a href="https://www.youtube.com/@Myrhal"><img src="https://img.shields.io/badge/YouTube-@Myrhal-FF0000?style=for-the-badge&logo=youtube&logoColor=white" alt="YouTube"></a>
+  <a href="https://www.tiktok.com/@myrhal_"><img src="https://img.shields.io/badge/TikTok-@myrhal__-111111?style=for-the-badge&logo=tiktok&logoColor=white" alt="TikTok"></a>
+</p>
+
+<p align="center">
+  <a href="https://roxyfr.github.io/myrhal-site/"><img src="docs/site.webp" width="760" alt="Le site de MYRHAL : clique pour l'ouvrir"></a>
+  <br>
+  <a href="https://roxyfr.github.io/myrhal-site/"><b>⚔️ Ouvrir le site de MYRHAL</b></a>
+</p>
+
+<p align="center">
+  <a href="#-le-jeu"><b>Le jeu</b></a> &nbsp;·&nbsp;
+  <a href="#️-galerie"><b>Galerie</b></a> &nbsp;·&nbsp;
+  <a href="#-jouer"><b>Jouer</b></a> &nbsp;·&nbsp;
+  <a href="#-le-site"><b>Le site</b></a> &nbsp;·&nbsp;
+  <a href="#️-modifier-le-site"><b>Modifier le site</b></a>
 </p>
 
 ---
 
-## Présentation
+## ✨ Pourquoi MYRHAL ?
 
-MYRHAL est un futur serveur Minecraft orienté jeu de rôle, bâti sur un mod original en développement.
-Ce dépôt contient son site officiel : une vitrine **100 % statique**, hébergée gratuitement sur GitHub Pages,
-sans compte, sans base de données et sans serveur.
+<table>
+  <tr>
+    <td align="center" width="33%"><h3>⚔️ Ton arme, ton style</h3>Pas de classe imposée : épée, dagues, arc, bâton de feu ou de soin, chacun avec ses sorts.</td>
+    <td align="center" width="33%"><h3>🏰 Des donjons vivants</h3>Générés aléatoirement, en solo ou en groupe, gardés par des boss redoutables.</td>
+    <td align="center" width="33%"><h3>🛠️ Un vrai MMORPG</h3>Progression par la pratique, métiers, marché entre joueurs et monnaie en pièces d'or.</td>
+  </tr>
+</table>
 
-Le site est pensé pour évoluer avec le projet : chaque texte, image, lien ou membre du staff se modifie
-dans un fichier dédié, sans toucher à la mise en page.
+## 🎮 Le jeu
 
-## Captures d'écran
+Contenu repris du mod officiel. ✅ = présent dans le mod, en développement.
 
-| Accueil | Le serveur |
+| Système | Description | |
+|---|---|:---:|
+| ⚔️ Armes et sorts | 5 armes, chacune avec une attaque spéciale et 5 sorts | ✅ |
+| 🛡️ Armures | Tissu, cuir ou plaques : 6 ensembles, de l'Arcaniste au Gardien | ✅ |
+| 📜 Panneau du Destin | Armes, armures, outils et métiers progressent à force de pratique | ✅ |
+| 🏰 Donjons | Forteresse ensevelie et Cavernes des géants, générés aléatoirement | ✅ |
+| 💀 Boss | Capitaine des bandits, Sorcier de braise, Doyen des géants | ✅ |
+| 🔨 Métiers | 10 artisans, récolte de bois, minerais, coton et pêche | ✅ |
+| 🪙 Économie | Pièces d'or, marché entre joueurs, banque et coffres | ✅ |
+| 🐗 Montures | Cerf, sanglier, ours et chauve-souris de selle | ✅ |
+| 🗺️ Monde | Châteaux, temples, villages et lieux sauvages | ✅ |
+
+## 🖼️ Galerie
+
+Vraies captures du jeu. Clique sur une image pour ouvrir la galerie du site.
+
+<table>
+  <tr>
+    <td align="center" width="50%"><a href="https://roxyfr.github.io/myrhal-site/galerie/"><img src="public/images/site/monde.webp" alt="Le monde"></a><br><sub>Le monde</sub></td>
+    <td align="center" width="50%"><a href="https://roxyfr.github.io/myrhal-site/galerie/"><img src="public/images/site/forteresse.webp" alt="Forteresse ensevelie"></a><br><sub>Forteresse ensevelie</sub></td>
+  </tr>
+  <tr>
+    <td align="center"><a href="https://roxyfr.github.io/myrhal-site/galerie/"><img src="public/images/gallery/bandits.webp" alt="Les bandits"></a><br><sub>Les bandits</sub></td>
+    <td align="center"><a href="https://roxyfr.github.io/myrhal-site/galerie/"><img src="public/images/site/panneau-destin.webp" alt="Panneau du Destin"></a><br><sub>Le Panneau du Destin</sub></td>
+  </tr>
+</table>
+
+<table>
+  <tr>
+    <td align="center" width="33%"><a href="https://roxyfr.github.io/myrhal-site/galerie/"><img src="public/images/site/capitaine.webp" alt="Capitaine des bandits"></a><br><sub>Capitaine des bandits</sub></td>
+    <td align="center" width="33%"><a href="https://roxyfr.github.io/myrhal-site/galerie/"><img src="public/images/site/sorcier.webp" alt="Sorcier de braise"></a><br><sub>Sorcier de braise</sub></td>
+    <td align="center" width="33%"><a href="https://roxyfr.github.io/myrhal-site/galerie/"><img src="public/images/site/doyen.webp" alt="Doyen des géants"></a><br><sub>Doyen des géants</sub></td>
+  </tr>
+</table>
+
+## 📥 Jouer
+
+1. Télécharge le **launcher MYRHAL 0.7.0** pour [Windows](https://github.com/RoxyFr/myrhal-launcher/releases/download/v0.7.0/MYRHAL-Launcher-Setup-0.7.0.exe), [Linux](https://github.com/RoxyFr/myrhal-launcher/releases/download/v0.7.0/MYRHAL-Launcher-0.7.0.AppImage) ou [macOS](https://github.com/RoxyFr/myrhal-launcher/releases/download/v0.7.0/MYRHAL-Launcher-0.7.0-mac.dmg).
+2. Il installe Minecraft 26.3, Fabric et le mod automatiquement : rien à configurer.
+3. Il faut un compte Minecraft officiel.
+
+> [!NOTE]
+> Le serveur est encore en développement. L'adresse et l'ouverture seront annoncées sur le [Discord](https://discord.gg/7UWvUwyk9R).
+
+## 🌐 Le site
+
+| Page | Contenu |
 |---|---|
-| ![Accueil](docs/screenshots/accueil.png) | ![Le serveur](docs/screenshots/serveur.png) |
-| **Galerie** | **Téléchargement** |
-| ![Galerie](docs/screenshots/galerie.png) | ![Téléchargement](docs/screenshots/telechargement.png) |
+| 🏠 Accueil | Présentation, armes et sorts, monstres et boss, donjons, actualités, stats Discord en direct |
+| 🏰 Le serveur | Lieux, progression, métiers, feuille de route |
+| 📰 Actualités | Articles par catégorie, page dédiée par article |
+| 🖼️ Galerie | Captures par catégorie, visionneuse plein écran |
+| 📥 Téléchargement | Launcher Windows, Linux et macOS, détection du système |
+| 👥 Équipe, ❓ FAQ, 📜 Règlement | Avec recherche sur tout le site (`Ctrl+K`) |
+| ⚖️ Conditions, Mentions légales | Propriété du mod et du launcher, éditeur, hébergeur, contact |
 
-<p align="center"><img src="docs/screenshots/mobile.png" alt="Version mobile" width="260" /></p>
+Site **100 % statique** : [Astro](https://astro.build) 7, TypeScript, CSS maison, hébergé sur GitHub Pages.
+Responsive, accessible au clavier, sans cookie ni mesure d'audience.
 
-## Fonctionnalités
+## ⚙️ Modifier le site
 
-- **Accueil immersif** : bannière officielle qui s'allume comme un néon, voûte de cubes animée, présentation,
-  systèmes de jeu, classes et races, bestiaire, donjons, feuille de route, galerie, actualités, communauté.
-- **Statistiques réelles** : membres Discord et membres en ligne, lus en direct sur l'API publique de Discord
-  (rien n'est affiché si la donnée n'est pas disponible).
-- **Actualités** en Markdown : liste filtrable par catégorie, page dédiée par article, articles liés, flux **RSS**,
-  pastille « nouveau » dans le menu depuis la dernière visite.
-- **Galerie** par catégories avec visionneuse plein écran (clavier, flèches, glisser sur mobile).
-- **Téléchargement** du launcher Windows (.exe) et Linux (.AppImage) : boutons prêts, détection du système,
-  message « bientôt disponible » tant que les fichiers n'existent pas.
-- **FAQ** interactive (catégories, questions dépliables, filtre instantané, données structurées Google).
-- **Conditions d'utilisation** : propriété intellectuelle du mod et du launcher, usages interdits, sanctions.
-- **Mentions légales** : éditeur, contact, hébergeur, données personnelles (`src/pages/mentions-legales.astro`).
-- **Règlement** avec sommaire, ancres par article, échelle des sanctions, version imprimable.
-- **Équipe** par rôle avec avatars (image perso ou tête Minecraft automatique) et bloc recrutement.
-- **Centre d'aide**, **recherche sur tout le site** (`Ctrl+K` ou `/`), **bandeau d'annonce** refermable,
-  **mode maintenance**, **page 404** personnalisée.
-- **SEO** : titres et descriptions par page, Open Graph / cartes de partage, données structurées, sitemap, RSS.
-- **Accessibilité** : navigation clavier, lien d'évitement, focus visible, textes alternatifs, respect de
-  « réduire les animations ».
-- **Responsive** : ordinateur, tablette et téléphone (testé en 375 px).
-- **Emplacements d'images temporaires** partout, illustrés et étiquetés « À remplacer : … ».
+<details>
+<summary><b>Lancer le site en local</b></summary>
+<br>
 
-## Technologies
-
-| Outil | Rôle |
-|---|---|
-| [Astro](https://astro.build) 7 | Générateur de site statique (pages HTML réelles, aucune dépendance côté navigateur) |
-| TypeScript | Données et configuration typées |
-| CSS natif | Système visuel maison (variables, aucune bibliothèque) |
-| @fontsource | Polices Cinzel et Alegreya Sans hébergées avec le site |
-| @astrojs/sitemap, @astrojs/rss | Plan du site et flux RSS |
-| GitHub Actions + GitHub Pages | Construction, vérification et mise en ligne automatiques |
-
-## Installation
-
-Prérequis : [Node.js](https://nodejs.org) **22.22 ou plus récent** et Git.
+Prérequis : [Node.js](https://nodejs.org) 22.22 ou plus récent et Git.
 
 ```bash
 git clone https://github.com/RoxyFr/myrhal-site.git
 cd myrhal-site
 npm install
-```
-
-## Lancer en local
-
-```bash
 npm run dev
 ```
 
-Puis ouvre <http://localhost:4321/myrhal-site/>. Les modifications s'affichent instantanément.
+Puis ouvre <http://localhost:4321/myrhal-site/>. `npm test` construit le site et vérifie tous les liens et images.
+</details>
 
-| Commande | Action |
-|---|---|
-| `npm run dev` | Serveur de développement |
-| `npm run build` | Construit le site dans `dist/` |
-| `npm run preview` | Affiche la version construite |
-| `npm test` | Construit le site **et** vérifie tous les liens et images internes |
-
-## Configuration : où modifier quoi
+<details>
+<summary><b>Où modifier quoi</b></summary>
+<br>
 
 | Je veux… | Fichier |
 |---|---|
-| Changer le lien Discord, YouTube, TikTok, l'adresse du serveur, le statut | `src/config/site.ts` |
-| Afficher / modifier le bandeau d'annonce | `src/config/site.ts` → `announcement` |
-| Mettre tout le site en maintenance | `src/config/site.ts` → `maintenance.enabled = true` |
-| Remplacer une image temporaire | `src/config/images.ts` (+ fichier dans `public/images/`) |
-| Ajouter le launcher | `src/config/launcher.ts` |
-| Ajouter une actualité | `src/content/news/` (voir ci-dessous) |
-| Modifier la présentation, les systèmes, la feuille de route | `src/data/project.ts` |
-| Modifier le contenu du jeu (armes, sorts, armures, boss, donjons, métiers, lieux) | `src/data/game.ts` |
-| Modifier le règlement | `src/data/rules.ts` |
-| Modifier les conditions d'utilisation | `src/data/legal.ts` |
-| Modifier la FAQ | `src/data/faq.ts` |
-| Ajouter des membres du staff | `src/data/staff.ts` |
-| Ajouter des images à la galerie | `src/data/gallery.ts` |
-| Modifier le centre d'aide | `src/data/help.ts` |
-| Changer les couleurs ou les polices | `src/styles/global.css` (variables en haut du fichier) |
+| Liens Discord, YouTube, TikTok, adresse du serveur, bandeau, maintenance | `src/config/site.ts` |
+| Remplacer une image | `src/config/images.ts` (+ fichier dans `public/images/`) |
+| Mettre à jour le launcher | `src/config/launcher.ts` |
+| Contenu du jeu (armes, sorts, boss, donjons, métiers, lieux) | `src/data/game.ts` |
+| Présentation, systèmes, feuille de route | `src/data/project.ts` |
+| Galerie | `src/data/gallery.ts` |
+| FAQ, règlement, conditions, équipe, aide | `src/data/faq.ts`, `rules.ts`, `legal.ts`, `staff.ts`, `help.ts` |
+| Mentions légales | `src/pages/mentions-legales.astro` |
+| Couleurs et polices | `src/styles/global.css` |
+</details>
 
-### Remplacer une image temporaire
+<details>
+<summary><b>Ajouter une actualité</b></summary>
+<br>
 
-1. Dépose l'image dans `public/images/` (format conseillé : `.webp` ou `.jpg`).
-2. Dans `src/config/images.ts`, remplace `src: null` par `src: 'images/mon-image.webp'` sur la bonne ligne.
-   Chaque entrée indique l'image attendue et ses proportions conseillées.
-
-### Ajouter une actualité
-
-Copie `src/content/news/_MODELE.md.txt` en `src/content/news/mon-article.md`, puis remplis l'en-tête :
+Copie `src/content/news/_MODELE.md.txt` en `src/content/news/mon-article.md` et remplis l'en-tête :
 
 ```markdown
 ---
@@ -131,61 +170,21 @@ pinned: false
 
 Texte en **Markdown**.
 ```
+</details>
 
-L'article apparaît automatiquement sur l'accueil, dans la liste, dans la recherche et dans le flux RSS.
+<details>
+<summary><b>Logo, bannière et déploiement</b></summary>
+<br>
 
-### Ajouter le launcher
+Les fichiers officiels sont dans `public/brand/original/`. Les versions à fond transparent se régénèrent avec `python3 scripts/detourer.py`.
 
-1. Sur GitHub : onglet **Releases** › **Draft a new release**, glisse le `.exe` et le `.AppImage`, publie.
-2. Copie le lien de chaque fichier dans `src/config/launcher.ts` (`url`), avec `version` et `size`.
-   Les boutons deviennent de vrais téléchargements, sans autre modification.
-
-### Logo et bannière
-
-Les fichiers officiels sont dans `public/brand/original/` et ne sont jamais modifiés.
-Les versions à fond transparent (`public/brand/`) sont générées par :
-
-```bash
-python3 scripts/detourer.py
-```
-
-Pour une nouvelle version du logo ou de la bannière : remplace le fichier dans `public/brand/original/`
-(même nom), relance le script, puis mets à jour les dimensions dans `src/config/images.ts` si elles changent.
-
-## Déploiement
-
-Le site se publie **automatiquement** : chaque envoi sur la branche `main` lance le workflow
-`.github/workflows/deploy.yml`, qui installe les dépendances, construit le site, vérifie les liens,
-puis le met en ligne sur GitHub Pages.
-
-Première mise en place (déjà faite pour ce dépôt) : **Settings › Pages › Source : GitHub Actions**.
-
-### Nom de domaine personnalisé
-
-1. Ajoute le domaine dans **Settings › Pages › Custom domain**.
-2. Dans `astro.config.mjs`, mets `SITE` sur ton domaine et `BASE` sur `'/'`
-   (ou définis les variables `SITE_URL` et `BASE_PATH` dans le workflow).
-
-## Structure du projet
-
-```
-├── .github/workflows/deploy.yml   Déploiement automatique
-├── docs/                          Captures et notes de conception
-├── public/
-│   ├── brand/original/            Logo et bannière officiels (intouchés)
-│   ├── brand/                     Versions détourées
-│   └── images/                    Images du site (news, galerie, staff…)
-├── scripts/                       Détourage, vérification des liens
-└── src/
-    ├── config/                    Réglages : site, images, launcher
-    ├── data/                      Contenus : projet, règlement, FAQ, staff, galerie, aide
-    ├── content/news/              Actualités en Markdown
-    ├── components/                Éléments réutilisables (en-tête, pied de page, recherche…)
-    ├── layouts/                   Gabarit commun (SEO, en-tête, pied de page)
-    ├── pages/                     Une page = un fichier
-    └── styles/                    Système visuel
-```
+Chaque envoi sur `main` lance `.github/workflows/deploy.yml` : construction, vérification des liens, puis mise en ligne sur GitHub Pages.
+Pour un nom de domaine : **Settings › Pages › Custom domain**, puis `SITE` et `BASE` dans `astro.config.mjs`.
+</details>
 
 ---
 
-<sub>MYRHAL n'est pas affilié à Mojang Studios ni à Microsoft. Minecraft est une marque de Mojang Studios.</sub>
+<p align="center">
+  <sub>MYRHAL n'est pas affilié à Mojang Studios ni à Microsoft. Minecraft est une marque de Mojang Studios.</sub><br>
+  <a href="https://roxyfr.github.io/myrhal-site/"><b>roxyfr.github.io/myrhal-site</b></a> ⚔️
+</p>
