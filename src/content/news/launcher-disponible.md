@@ -13,6 +13,6 @@ Le **launcher officiel de MYRHAL** est disponible en version **0.6.1** pour :
 - **Linux** ;
 - **macOS**.
 
-Il se télécharge depuis la page [Téléchargement](/myrhal-site/telechargement/).
+Il se télécharge depuis la page [Téléchargement](/Myrhal/telechargement/).
 
 > Le serveur est encore en développement. Les nouvelles versions du launcher seront annoncées ici et sur le Discord.

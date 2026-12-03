@@ -8,7 +8,7 @@ import { readFileSync, readdirSync, statSync, existsSync } from 'node:fs';
 import { join, extname } from 'node:path';
 
 const DIST = new URL('../dist/', import.meta.url).pathname;
-const BASE = (process.env.BASE_PATH ?? '/myrhal-site').replace(/\/$/, '');
+const BASE = (process.env.BASE_PATH ?? '/Myrhal').replace(/\/$/, '');
 const files = [];
 const walk = (d) => readdirSync(d).forEach((f) => { const p = join(d, f); statSync(p).isDirectory() ? walk(p) : files.push(p); });
 walk(DIST);

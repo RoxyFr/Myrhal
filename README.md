@@ -1,5 +1,5 @@
 <p align="center">
-  <a href="https://roxyfr.github.io/myrhal-site/"><img src="public/brand/logo-transparent.png" width="96" alt="Logo MYRHAL"></a>
+  <a href="https://roxyfr.github.io/Myrhal/"><img src="public/brand/logo-transparent.png" width="96" alt="Logo MYRHAL"></a>
 </p>
 
 <h1 align="center">MYRHAL</h1>
@@ -29,9 +29,9 @@
 </p>
 
 <p align="center">
-  <a href="https://roxyfr.github.io/myrhal-site/"><img src="docs/site.webp" width="760" alt="Le site de MYRHAL : clique pour l'ouvrir"></a>
+  <a href="https://roxyfr.github.io/Myrhal/"><img src="docs/site.webp" width="760" alt="Le site de MYRHAL : clique pour l'ouvrir"></a>
   <br>
-  <a href="https://roxyfr.github.io/myrhal-site/"><b>⚔️ Ouvrir le site de MYRHAL</b></a>
+  <a href="https://roxyfr.github.io/Myrhal/"><b>⚔️ Ouvrir le site de MYRHAL</b></a>
 </p>
 
 <p align="center">
@@ -76,20 +76,20 @@ Vraies captures du jeu. Clique sur une image pour ouvrir la galerie du site.
 
 <table>
   <tr>
-    <td align="center" width="50%"><a href="https://roxyfr.github.io/myrhal-site/galerie/"><img src="public/images/site/monde.webp" alt="Le monde"></a><br><sub>Le monde</sub></td>
-    <td align="center" width="50%"><a href="https://roxyfr.github.io/myrhal-site/galerie/"><img src="public/images/site/forteresse.webp" alt="Forteresse ensevelie"></a><br><sub>Forteresse ensevelie</sub></td>
+    <td align="center" width="50%"><a href="https://roxyfr.github.io/Myrhal/galerie/"><img src="public/images/site/monde.webp" alt="Le monde"></a><br><sub>Le monde</sub></td>
+    <td align="center" width="50%"><a href="https://roxyfr.github.io/Myrhal/galerie/"><img src="public/images/site/forteresse.webp" alt="Forteresse ensevelie"></a><br><sub>Forteresse ensevelie</sub></td>
   </tr>
   <tr>
-    <td align="center"><a href="https://roxyfr.github.io/myrhal-site/galerie/"><img src="public/images/gallery/bandits.webp" alt="Les bandits"></a><br><sub>Les bandits</sub></td>
-    <td align="center"><a href="https://roxyfr.github.io/myrhal-site/galerie/"><img src="public/images/site/panneau-destin.webp" alt="Panneau du Destin"></a><br><sub>Le Panneau du Destin</sub></td>
+    <td align="center"><a href="https://roxyfr.github.io/Myrhal/galerie/"><img src="public/images/gallery/bandits.webp" alt="Les bandits"></a><br><sub>Les bandits</sub></td>
+    <td align="center"><a href="https://roxyfr.github.io/Myrhal/galerie/"><img src="public/images/site/panneau-destin.webp" alt="Panneau du Destin"></a><br><sub>Le Panneau du Destin</sub></td>
   </tr>
 </table>
 
 <table>
   <tr>
-    <td align="center" width="33%"><a href="https://roxyfr.github.io/myrhal-site/galerie/"><img src="public/images/site/capitaine.webp" alt="Capitaine des bandits"></a><br><sub>Capitaine des bandits</sub></td>
-    <td align="center" width="33%"><a href="https://roxyfr.github.io/myrhal-site/galerie/"><img src="public/images/site/sorcier.webp" alt="Sorcier de braise"></a><br><sub>Sorcier de braise</sub></td>
-    <td align="center" width="33%"><a href="https://roxyfr.github.io/myrhal-site/galerie/"><img src="public/images/site/doyen.webp" alt="Doyen des géants"></a><br><sub>Doyen des géants</sub></td>
+    <td align="center" width="33%"><a href="https://roxyfr.github.io/Myrhal/galerie/"><img src="public/images/site/capitaine.webp" alt="Capitaine des bandits"></a><br><sub>Capitaine des bandits</sub></td>
+    <td align="center" width="33%"><a href="https://roxyfr.github.io/Myrhal/galerie/"><img src="public/images/site/sorcier.webp" alt="Sorcier de braise"></a><br><sub>Sorcier de braise</sub></td>
+    <td align="center" width="33%"><a href="https://roxyfr.github.io/Myrhal/galerie/"><img src="public/images/site/doyen.webp" alt="Doyen des géants"></a><br><sub>Doyen des géants</sub></td>
   </tr>
 </table>
 
@@ -126,13 +126,13 @@ Responsive, accessible au clavier, sans cookie ni mesure d'audience.
 Prérequis : [Node.js](https://nodejs.org) 22.22 ou plus récent et Git.
 
 ```bash
-git clone https://github.com/RoxyFr/myrhal-site.git
-cd myrhal-site
+git clone https://github.com/RoxyFr/Myrhal.git
+cd Myrhal
 npm install
 npm run dev
 ```
 
-Puis ouvre <http://localhost:4321/myrhal-site/>. `npm test` construit le site et vérifie tous les liens et images.
+Puis ouvre <http://localhost:4321/Myrhal/>. `npm test` construit le site et vérifie tous les liens et images.
 </details>
 
 <details>
@@ -186,5 +186,5 @@ Pour un nom de domaine : **Settings › Pages › Custom domain**, puis `SITE` e
 
 <p align="center">
   <sub>MYRHAL n'est pas affilié à Mojang Studios ni à Microsoft. Minecraft est une marque de Mojang Studios.</sub><br>
-  <a href="https://roxyfr.github.io/myrhal-site/"><b>roxyfr.github.io/myrhal-site</b></a> ⚔️
+  <a href="https://roxyfr.github.io/Myrhal/"><b>roxyfr.github.io/Myrhal</b></a> ⚔️
 </p>

@@ -5,7 +5,7 @@ import sitemap from '@astrojs/sitemap';
 // Adresse publique du site. Si tu passes sur un nom de domaine perso :
 //   SITE_URL = 'https://www.ton-domaine.fr' et BASE_PATH = '/'
 const SITE = process.env.SITE_URL ?? 'https://roxyfr.github.io';
-const BASE = process.env.BASE_PATH ?? '/myrhal-site';
+const BASE = process.env.BASE_PATH ?? '/Myrhal';
 
 export default defineConfig({
   site: SITE,

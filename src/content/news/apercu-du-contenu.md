@@ -21,6 +21,6 @@ Les donjons sont **générés aléatoirement** et se jouent seul ou en groupe. L
 
 Le **Panneau du Destin** fait progresser armes, armures, outils et métiers à force de pratique. Dix artisans transforment le bois, les minerais, le coton et le poisson récoltés.
 
-Tout le détail est sur la page [Le serveur](/myrhal-site/serveur/) et sur l'accueil.
+Tout le détail est sur la page [Le serveur](/Myrhal/serveur/) et sur l'accueil.
 
 > Ce contenu est en développement et peut encore évoluer.
