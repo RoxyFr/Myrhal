@@ -4,7 +4,6 @@ import PageHero from '../components/PageHero.astro';
 import { links } from '../config/site';
 import { url } from '../lib/url';
 
-const contacts = ['moi.0495', 'roxy.ytb.fr'];
 ---
 <BaseLayout title="Mentions légales" description="Mentions légales du site officiel de MYRHAL : éditeur, hébergeur et contact.">
   <PageHero title="Mentions légales" intro="Informations prévues par la loi n° 2004-575 du 21 juin 2004 pour la confiance dans l’économie numérique (LCEN)." crumbs={[{ label: 'Mentions légales' }]} />
@@ -19,8 +18,7 @@ const contacts = ['moi.0495', 'roxy.ytb.fr'];
 
       <section>
         <h2>Contact</h2>
-        <p>Par message privé sur Discord :</p>
-        <ul>{contacts.map((c) => <li><strong>{c}</strong></li>)}</ul>
+        <p>Par e-mail : <a href="mailto:myrhal.minecraft@gmail.com">myrhal.minecraft@gmail.com</a></p>
         {links.discord && <p>Ou sur le <a href={links.discord} target="_blank" rel="noopener">Discord officiel de MYRHAL</a>.</p>}
       </section>
 
