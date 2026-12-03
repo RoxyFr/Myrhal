@@ -39,6 +39,9 @@ export const gallery: GalleryItem[] = [
   { src: 'images/gallery/temple-grec.webp', title: 'Le Temple grec', category: 'villes', scene: 'city', ratio: '16 / 10' },
   { src: 'images/gallery/volcan.webp', title: 'Le Volcan', category: 'paysages', scene: 'landscape', ratio: '16 / 10' },
   { src: 'images/gallery/salle-forteresse.webp', title: 'Une salle de la Forteresse ensevelie', category: 'donjons', scene: 'dungeon', ratio: '16 / 10' },
+  { src: 'images/gallery/capitaine.webp', title: 'Le Capitaine des bandits', category: 'creatures', scene: 'boss', ratio: '1000 / 1049' },
   { src: 'images/gallery/sorcier-arene.webp', title: 'Le Sorcier de braise', category: 'creatures', scene: 'boss', ratio: '4 / 5' },
+  { src: 'images/gallery/doyen.webp', title: 'Le Doyen des géants', category: 'creatures', scene: 'boss', ratio: '1000 / 1049' },
+  { src: 'images/gallery/bandits.webp', title: 'Les bandits, du tier I au tier IV', category: 'creatures', scene: 'monster', ratio: '16 / 9' },
   { src: 'images/gallery/equipements.webp', title: 'Armures et armes', category: 'equipements', scene: 'equipment', ratio: '16 / 10' },
 ];
