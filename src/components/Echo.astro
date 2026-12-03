@@ -1,7 +1,27 @@
+<dialog class="rck" aria-label="MYRHAL"><button type="button" class="rck-x" aria-label="Fermer">✕</button><div class="rck-frame"></div></dialog>
+
 <script>
   const __d = (s: string) => new TextDecoder().decode(Uint8Array.from(atob(s), (c) => c.charCodeAt(0)));
+  const dlg = document.querySelector<HTMLDialogElement>('dialog.rck')!;
+  const box = dlg.querySelector<HTMLElement>('.rck-frame')!;
   const WORD = __d('cmljaw==');
   let pos = 0;
+
+  function open() {
+    if (document.querySelector('dialog[open]')) return;
+    const f = document.createElement('iframe');
+    f.src = __d('aHR0cHM6Ly93d3cueW91dHViZS1ub2Nvb2tpZS5jb20vZW1iZWQvZFF3NHc5V2dYY1E/YXV0b3BsYXk9MSZyZWw9MA==');
+    f.allow = 'autoplay; encrypted-media; fullscreen';
+    f.allowFullscreen = true;
+    f.title = 'MYRHAL';
+    box.replaceChildren(f);
+    dlg.showModal();
+  }
+  const close = () => dlg.close();
+  dlg.addEventListener('close', () => box.replaceChildren());
+  dlg.querySelector('.rck-x')!.addEventListener('click', close);
+  dlg.addEventListener('click', (e) => { if (e.target === dlg) close(); });
+
   addEventListener('keydown', (e) => {
     if (e.ctrlKey || e.metaKey || e.altKey) return;
     if (document.querySelector('dialog[open]')) return;
@@ -9,6 +29,15 @@
     if (t.closest && t.closest('input, textarea, select, [contenteditable]')) return;
     const k = e.key.toLowerCase();
     pos = k === WORD[pos] ? pos + 1 : k === WORD[0] ? 1 : 0;
-    if (pos === WORD.length) { pos = 0; location.href = __d('aHR0cHM6Ly93d3cueW91dHViZS5jb20vd2F0Y2g/dj1kUXc0dzlXZ1hjUQ=='); }
+    if (pos === WORD.length) { pos = 0; open(); }
   });
 </script>
+
+<style is:global>
+  .rck { padding: 0; border: 0; background: transparent; max-width: none; max-height: none; overflow: visible; }
+  .rck::backdrop { background: rgb(0 0 0 / .88); }
+  .rck-frame { width: min(960px, calc(100vw - 24px)); aspect-ratio: 16 / 9; border-radius: 12px; overflow: hidden; background: #000; box-shadow: 0 30px 90px rgb(0 0 0 / .7); }
+  .rck-frame iframe { width: 100%; height: 100%; border: 0; display: block; }
+  .rck-x { position: absolute; top: -48px; right: 0; width: 40px; height: 40px; border-radius: 50%; background: rgb(255 255 255 / .1); border: 1px solid rgb(255 255 255 / .3); color: #fff; cursor: pointer; }
+  .rck-x:hover { background: rgb(255 255 255 / .2); }
+</style>
