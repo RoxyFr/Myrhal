@@ -42,6 +42,6 @@ export const gallery: GalleryItem[] = [
   { src: 'images/gallery/capitaine.webp', title: 'Le Capitaine des bandits', category: 'creatures', scene: 'boss', ratio: '1000 / 1049' },
   { src: 'images/gallery/sorcier-arene.webp', title: 'Le Sorcier de braise', category: 'creatures', scene: 'boss', ratio: '4 / 5' },
   { src: 'images/gallery/doyen.webp', title: 'Le Doyen des géants', category: 'creatures', scene: 'boss', ratio: '1000 / 1049' },
-  { src: 'images/gallery/bandits.webp', title: 'Les bandits, du tier I au tier IV', category: 'creatures', scene: 'monster', ratio: '16 / 9' },
+  { src: 'images/gallery/bandits.webp', title: 'Les bandits de la Forteresse ensevelie', category: 'creatures', scene: 'monster', ratio: '16 / 9' },
   { src: 'images/gallery/equipements.webp', title: 'Armures et armes', category: 'equipements', scene: 'equipment', ratio: '16 / 10' },
 ];

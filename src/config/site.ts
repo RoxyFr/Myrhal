@@ -102,7 +102,6 @@ export const footerNav = [
     items: [
       { label: "L'équipe", href: '/equipe/' },
       { label: "Centre d'aide", href: '/aide/' },
-      { label: 'Flux RSS', href: '/rss.xml' },
     ],
   },
 ];
