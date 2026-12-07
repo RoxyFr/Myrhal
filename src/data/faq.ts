@@ -21,7 +21,7 @@ export const faq = [
     title: 'Jouer',
     items: [
       { q: 'Comment rejoindre le serveur ?', a: 'Via le launcher officiel MYRHAL, qui installe automatiquement le mod. Il est disponible pour Windows, macOS et Linux sur la <a href="{base}telechargement/">page Téléchargement</a>.' },
-      { q: 'Quelle version de Minecraft faut-il ?', a: 'MYRHAL tourne en Minecraft 26.3 avec Fabric. Le launcher officiel installe tout automatiquement : rien à configurer. L’adresse et les modalités d’accès seront communiquées sur Discord au moment de l’ouverture.' },
+      { q: 'Quelle version de Minecraft faut-il ?', a: 'MYRHAL tourne en Minecraft 26.3 avec Fabric. Le launcher officiel installe tout automatiquement : rien à configurer. On rejoint le serveur uniquement depuis le launcher : aucune adresse à saisir.' },
       { q: 'Le launcher est-il disponible sur Mac ?', a: 'Oui. Un seul fichier .dmg fonctionne sur tous les Mac, Intel comme Apple Silicon (M1, M2, M3…). Ouvre le .dmg et glisse MYRHAL Launcher dans Applications. Au premier lancement, va dans Réglages Système › Confidentialité et sécurité, puis clique sur « Ouvrir quand même ».' },
       { q: 'Faut-il un compte Minecraft officiel ?', a: 'Oui : connecte-toi dans le launcher avec le compte Microsoft qui possède Minecraft Java Edition. Le launcher installe ensuite Minecraft, Java et les mods tout seul.' },
       { q: 'Windows affiche « Windows a protégé votre ordinateur », que faire ?', a: 'C’est normal pour un nouveau logiciel. Clique sur « Informations complémentaires », puis sur « Exécuter quand même ».' },

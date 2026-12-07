@@ -103,7 +103,7 @@ Vraies captures du jeu. Clique sur une image pour ouvrir la galerie du site.
 3. Il faut un compte Minecraft officiel.
 
 > [!NOTE]
-> Le serveur est encore en développement. L'adresse et l'ouverture seront annoncées sur le [Discord](https://discord.gg/7UWvUwyk9R).
+> Le serveur est encore en développement. On le rejoint uniquement depuis le launcher. L'ouverture sera annoncée sur le [Discord](https://discord.gg/7UWvUwyk9R).
 
 ## 🌐 Le site
 

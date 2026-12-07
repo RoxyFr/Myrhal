@@ -49,7 +49,7 @@ export const statusLabels: Record<string, string> = {
 export const roadmap = [
   { step: 'Développement du mod', state: 'en-cours', text: 'Le mod personnalisé qui servira de base au serveur est en cours de création.' },
   { step: 'Phase de bêta-test', state: 'a-venir', text: 'Des bêta-testeurs sélectionnés testeront le mod avant l’ouverture.' },
-  { step: 'Ouverture publique du serveur', state: 'a-venir', text: 'L’adresse, la version et les modalités d’accès seront annoncées sur Discord.' },
+  { step: 'Ouverture publique du serveur', state: 'a-venir', text: 'La date et les modalités d’accès seront annoncées sur Discord. On rejoindra le serveur uniquement depuis le launcher.' },
 ] as const;
 
 export const roadmapStateLabels = { 'en-cours': 'En cours', 'a-venir': 'À venir', termine: 'Terminé' } as const;
