@@ -116,6 +116,7 @@ Vraies captures du jeu. Clique sur une image pour ouvrir la galerie du site.
 | 📥 Téléchargement | Launcher Windows, Linux et macOS, détection du système |
 | 👥 Équipe, ❓ FAQ, 📜 Règlement | Avec recherche sur tout le site (`Ctrl+K`) |
 | ⚖️ Conditions, Mentions légales | Propriété du mod et du launcher, éditeur, hébergeur, contact |
+| 🔗 Pied de page | Liens Discord, YouTube, TikTok et GitHub sur toutes les pages |
 
 > [!IMPORTANT]
 > **Tous droits réservés.** Le code, les textes, les images, le logo et le nom MYRHAL appartiennent à l'équipe MYRHAL.
