@@ -41,6 +41,7 @@ export const links = {
   discordInviteCode: '7UWvUwyk9R' as string | null,
   youtube: 'https://www.youtube.com/@Myrhal' as string | null,
   tiktok: 'https://www.tiktok.com/@myrhal_' as string | null,
+  github: 'https://github.com/RoxyFr/Myrhal' as string | null,
 };
 
 /**
