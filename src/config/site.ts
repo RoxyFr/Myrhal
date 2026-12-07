@@ -16,10 +16,11 @@ export const site = {
   /**
    * État du serveur Minecraft.
    *  - 'development' : en développement (pas encore ouvert)
+   *  - 'beta'        : bêta fermée (bêta-testeurs sélectionnés)
    *  - 'open'        : ouvert
    *  - 'maintenance' : maintenance en cours
    */
-  status: 'development' as 'development' | 'open' | 'maintenance',
+  status: 'beta' as 'development' | 'beta' | 'open' | 'maintenance',
 
   /**
    * Adresse du serveur Minecraft. Laisse `null` tant qu'elle n'existe pas :
@@ -51,8 +52,8 @@ export const links = {
  */
 export const announcement = {
   enabled: true,
-  id: 'site-en-ligne-2026-12',
-  text: 'Le site officiel de MYRHAL est en ligne. Le serveur est encore en développement : suis son avancée sur Discord.',
+  id: 'beta-fermee-2026-12',
+  text: 'La bêta fermée de MYRHAL a commencé : les bêta-testeurs sélectionnés jouent via le launcher. Suis son avancée sur Discord.',
   linkLabel: 'Rejoindre le Discord',
   /** Lien interne ('/actualites/') ou externe ('https://…'). */
   linkHref: 'https://discord.gg/7UWvUwyk9R',

@@ -7,11 +7,11 @@
 <p align="center">
   <b>Le site officiel de MYRHAL, serveur Minecraft MMORPG médiéval-fantastique.</b><br>
   Un monde à explorer, des donjons à vaincre, bâti sur un mod original.<br>
-  Serveur <b>en développement</b> · Minecraft <b>26.3</b> avec <b>Fabric</b>.
+  Serveur <b>en bêta fermée</b> · Minecraft <b>26.3</b> avec <b>Fabric</b>.
 </p>
 
 <p align="center">
-  <img src="https://img.shields.io/badge/Statut-En_développement-c9a45c?style=for-the-badge" alt="En développement">
+  <img src="https://img.shields.io/badge/Statut-Bêta_fermée-c9a45c?style=for-the-badge" alt="Bêta fermée">
   <img src="https://img.shields.io/badge/Minecraft-26.3_Fabric-5b8a3c?style=for-the-badge" alt="Minecraft 26.3 Fabric">
   <img src="https://img.shields.io/badge/Launcher-0.8.0-8a5a2b?style=for-the-badge" alt="Launcher 0.8.0">
 </p>
@@ -103,7 +103,7 @@ Vraies captures du jeu. Clique sur une image pour ouvrir la galerie du site.
 3. Il faut un compte Minecraft officiel.
 
 > [!NOTE]
-> Le serveur est encore en développement. On le rejoint uniquement depuis le launcher. L'ouverture sera annoncée sur le [Discord](https://discord.gg/7UWvUwyk9R).
+> Le serveur est en bêta fermée : seuls les bêta-testeurs sélectionnés peuvent jouer, uniquement depuis le launcher. L'ouverture publique sera annoncée sur le [Discord](https://discord.gg/7UWvUwyk9R).
 
 ## 🌐 Le site
 
