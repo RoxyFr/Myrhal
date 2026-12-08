@@ -3,7 +3,7 @@ title: Recrutement, rejoins l'équipe
 date: 2026-11-25
 category: recrutement
 excerpt: Helpers, modérateurs, développeurs et créateurs de contenu. Le projet grandit et cherche des personnes motivées.
-image: images/news/recrutement.webp
+image: /images/news/recrutement.webp
 imageScene: guild
 ---
 

@@ -3,7 +3,7 @@ title: Premier aperçu du contenu du jeu
 date: 2026-12-03
 category: developpement
 excerpt: Cinq armes et leurs sorts, des donjons générés aléatoirement, trois boss et dix métiers. Tour d'horizon de ce qui est en développement.
-image: images/site/capitaine.webp
+image: /images/site/capitaine.webp
 imageScene: boss
 ---
 

@@ -3,7 +3,7 @@ title: Le launcher MYRHAL est disponible
 date: 2026-12-03
 category: annonce
 excerpt: Le launcher officiel est téléchargeable pour Windows, Linux et macOS depuis la page Téléchargement.
-image: images/site/launcher.webp
+image: /images/site/launcher.webp
 imageScene: world
 ---
 

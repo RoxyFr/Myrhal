@@ -3,7 +3,7 @@ title: Le mod est terminé, place à la bêta fermée
 date: 2026-12-08
 category: mise-a-jour
 excerpt: Le mod MYRHAL est terminé et se joue en bêta fermée. Au programme, de nouvelles armes, un nouveau donjon, des tenues de récolte et un journal de progression.
-image: images/news/beta-ferme.webp
+image: /images/news/beta-ferme.webp
 pinned: true
 ---
 

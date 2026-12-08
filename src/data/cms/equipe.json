@@ -6,7 +6,7 @@
       "name": "OrroDator",
       "role": "fondateur",
       "description": "À l’origine de MYRHAL. Fixe le cap du projet et veille à ce que l’univers reste cohérent, du mod jusqu’au serveur.",
-      "avatar": "images/staff/orrodator.png"
+      "avatar": "/images/staff/orrodator.png"
     },
     {
       "minecraftName": "RoxyFr",
@@ -14,7 +14,7 @@
       "name": "RoxyFr",
       "role": "co-fondateur",
       "description": "Bâtit les outils du projet : le Discord et ses bots, le site officiel et le launcher. Le premier contact de la communauté.",
-      "avatar": "images/staff/roxyfr.png"
+      "avatar": "/images/staff/roxyfr.png"
     },
     {
       "minecraftName": "",
@@ -22,7 +22,7 @@
       "name": "Claude",
       "role": "assistant-ia",
       "description": "Assistant IA d’Anthropic. A aidé à concevoir et développer le site officiel et le launcher de MYRHAL.",
-      "avatar": "images/staff/claude-skin.png"
+      "avatar": "/images/staff/claude-skin.png"
     }
   ],
   "recruitment": {
