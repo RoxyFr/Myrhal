@@ -97,13 +97,6 @@
       "category": "equipements",
       "scene": "equipment",
       "ratio": "16 / 10"
-    },
-    {
-      "src": "/images/capture-d-ecran-20261010-222527.png",
-      "title": "test",
-      "category": "villes",
-      "scene": "npc",
-      "ratio": "16 / 10"
     }
   ]
 }
