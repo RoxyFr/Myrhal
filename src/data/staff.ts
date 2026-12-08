@@ -9,6 +9,9 @@
  *  - placeholder: true → la carte est marquée « Emplacement temporaire ».
  */
 
+import cms from './cms/equipe.json';
+import { img, str } from './cms/clean';
+
 export const roles = [
   { id: 'fondateur', label: 'Fondateur', color: '#E9C77B' },
   { id: 'co-fondateur', label: 'Co-Fondateur', color: '#E3B866' },
@@ -31,20 +34,14 @@ export interface StaffMember {
   placeholder?: boolean;
 }
 
-export const members: StaffMember[] = [
-  { name: 'OrroDator', role: 'fondateur', description: 'À l’origine de MYRHAL. Fixe le cap du projet et veille à ce que l’univers reste cohérent, du mod jusqu’au serveur.', avatar: 'images/staff/orrodator.png', minecraftName: 'OrroDator' },
-  { name: 'RoxyFr', role: 'co-fondateur', description: 'Bâtit les outils du projet : le Discord et ses bots, le site officiel et le launcher. Le premier contact de la communauté.', avatar: 'images/staff/roxyfr.png', minecraftName: 'RoxyFr' },
-  { name: 'Claude', role: 'assistant-ia', description: 'Assistant IA d’Anthropic. A aidé à concevoir et développer le site officiel et le launcher de MYRHAL.', avatar: 'images/staff/claude-skin.png' },
-];
+export const members: StaffMember[] = cms.members.map((m) => ({
+  name: m.name,
+  role: m.role as RoleId,
+  description: m.description,
+  avatar: img(m.avatar),
+  minecraftName: str(m.minecraftName) ?? undefined,
+  placeholder: m.placeholder || undefined,
+}));
 
 /** Recrutement (source : annonce officielle du 25/11/2026). */
-export const recruitment = {
-  open: true,
-  positions: [
-    { title: 'Helpers et Modérateurs', text: 'Accueil des membres, entraide et respect du règlement.' },
-    { title: 'Développeurs', text: 'Contribution au mod (Java, modding Minecraft).' },
-    { title: 'Créateurs de contenu', text: 'Vidéos, streams et réseaux sociaux.' },
-  ],
-  profile: 'Maturité, disponibilité régulière, sens du travail en équipe et bonne connaissance de Discord et de Minecraft.',
-  howTo: 'Ouvre un ticket « Candidature au staff » sur le Discord en présentant ton profil, ton expérience et tes disponibilités. Toute candidature reçoit une réponse.',
-};
+export const recruitment = cms.recruitment;

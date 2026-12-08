@@ -1,3 +1,6 @@
+import cms from '../data/cms/site.json';
+import { str } from '../data/cms/clean';
+
 /**
  * ============================================================
  *  CONFIGURATION PRINCIPALE DU SITE MYRHAL
@@ -20,7 +23,7 @@ export const site = {
    *  - 'open'        : ouvert
    *  - 'maintenance' : maintenance en cours
    */
-  status: 'beta' as 'development' | 'beta' | 'open' | 'maintenance',
+  status: cms.status as 'development' | 'beta' | 'open' | 'maintenance',
 
   /**
    * Adresse du serveur Minecraft. Laisse `null` tant qu'elle n'existe pas :
@@ -37,12 +40,12 @@ export const site = {
  * l'icône reste affichée mais marquée « bientôt » et ne mène nulle part.
  */
 export const links = {
-  discord: 'https://discord.gg/7UWvUwyk9R' as string | null,
+  discord: str(cms.links.discord),
   /** Code de l'invitation Discord (sert au compteur de membres en direct). */
-  discordInviteCode: '7UWvUwyk9R' as string | null,
-  youtube: 'https://www.youtube.com/@Myrhal' as string | null,
-  tiktok: 'https://www.tiktok.com/@myrhal_' as string | null,
-  github: 'https://github.com/RoxyFr/Myrhal' as string | null,
+  discordInviteCode: str(cms.links.discordInviteCode),
+  youtube: str(cms.links.youtube),
+  tiktok: str(cms.links.tiktok),
+  github: str(cms.links.github),
 };
 
 /**
@@ -51,24 +54,16 @@ export const links = {
  * fermé l'ancienne verront la nouvelle.
  */
 export const announcement = {
-  enabled: true,
-  id: 'beta-fermee-2026-12',
-  text: 'La bêta fermée de MYRHAL a commencé : les bêta-testeurs sélectionnés jouent via le launcher. Suis son avancée sur Discord.',
-  linkLabel: 'Rejoindre le Discord',
-  /** Lien interne ('/actualites/') ou externe ('https://…'). */
-  linkHref: 'https://discord.gg/7UWvUwyk9R',
-  /** 'info' | 'important' */
-  tone: 'info' as 'info' | 'important',
+  ...cms.announcement,
+  linkHref: str(cms.announcement.linkHref) ?? '',
+  tone: cms.announcement.tone as 'info' | 'important',
 };
 
 /**
  * Mode maintenance du SITE (pas du serveur Minecraft).
  * Si `true`, toutes les pages affichent l'écran de maintenance.
  */
-export const maintenance = {
-  enabled: false,
-  message: 'Le site fait peau neuve. Reviens dans quelques instants.',
-};
+export const maintenance = cms.maintenance;
 
 /** Menu principal (court). Le reste est dans le pied de page. */
 export const mainNav = [

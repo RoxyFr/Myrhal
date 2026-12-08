@@ -7,6 +7,8 @@
  * à utiliser pour tout texte qui n'a pas été validé par l'équipe.
  */
 
+import cms from './cms/projet.json';
+
 export const pitch = {
   short: 'Un serveur Minecraft MMORPG médiéval-fantastique, bâti sur un mod original.',
   long:
@@ -19,24 +21,7 @@ export const pitch = {
  * Systèmes de jeu (repris du mod MMORPG Core, voir aussi src/data/game.ts).
  * `status` : 'conception' | 'developpement' | 'beta' | 'disponible'
  */
-export const systems = [
-  { id: 'armes', name: 'Armes et sorts', icon: 'sword', status: 'beta',
-    text: 'Sept familles d’armes, de l’épée au bâton totémique, chacune en deux versions avec leur attaque spéciale et leurs sorts.', provisoire: false },
-  { id: 'armures', name: 'Armures', icon: 'shield', status: 'beta',
-    text: 'Six spécialisations en tissu, cuir ou plaques, de l’Arcaniste au Gardien, et quatre tenues de récolte.', provisoire: false },
-  { id: 'progression', name: 'Progression', icon: 'spark', status: 'beta',
-    text: 'Le Panneau du Destin : armes, armures et métiers progressent avec la pratique, de Novice à Spécialiste, avec un journal de progression et ses récompenses.', provisoire: false },
-  { id: 'artisanat', name: 'Artisanat et récolte', icon: 'anvil', status: 'beta',
-    text: 'Bois, minerais, coton et pêche, transformés par dix artisans, du forgeron à la cuisinière.', provisoire: false },
-  { id: 'donjons', name: 'Donjons et boss', icon: 'skull', status: 'beta',
-    text: 'Des donjons générés aléatoirement, en solo ou en groupe, gardés par des boss.', provisoire: false },
-  { id: 'economie', name: 'Économie', icon: 'coin', status: 'beta',
-    text: 'Monnaie en pièces d’or, marché entre joueurs, banque et coffres aléatoires.', provisoire: false },
-  { id: 'montures', name: 'Montures et faune', icon: 'paw', status: 'beta',
-    text: 'Cerfs, sangliers, ours, loups et chauves-souris de selle, et toute une faune sauvage.', provisoire: false },
-  { id: 'exploration', name: 'Exploration et quêtes', icon: 'compass', status: 'beta',
-    text: 'Châteaux, temples et villages à parcourir. Les quêtes sont encore en conception.', provisoire: false },
-] as const;
+export const systems = cms.systems;
 
 export const statusLabels: Record<string, string> = {
   conception: 'En conception',
@@ -46,11 +31,7 @@ export const statusLabels: Record<string, string> = {
 };
 
 /** Feuille de route officielle (étapes dans l'ordre). */
-export const roadmap = [
-  { step: 'Développement du mod', state: 'termine', text: 'Le mod personnalisé sur lequel repose le serveur est terminé.' },
-  { step: 'Bêta fermée', state: 'en-cours', text: 'Des bêta-testeurs sélectionnés testent le mod avant l’ouverture, depuis le launcher.' },
-  { step: 'Ouverture publique du serveur', state: 'a-venir', text: 'La date et les modalités d’accès seront annoncées sur Discord. On rejoindra le serveur uniquement depuis le launcher.' },
-] as const;
+export const roadmap = cms.roadmap as { step: string; state: keyof typeof roadmapStateLabels; text: string }[];
 
 export const roadmapStateLabels = { 'en-cours': 'En cours', 'a-venir': 'À venir', termine: 'Terminé' } as const;
 

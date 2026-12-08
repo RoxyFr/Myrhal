@@ -1,0 +1,47 @@
+{
+  "members": [
+    {
+      "minecraftName": "OrroDator",
+      "placeholder": false,
+      "name": "OrroDator",
+      "role": "fondateur",
+      "description": "À l’origine de MYRHAL. Fixe le cap du projet et veille à ce que l’univers reste cohérent, du mod jusqu’au serveur.",
+      "avatar": "images/staff/orrodator.png"
+    },
+    {
+      "minecraftName": "RoxyFr",
+      "placeholder": false,
+      "name": "RoxyFr",
+      "role": "co-fondateur",
+      "description": "Bâtit les outils du projet : le Discord et ses bots, le site officiel et le launcher. Le premier contact de la communauté.",
+      "avatar": "images/staff/roxyfr.png"
+    },
+    {
+      "minecraftName": "",
+      "placeholder": false,
+      "name": "Claude",
+      "role": "assistant-ia",
+      "description": "Assistant IA d’Anthropic. A aidé à concevoir et développer le site officiel et le launcher de MYRHAL.",
+      "avatar": "images/staff/claude-skin.png"
+    }
+  ],
+  "recruitment": {
+    "open": true,
+    "positions": [
+      {
+        "title": "Helpers et Modérateurs",
+        "text": "Accueil des membres, entraide et respect du règlement."
+      },
+      {
+        "title": "Développeurs",
+        "text": "Contribution au mod (Java, modding Minecraft)."
+      },
+      {
+        "title": "Créateurs de contenu",
+        "text": "Vidéos, streams et réseaux sociaux."
+      }
+    ],
+    "profile": "Maturité, disponibilité régulière, sens du travail en équipe et bonne connaissance de Discord et de Minecraft.",
+    "howTo": "Ouvre un ticket « Candidature au staff » sur le Discord en présentant ton profil, ton expérience et tes disponibilités. Toute candidature reçoit une réponse."
+  }
+}

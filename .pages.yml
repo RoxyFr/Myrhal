@@ -1,7 +1,7 @@
-# Pages CMS (app.pagescms.org) : formulaire pour écrire les actualités.
+# Pages CMS (app.pagescms.org) : formulaires pour gérer le contenu du site.
 media:
-  input: public/images/news
-  output: /images/news
+  input: public/images
+  output: /images
 content:
   - name: news
     label: Actualités
@@ -11,16 +11,10 @@ content:
     view:
       fields: [title, date, category, draft]
       primary: title
-      default:
-        sort: date
-        order: desc
+      default: { sort: date, order: desc }
     fields:
       - { name: title, label: Titre, type: string, required: true }
-      - name: date
-        label: Date
-        type: date
-        required: true
-        options: { format: yyyy-MM-dd }
+      - { name: date, label: Date, type: date, required: true, options: { format: yyyy-MM-dd } }
       - name: category
         label: Catégorie
         type: select
@@ -34,14 +28,340 @@ content:
             - { name: communaute, label: Communauté }
             - { name: recrutement, label: Recrutement }
             - { name: developpement, label: Développement }
-      - { name: excerpt, label: Résumé (1 à 2 phrases), type: text, required: true }
-      - name: image
-        label: Image (facultative)
-        type: image
-        options: { extensions: [webp, jpg, jpeg, png], rename: true }
+      - { name: excerpt, label: "Résumé (1 à 2 phrases)", type: text, required: true }
+      - { name: image, label: "Image (facultative)", type: image, options: { path: news, extensions: [webp, jpg, jpeg, png], rename: true } }
       - { name: pinned, label: Mettre en avant, type: boolean, default: false }
-      - { name: draft, label: Brouillon (caché du site), type: boolean, default: false }
-      - name: body
-        label: Texte
-        type: rich-text
-        options: { format: markdown, media: false }
+      - { name: draft, label: "Brouillon (caché du site)", type: boolean, default: false }
+      - { name: body, label: Texte, type: rich-text, options: { format: markdown, media: false } }
+
+  - name: site
+    label: "Réglages : statut, annonce, maintenance, liens"
+    type: file
+    path: src/data/cms/site.json
+    format: json
+    fields:
+      - name: status
+        label: Statut du serveur
+        type: select
+        options:
+          values:
+            - { name: development, label: En développement }
+            - { name: beta, label: Bêta fermée }
+            - { name: open, label: Serveur ouvert }
+            - { name: maintenance, label: Maintenance }
+      - name: announcement
+        label: Bandeau d'annonce (haut du site)
+        type: object
+        fields:
+          - { name: enabled, label: Afficher le bandeau, type: boolean }
+          - { name: id, label: "Identifiant (change-le à chaque nouvelle annonce)", type: string }
+          - { name: text, label: Texte, type: text }
+          - { name: linkLabel, label: Texte du bouton, type: string }
+          - { name: linkHref, label: "Lien du bouton (https://… ou /actualites/…)", type: string }
+          - name: tone
+            label: Style
+            type: select
+            options: { values: [ { name: info, label: Information }, { name: important, label: Important } ] }
+      - name: maintenance
+        label: Mode maintenance du site
+        type: object
+        fields:
+          - { name: enabled, label: "Activer (tout le site affiche l'écran de maintenance)", type: boolean }
+          - { name: message, label: Message, type: text }
+      - name: links
+        label: "Liens (laisser vide = « bientôt »)"
+        type: object
+        fields:
+          - { name: discord, label: Discord, type: string }
+          - { name: discordInviteCode, label: "Code d'invitation Discord (compteur de membres)", type: string }
+          - { name: youtube, label: YouTube, type: string }
+          - { name: tiktok, label: TikTok, type: string }
+          - { name: github, label: GitHub, type: string }
+
+  - name: galerie
+    label: Galerie
+    type: file
+    path: src/data/cms/galerie.json
+    format: json
+    fields:
+      - name: items
+        label: Images
+        type: object
+        list: true
+        fields:
+          - { name: src, label: Image, type: image, options: { path: gallery, extensions: [webp, jpg, jpeg, png], rename: true } }
+          - { name: title, label: Titre, type: string, required: true }
+          - name: category
+            label: Catégorie
+            type: select
+            options:
+              values:
+                - { name: paysages, label: Paysages }
+                - { name: villes, label: Villes }
+                - { name: donjons, label: Donjons }
+                - { name: creatures, label: Créatures et boss }
+                - { name: equipements, label: Équipements }
+                - { name: evenements, label: Événements }
+          - { name: scene, label: "Illustration si pas d'image", type: select, options: { values: [world, landscape, city, dungeon, boss, monster, equipment, class, npc, event, avatar, guild, quest] } }
+          - { name: ratio, label: "Proportions (ex. 16 / 10, 4 / 5)", type: string, default: "16 / 10" }
+
+  - name: faq
+    label: FAQ
+    type: file
+    path: src/data/cms/faq.json
+    format: json
+    fields:
+      - name: categories
+        label: Catégories
+        type: object
+        list: true
+        fields:
+          - { name: id, label: "Identifiant (sans espace)", type: string }
+          - { name: title, label: Titre, type: string }
+          - name: items
+            label: Questions
+            type: object
+            list: true
+            fields:
+              - { name: q, label: Question, type: string }
+              - { name: a, label: "Réponse (HTML simple accepté : <a>, <strong>)", type: text }
+
+  - name: projet
+    label: "Systèmes de jeu et feuille de route"
+    type: file
+    path: src/data/cms/projet.json
+    format: json
+    fields:
+      - name: systems
+        label: Systèmes de jeu (cartes)
+        type: object
+        list: true
+        fields:
+          - { name: id, label: "Identifiant (sans espace)", type: string }
+          - { name: name, label: Nom, type: string }
+          - { name: icon, label: Icône, type: select, options: { values: [shield, spark, sword, anvil, scroll, skull, coin, compass, dagger, bow, flame, leaf, paw] } }
+          - name: status
+            label: Statut
+            type: select
+            options:
+              values:
+                - { name: conception, label: En conception }
+                - { name: developpement, label: En développement }
+                - { name: beta, label: Bêta fermée }
+                - { name: disponible, label: Disponible }
+          - { name: text, label: Texte, type: text }
+          - { name: provisoire, label: "Marquer « Texte provisoire »", type: boolean }
+      - name: roadmap
+        label: Feuille de route
+        type: object
+        list: true
+        fields:
+          - { name: step, label: Étape, type: string }
+          - name: state
+            label: État
+            type: select
+            options: { values: [ { name: termine, label: Terminé }, { name: en-cours, label: En cours }, { name: a-venir, label: À venir } ] }
+          - { name: text, label: Texte, type: text }
+
+  - name: equipe
+    label: Équipe et recrutement
+    type: file
+    path: src/data/cms/equipe.json
+    format: json
+    fields:
+      - name: members
+        label: Membres
+        type: object
+        list: true
+        fields:
+          - { name: name, label: Pseudo, type: string, required: true }
+          - name: role
+            label: Rôle
+            type: select
+            options:
+              values:
+                - { name: fondateur, label: Fondateur }
+                - { name: co-fondateur, label: Co-Fondateur }
+                - { name: administrateur, label: Administrateur }
+                - { name: responsable, label: Responsable }
+                - { name: moderateur, label: Modérateur }
+                - { name: helper, label: Helper }
+                - { name: developpeur, label: Développeur }
+                - { name: assistant-ia, label: Assistant IA }
+          - { name: description, label: Description, type: text }
+          - { name: avatar, label: "Avatar (vide = tête Minecraft)", type: image, options: { path: staff, extensions: [webp, jpg, jpeg, png], rename: true } }
+          - { name: minecraftName, label: Pseudo Minecraft, type: string }
+          - { name: placeholder, label: "Emplacement temporaire", type: boolean }
+      - name: recruitment
+        label: Recrutement
+        type: object
+        fields:
+          - { name: open, label: Recrutement ouvert, type: boolean }
+          - name: positions
+            label: Postes
+            type: object
+            list: true
+            fields:
+              - { name: title, label: Poste, type: string }
+              - { name: text, label: Description, type: text }
+          - { name: profile, label: Profil recherché, type: text }
+          - { name: howTo, label: Comment postuler, type: text }
+
+  - name: reglement
+    label: Règlement
+    type: file
+    path: src/data/cms/reglement.json
+    format: json
+    fields:
+      - { name: intro, label: Introduction, type: text }
+      - { name: updated, label: Date de mise à jour, type: date, options: { format: yyyy-MM-dd } }
+      - name: sections
+        label: Sections
+        type: object
+        list: true
+        fields:
+          - { name: id, label: "Identifiant (sans espace)", type: string }
+          - { name: title, label: Titre, type: string }
+          - { name: note, label: Note, type: text }
+          - name: rules
+            label: Règles
+            type: object
+            list: true
+            fields:
+              - { name: title, label: Titre, type: string }
+              - { name: text, label: Texte, type: text }
+      - name: sanctions
+        label: Sanctions
+        type: object
+        fields:
+          - { name: text, label: Texte, type: text }
+          - { name: scale, label: Échelle des sanctions, type: string, list: true }
+          - { name: footer, label: Note de bas de page, type: text }
+
+  - name: jeu
+    label: "Le jeu (armes, donjons, boss, montures…)"
+    type: file
+    path: src/data/cms/jeu.json
+    format: json
+    fields:
+      - name: weapons
+        label: Armes
+        type: object
+        list: true
+        fields:
+          - { name: id, label: "Identifiant (sans espace)", type: string }
+          - { name: name, label: Nom, type: string }
+          - { name: icon, label: Icône, type: select, options: { values: [shield, spark, sword, anvil, scroll, skull, coin, compass, dagger, bow, flame, leaf, paw] } }
+          - { name: role, label: Rôle, type: string }
+          - { name: special, label: Attaque spéciale, type: string }
+          - name: spells
+            label: Sorts (5)
+            type: object
+            list: true
+            fields:
+              - { name: name, label: Nom, type: string }
+              - { name: text, label: Effet, type: text }
+          - name: variant
+            label: "Deuxième version (sorts 3 à 5)"
+            type: object
+            fields:
+              - { name: name, label: Nom, type: string }
+              - { name: special, label: Attaque spéciale, type: string }
+              - name: spells
+                label: Sorts 3 à 5
+                type: object
+                list: true
+                fields:
+                  - { name: name, label: Nom, type: string }
+                  - { name: text, label: Effet, type: text }
+      - name: armorFamilies
+        label: Armures
+        type: object
+        list: true
+        fields:
+          - { name: family, label: Famille, type: string }
+          - { name: sets, label: Ensembles, type: string, list: true }
+          - { name: text, label: Texte, type: text }
+      - name: progression
+        label: Progression
+        type: object
+        fields:
+          - { name: tiers, label: Tiers, type: string, list: true }
+          - { name: qualities, label: Qualités, type: string, list: true }
+          - { name: points, label: Points clés, type: text, list: true }
+      - name: dungeons
+        label: Donjons
+        type: object
+        list: true
+        fields:
+          - { name: id, label: "Identifiant (sans espace)", type: string }
+          - { name: name, label: Nom, type: string }
+          - { name: tiers, label: Tiers, type: string }
+          - { name: imageKey, label: "Image (voir « Images du site »)", type: select, options: { values: [heroWorld, universe, city, boss, boss2, boss3, boss4, boss5, monster1, monster2, monster3, dungeon, dungeon2, legendaryGear, classArt, npc, event, guild, quest, dungeon3, lore, progression, exploration, launcherPreview] } }
+          - { name: text, label: Texte, type: text }
+          - { name: bosses, label: Boss, type: string, list: true }
+          - { name: foes, label: Ennemis, type: string, list: true }
+      - { name: dungeonRules, label: Règles des donjons, type: text, list: true }
+      - name: bosses
+        label: Boss
+        type: object
+        list: true
+        fields:
+          - { name: name, label: Nom, type: string }
+          - { name: where, label: Lieu, type: string }
+          - { name: text, label: Texte, type: text }
+          - { name: imageKey, label: "Image (voir « Images du site »)", type: select, options: { values: [heroWorld, universe, city, boss, boss2, boss3, boss4, boss5, monster1, monster2, monster3, dungeon, dungeon2, legendaryGear, classArt, npc, event, guild, quest, dungeon3, lore, progression, exploration, launcherPreview] } }
+      - name: creatures
+        label: Créatures
+        type: object
+        list: true
+        fields:
+          - { name: name, label: Nom, type: string }
+          - { name: text, label: Texte, type: text }
+          - { name: imageKey, label: "Image (voir « Images du site »)", type: select, options: { values: [heroWorld, universe, city, boss, boss2, boss3, boss4, boss5, monster1, monster2, monster3, dungeon, dungeon2, legendaryGear, classArt, npc, event, guild, quest, dungeon3, lore, progression, exploration, launcherPreview] } }
+      - { name: mounts, label: Montures, type: string, list: true }
+      - name: professions
+        label: Métiers
+        type: object
+        fields:
+          - { name: artisans, label: Artisans, type: string, list: true }
+          - { name: gathering, label: Récolte, type: string, list: true }
+      - { name: economy, label: Économie, type: text, list: true }
+      - name: places
+        label: Lieux
+        type: object
+        list: true
+        fields:
+          - { name: group, label: Groupe, type: string }
+          - { name: items, label: Lieux, type: string, list: true }
+
+  - name: images
+    label: Images du site
+    type: file
+    path: src/data/cms/images.json
+    format: json
+    fields:
+      - { name: heroWorld, label: "Image de présentation du monde MYRHAL (heroWorld)", type: image, options: { path: site, extensions: [webp, jpg, jpeg, png], rename: true } }
+      - { name: universe, label: "Image d'un paysage de MYRHAL (universe)", type: image, options: { path: site, extensions: [webp, jpg, jpeg, png], rename: true } }
+      - { name: city, label: "Capture d'écran d'une ville (city)", type: image, options: { path: site, extensions: [webp, jpg, jpeg, png], rename: true } }
+      - { name: boss, label: "Illustration du Capitaine des bandits (boss)", type: image, options: { path: site, extensions: [webp, jpg, jpeg, png], rename: true } }
+      - { name: boss2, label: "Illustration du Sorcier de braise (boss2)", type: image, options: { path: site, extensions: [webp, jpg, jpeg, png], rename: true } }
+      - { name: boss3, label: "Illustration du Doyen des géants (boss3)", type: image, options: { path: site, extensions: [webp, jpg, jpeg, png], rename: true } }
+      - { name: boss4, label: "Illustration du Roi déchu (boss4)", type: image, options: { path: site, extensions: [webp, jpg, jpeg, png], rename: true } }
+      - { name: boss5, label: "Illustration de la Liche (boss5)", type: image, options: { path: site, extensions: [webp, jpg, jpeg, png], rename: true } }
+      - { name: monster1, label: "Image des bandits (monster1)", type: image, options: { path: site, extensions: [webp, jpg, jpeg, png], rename: true } }
+      - { name: monster2, label: "Image des géants des cavernes (monster2)", type: image, options: { path: site, extensions: [webp, jpg, jpeg, png], rename: true } }
+      - { name: monster3, label: "Image de la faune sauvage (monster3)", type: image, options: { path: site, extensions: [webp, jpg, jpeg, png], rename: true } }
+      - { name: dungeon, label: "Capture de la Forteresse ensevelie (dungeon)", type: image, options: { path: site, extensions: [webp, jpg, jpeg, png], rename: true } }
+      - { name: dungeon2, label: "Capture des Cavernes des géants (dungeon2)", type: image, options: { path: site, extensions: [webp, jpg, jpeg, png], rename: true } }
+      - { name: legendaryGear, label: "Image d'un équipement légendaire (legendaryGear)", type: image, options: { path: site, extensions: [webp, jpg, jpeg, png], rename: true } }
+      - { name: classArt, label: "Illustration d'une classe (classArt)", type: image, options: { path: site, extensions: [webp, jpg, jpeg, png], rename: true } }
+      - { name: npc, label: "Illustration d'un PNJ (npc)", type: image, options: { path: site, extensions: [webp, jpg, jpeg, png], rename: true } }
+      - { name: event, label: "Capture d'écran d'un événement (event)", type: image, options: { path: site, extensions: [webp, jpg, jpeg, png], rename: true } }
+      - { name: guild, label: "Capture d'écran d'une guilde ou d'une faction (guild)", type: image, options: { path: site, extensions: [webp, jpg, jpeg, png], rename: true } }
+      - { name: quest, label: "Capture d'écran d'une quête (quest)", type: image, options: { path: site, extensions: [webp, jpg, jpeg, png], rename: true } }
+      - { name: dungeon3, label: "Capture du Château des Ossements (dungeon3)", type: image, options: { path: site, extensions: [webp, jpg, jpeg, png], rename: true } }
+      - { name: lore, label: "Illustration de l'histoire de MYRHAL (lore)", type: image, options: { path: site, extensions: [webp, jpg, jpeg, png], rename: true } }
+      - { name: progression, label: "Le Panneau du Destin (progression)", type: image, options: { path: site, extensions: [webp, jpg, jpeg, png], rename: true } }
+      - { name: exploration, label: "Capture d'écran d'exploration (exploration)", type: image, options: { path: site, extensions: [webp, jpg, jpeg, png], rename: true } }
+      - { name: launcherPreview, label: "Capture d'écran du launcher MYRHAL (launcherPreview)", type: image, options: { path: site, extensions: [webp, jpg, jpeg, png], rename: true } }

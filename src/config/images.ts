@@ -14,6 +14,9 @@
  * ============================================================
  */
 
+import cms from '../data/cms/images.json';
+import { img } from '../data/cms/clean';
+
 export type Scene =
   | 'world' | 'landscape' | 'city' | 'dungeon' | 'boss' | 'monster'
   | 'equipment' | 'class' | 'npc' | 'event' | 'avatar' | 'guild' | 'quest';
@@ -45,7 +48,7 @@ const slot = (scene: Scene, label: string, ratio = '16 / 9', alt = label): Image
   src: null, alt, label, ratio, scene,
 });
 
-export const images = {
+const defs = {
   // ---------- Accueil ----------
   heroWorld: { ...slot('world', 'Image de présentation du monde MYRHAL', '21 / 9'), src: 'images/site/monde.webp' },
   universe: { ...slot('landscape', "Image d'un paysage de MYRHAL", '4 / 5'), src: 'images/site/univers.webp' },
@@ -76,3 +79,8 @@ export const images = {
   // ---------- Téléchargement ----------
   launcherPreview: { ...slot('world', "Capture d'écran du launcher MYRHAL", '1920 / 1040'), src: 'images/site/launcher.webp' },
 } satisfies Record<string, ImageSlot>;
+
+/** Les chemins d'image viennent de src/data/cms/images.json (modifiable via Pages CMS). */
+export const images = Object.fromEntries(
+  Object.entries(defs).map(([k, v]) => [k, { ...v, src: img((cms as Record<string, unknown>)[k]) }]),
+) as { [K in keyof typeof defs]: ImageSlot };
