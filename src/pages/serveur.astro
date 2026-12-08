@@ -17,10 +17,10 @@ import { url, asset } from '../lib/url';
 const pillars = [
   { title: 'Un mod original', text: 'Le serveur repose sur un mod personnalisé, développé spécialement pour MYRHAL, plutôt que sur un assemblage de plugins.', provisoire: false },
   { title: 'Un vrai jeu de rôle', text: 'Objectif annoncé : une expérience de jeu de rôle complète et cohérente, inspirée des RPG et des MMORPG.', provisoire: false },
-  { title: 'Construit avec la communauté', text: 'Suggestions, signalements de bugs et retours des bêta-testeurs sont recueillis sur le Discord tout au long du développement.', provisoire: false },
+  { title: 'Construit avec la communauté', text: 'Suggestions, signalements de bugs et retours des bêta-testeurs sont recueillis sur le Discord tout au long de la bêta.', provisoire: false },
 ];
 ---
-<BaseLayout title="Le serveur" description="Présentation de MYRHAL : univers médiéval-fantastique, mod original, systèmes MMORPG en conception et feuille de route.">
+<BaseLayout title="Le serveur" description="Présentation de MYRHAL : univers médiéval-fantastique, mod original, systèmes MMORPG jouables en bêta fermée et feuille de route.">
   <PageHero title="Le serveur" intro={pitch.short} crumbs={[{ label: 'Le serveur' }]} />
 
   <!-- Bannière officielle, en format d'origine -->
@@ -159,7 +159,7 @@ const pillars = [
           </li>
         ))}
       </ol>
-      {links.discord && <a class="btn btn-discord" href={links.discord} target="_blank" rel="noopener"><Icon name="discord" />Suivre le développement sur Discord</a>}
+      {links.discord && <a class="btn btn-discord" href={links.discord} target="_blank" rel="noopener"><Icon name="discord" />Suivre MYRHAL sur Discord</a>}
     </div>
   </section>
 </BaseLayout>

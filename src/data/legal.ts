@@ -82,7 +82,7 @@ export const sections = [
     id: 'responsabilite',
     title: 'Responsabilité',
     paragraphs: [
-      'MYRHAL est un projet en développement, fourni tel quel. L’équipe fait de son mieux pour assurer son bon fonctionnement mais ne peut garantir l’absence d’interruption, de bug ou de perte de progression.',
+      'MYRHAL est un projet en bêta fermée, fourni tel quel. L’équipe fait de son mieux pour assurer son bon fonctionnement mais ne peut garantir l’absence d’interruption, de bug ou de perte de progression.',
       'MYRHAL n’est pas affilié à Mojang Studios ni à Microsoft. Minecraft est une marque de Mojang Studios.',
     ],
   },

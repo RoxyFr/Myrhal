@@ -55,7 +55,7 @@
 
 ## 🎮 Le jeu
 
-Contenu repris du mod officiel. ✅ = présent dans le mod, en développement.
+Contenu repris du mod officiel. ✅ = présent dans le mod, jouable en bêta fermée.
 
 | Système | Description | |
 |---|---|:---:|

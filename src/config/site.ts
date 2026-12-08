@@ -10,7 +10,7 @@ export const site = {
   /** Titre affiché dans l'onglet et sur Google. */
   title: 'MYRHAL — Serveur Minecraft MMORPG',
   description:
-    "Site officiel de MYRHAL, serveur Minecraft MMORPG médiéval-fantastique bâti sur un mod original en développement.",
+    "Site officiel de MYRHAL, serveur Minecraft MMORPG médiéval-fantastique bâti sur un mod original, en bêta fermée.",
   locale: 'fr_FR',
 
   /**
