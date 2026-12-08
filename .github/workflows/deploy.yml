@@ -4,6 +4,11 @@ on:
   push:
     branches: [main]
   workflow_dispatch:
+    inputs:
+      payload:
+        description: Données envoyées par Pages CMS (bouton Déployer)
+        required: false
+        type: string
 
 permissions:
   contents: read
