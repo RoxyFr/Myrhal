@@ -47,7 +47,7 @@
 
 <table>
   <tr>
-    <td align="center" width="33%"><h3>⚔️ Ton arme, ton style</h3>Pas de classe imposée : épée, dagues, arc, bâton de feu ou de soin, chacun avec ses sorts.</td>
+    <td align="center" width="33%"><h3>⚔️ Ton arme, ton style</h3>Pas de classe imposée : sept familles d'armes, de l'épée au bâton totémique, chacune avec ses sorts.</td>
     <td align="center" width="33%"><h3>🏰 Des donjons vivants</h3>Générés aléatoirement, en solo ou en groupe, gardés par des boss redoutables.</td>
     <td align="center" width="33%"><h3>🛠️ Un vrai MMORPG</h3>Progression par la pratique, métiers, marché entre joueurs et monnaie en pièces d'or.</td>
   </tr>
@@ -59,15 +59,15 @@ Contenu repris du mod officiel. ✅ = présent dans le mod, en développement.
 
 | Système | Description | |
 |---|---|:---:|
-| ⚔️ Armes et sorts | 5 armes, chacune avec une attaque spéciale et 5 sorts | ✅ |
-| 🛡️ Armures | Tissu, cuir ou plaques : 6 ensembles, de l'Arcaniste au Gardien | ✅ |
-| 📜 Panneau du Destin | Armes, armures, outils et métiers progressent à force de pratique | ✅ |
-| 🏰 Donjons | Forteresse ensevelie et Cavernes des géants, générés aléatoirement | ✅ |
-| 💀 Boss | Capitaine des bandits, Sorcier de braise, Doyen des géants | ✅ |
+| ⚔️ Armes et sorts | 7 familles d'armes en 2 versions, chacune avec son attaque spéciale et ses sorts | ✅ |
+| 🛡️ Armures | Tissu, cuir ou plaques : 6 ensembles, de l'Arcaniste au Gardien, et 4 tenues de récolte | ✅ |
+| 📜 Panneau du Destin | Armes, armures, outils et métiers progressent à force de pratique, avec un journal de progression | ✅ |
+| 🏰 Donjons | Forteresse ensevelie, Cavernes des géants et Château des Ossements, générés aléatoirement | ✅ |
+| 💀 Boss | Capitaine des bandits, Sorcier de braise, Doyen des géants, Roi déchu, Liche | ✅ |
 | 🔨 Métiers | 10 artisans, récolte de bois, minerais, coton et pêche | ✅ |
 | 🪙 Économie | Pièces d'or, marché entre joueurs, banque et coffres | ✅ |
-| 🐗 Montures | Cerf, sanglier, ours et chauve-souris de selle | ✅ |
-| 🗺️ Monde | Châteaux, temples, villages et lieux sauvages | ✅ |
+| 🐗 Montures | Cerf, sanglier, ours, loup et chauve-souris de selle | ✅ |
+| 🗺️ Monde | Île de Havrebrume, châteaux, temples, villages et lieux sauvages | ✅ |
 
 ## 🖼️ Galerie
 

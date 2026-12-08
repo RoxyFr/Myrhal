@@ -53,6 +53,8 @@ export const images = {
   boss: { ...slot('boss', 'Illustration du Capitaine des bandits', '4 / 5'), src: 'images/site/capitaine.webp' },
   boss2: { ...slot('boss', 'Illustration du Sorcier de braise', '4 / 5'), src: 'images/site/sorcier.webp' },
   boss3: { ...slot('boss', 'Illustration du Doyen des géants', '4 / 5'), src: 'images/site/doyen.webp' },
+  boss4: { ...slot('boss', 'Illustration du Roi déchu', '4 / 5'), src: null },
+  boss5: { ...slot('boss', 'Illustration de la Liche', '4 / 5'), src: null },
   monster1: { ...slot('monster', 'Image des bandits', '1 / 1'), src: 'images/site/bandits.webp' },
   monster2: { ...slot('monster', 'Image des géants des cavernes', '1 / 1'), src: 'images/site/geants.webp' },
   monster3: { ...slot('monster', 'Image de la faune sauvage', '1 / 1'), src: 'images/site/faune.webp' },
@@ -66,6 +68,7 @@ export const images = {
   quest: slot('quest', "Capture d'écran d'une quête", '16 / 9'),
 
   // ---------- Page « Le serveur » ----------
+  dungeon3: { ...slot('dungeon', 'Capture du Château des Ossements', '16 / 9'), src: null },
   lore: { ...slot('landscape', "Illustration de l'histoire de MYRHAL", '16 / 9'), src: 'images/site/histoire.webp' },
   progression: { ...slot('equipment', 'Le Panneau du Destin', '1245 / 719'), src: 'images/site/panneau-destin.webp' },
   exploration: slot('landscape', "Capture d'écran d'exploration", '16 / 9'),

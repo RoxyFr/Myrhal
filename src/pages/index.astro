@@ -91,7 +91,7 @@ const img = images;
     <div class="wrap">
       <div class="sec-head reveal">
         <h2>Armes et sorts</h2>
-        <p>Pas de classe imposée : ton arme définit ton style. Chacune a son attaque spéciale et cinq sorts, débloqués au fil des tiers.</p>
+        <p>Pas de classe imposée : ton arme définit ton style. Sept familles d’armes, chacune en deux versions, avec leur attaque spéciale et leurs sorts, débloqués au fil des tiers.</p>
       </div>
       <div class="arsenal reveal" data-arsenal>
         <div class="arsenal-tabs" role="tablist" aria-label="Armes">
@@ -110,6 +110,16 @@ const img = images;
                 <li><h3>{s.name}</h3><p>{s.text}</p></li>
               ))}
             </ol>
+            {w.variant && (
+              <div class="variant">
+                <p class="arsenal-special"><Icon name={w.icon} size={18} /><span>Deuxième version : <strong>{w.variant.name}</strong>, attaque spéciale <strong>{w.variant.special}</strong>. Même attaque de base, avec ses propres sorts 2 à 4 :</span></p>
+                <ol class="spells">
+                  {w.variant.spells.map((s) => (
+                    <li><h3>{s.name}</h3><p>{s.text}</p></li>
+                  ))}
+                </ol>
+              </div>
+            )}
           </div>
         ))}
       </div>
@@ -131,13 +141,13 @@ const img = images;
     <div class="wrap">
       <div class="sec-head reveal">
         <h2>Monstres et boss</h2>
-        <p>Bandits, géants des profondeurs et faune sauvage peuplent le monde de MYRHAL.</p>
+        <p>Bandits, géants des profondeurs, squelettes et faune sauvage peuplent le monde de MYRHAL.</p>
       </div>
       <div class="boss-grid">
         <div class="boss-col reveal" data-bosses>
           {bosses.map((b, i) => (
             <article class="boss-card" data-boss={i} hidden={i !== 0}>
-              <ImageSlot {...img[b.imageKey]} />
+              <ImageSlot {...img[b.imageKey]} compact={!img[b.imageKey].src} />
               <div class="boss-ui">
                 <div class="boss-name"><Icon name="skull" size={20} /><span>{b.name}</span></div>
                 <div class="hp" role="img" aria-label="Barre de vie illustrative"><div class="hp-fill"></div></div>
@@ -175,7 +185,7 @@ const img = images;
       <div class="dungeons">
         {dungeons.map((d) => (
           <article class="dungeon-card reveal">
-            <ImageSlot {...img[d.imageKey]} />
+            <ImageSlot {...img[d.imageKey]} compact={!img[d.imageKey].src} />
             <div class="dungeon-body">
               <span class="tag tag-gold">{d.tiers}</span>
               <h3>{d.name}</h3>
@@ -347,9 +357,11 @@ const img = images;
   .spells { list-style: none; padding: 0; margin: 0; display: grid; gap: 0; counter-reset: s; }
   .spells li { counter-increment: s; display: grid; grid-template-columns: 34px 1fr; column-gap: 14px; padding: 12px 0; border-top: 1px solid var(--cendre); }
   .spells li::before { content: counter(s); grid-row: span 2; width: 30px; height: 30px; display: grid; place-items: center; border: 1px solid rgb(201 161 90 / .45); border-radius: 50%; color: var(--or-clair); font-family: var(--f-titre); margin-top: 2px; font-size: .875rem; }
+  .variant { margin-top: 22px; }
+  .variant .spells { counter-reset: s 1; }
   .spells h3 { font-size: 1.0625rem; margin: 0; }
   .spells p { margin: 0; color: var(--parchemin-doux); font-size: .9375rem; }
-  .armors { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; margin-top: 28px; }
+  .armors { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 220px), 1fr)); gap: 20px; margin-top: 28px; }
   .armor-fam { padding: 20px 22px; border-top: 1px solid var(--or); }
   .armor-fam h3 { margin: 12px 0 6px; }
   .armor-fam p { margin: 0; color: var(--parchemin-doux); font-size: .9375rem; }
@@ -380,7 +392,7 @@ const img = images;
   .mounts :global(svg) { color: var(--or-clair); flex: none; margin-top: 3px; }
 
   /* ---------- Donjons ---------- */
-  .dungeons { display: grid; grid-template-columns: 1fr 1fr; gap: 28px; }
+  .dungeons { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr)); gap: 28px; }
   .dungeon-card { border: 1px solid var(--cendre); border-radius: var(--rayon-m); overflow: hidden; background: var(--suie); }
   .dungeon-card > :global(.slot) { border-radius: 0; }
   .dungeon-body { padding: 22px 24px 24px; }

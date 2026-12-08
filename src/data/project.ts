@@ -12,7 +12,7 @@ export const pitch = {
   long:
     "MYRHAL est un futur serveur Minecraft orienté jeu de rôle, dans un univers médiéval-fantastique inspiré des RPG et des MMORPG. Il reposera sur un mod personnalisé, développé spécialement pour le projet, avec un objectif : proposer une expérience de jeu de rôle complète et cohérente.",
   disclaimer:
-    "Ces systèmes sont en développement : aucun n'est encore disponible et leur contenu final peut évoluer. Seules les informations publiées officiellement par l'équipe font foi.",
+    "Ces systèmes sont en bêta fermée : seuls les bêta-testeurs sélectionnés peuvent y jouer et leur contenu final peut évoluer. Seules les informations publiées officiellement par l'équipe font foi.",
 };
 
 /**
@@ -21,11 +21,11 @@ export const pitch = {
  */
 export const systems = [
   { id: 'armes', name: 'Armes et sorts', icon: 'sword', status: 'developpement',
-    text: 'Épée, dagues, arc, bâton de feu ou de soin : chaque arme a son attaque spéciale et cinq sorts.', provisoire: false },
+    text: 'Sept familles d’armes, de l’épée au bâton totémique, chacune en deux versions avec leur attaque spéciale et leurs sorts.', provisoire: false },
   { id: 'armures', name: 'Armures', icon: 'shield', status: 'developpement',
-    text: 'Six spécialisations en tissu, cuir ou plaques, de l’Arcaniste au Gardien.', provisoire: false },
+    text: 'Six spécialisations en tissu, cuir ou plaques, de l’Arcaniste au Gardien, et quatre tenues de récolte.', provisoire: false },
   { id: 'progression', name: 'Progression', icon: 'spark', status: 'developpement',
-    text: 'Le Panneau du Destin : armes, armures et métiers progressent avec la pratique, de Novice à Spécialiste.', provisoire: false },
+    text: 'Le Panneau du Destin : armes, armures et métiers progressent avec la pratique, de Novice à Spécialiste, avec un journal de progression et ses récompenses.', provisoire: false },
   { id: 'artisanat', name: 'Artisanat et récolte', icon: 'anvil', status: 'developpement',
     text: 'Bois, minerais, coton et pêche, transformés par dix artisans, du forgeron à la cuisinière.', provisoire: false },
   { id: 'donjons', name: 'Donjons et boss', icon: 'skull', status: 'developpement',
@@ -33,7 +33,7 @@ export const systems = [
   { id: 'economie', name: 'Économie', icon: 'coin', status: 'developpement',
     text: 'Monnaie en pièces d’or, marché entre joueurs, banque et coffres aléatoires.', provisoire: false },
   { id: 'montures', name: 'Montures et faune', icon: 'paw', status: 'developpement',
-    text: 'Cerfs, sangliers, ours et chauves-souris de selle, et toute une faune sauvage.', provisoire: false },
+    text: 'Cerfs, sangliers, ours, loups et chauves-souris de selle, et toute une faune sauvage.', provisoire: false },
   { id: 'exploration', name: 'Exploration et quêtes', icon: 'compass', status: 'developpement',
     text: 'Châteaux, temples et villages à parcourir. Les quêtes sont encore en conception.', provisoire: false },
 ] as const;
