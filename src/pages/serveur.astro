@@ -6,7 +6,7 @@ import Icon from '../components/Icon.astro';
 import TempNote from '../components/TempNote.astro';
 import { brand, images } from '../config/images';
 import { links } from '../config/site';
-import { pitch, systems, statusLabels, roadmap, roadmapStateLabels, lore } from '../data/project';
+import { pitch, systems, statusLabels, roadmap, roadmapStateLabels, lore, classes, races } from '../data/project';
 import { progression, professions, economy, places } from '../data/game';
 import { url, asset } from '../lib/url';
 
@@ -52,6 +52,43 @@ const pillars = [
       <div class="reveal"><ImageSlot {...images.lore} /></div>
     </div>
   </section>
+
+  <!-- CLASSES ET RACES (affichées seulement si renseignées) -->
+  {(classes.length > 0 || races.length > 0) && (
+  <section class="section" id="classes-races">
+    <div class="wrap">
+      {classes.length > 0 && (
+        <>
+          <div class="sec-head reveal"><h2>Les classes</h2></div>
+          <ul class="roster reveal">
+            {classes.map((c) => (
+              <li class="frame">
+                <ImageSlot src={c.image} label={`Illustration : ${c.name}`} alt={c.name} scene="class" ratio="3 / 4" compact />
+                <h3>{c.name}</h3>
+                {c.role && <p class="roster-role">{c.role}</p>}
+                <p>{c.text}</p>
+              </li>
+            ))}
+          </ul>
+        </>
+      )}
+      {races.length > 0 && (
+        <>
+          <div class="sec-head reveal"><h2>Les races</h2></div>
+          <ul class="roster reveal">
+            {races.map((c) => (
+              <li class="frame">
+                <ImageSlot src={c.image} label={`Illustration : ${c.name}`} alt={c.name} scene="npc" ratio="3 / 4" compact />
+                <h3>{c.name}</h3>
+                <p>{c.text}</p>
+              </li>
+            ))}
+          </ul>
+        </>
+      )}
+    </div>
+  </section>
+  )}
 
   <!-- UNIVERS -->
   <section class="section band" id="univers">
@@ -178,6 +215,11 @@ const pillars = [
   .pillars li { counter-increment: p; border-top: 1px solid var(--or); padding-top: 20px; }
   .pillars li::before { content: counter(p, upper-roman); font-family: var(--f-titre); color: var(--or-clair); font-size: 1.25rem; display: block; margin-bottom: 8px; }
   .pillars p { color: var(--parchemin-doux); }
+  .roster { list-style: none; padding: 0; margin: 0 0 48px; display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 220px), 1fr)); gap: 24px; }
+  .roster li { padding: 16px; }
+  .roster h3 { margin: 14px 0 4px; }
+  .roster p { margin: 0; color: var(--parchemin-doux); font-size: .9375rem; }
+  .roster .roster-role { color: var(--or-clair); margin-bottom: 6px; }
   .mech { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1px; background: var(--cendre); border: 1px solid var(--cendre); }
   .mech-item { background: var(--nuit); padding: 28px 24px; display: grid; align-content: start; gap: 8px; }
   .mech-item :global(svg) { color: var(--or-clair); }

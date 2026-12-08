@@ -2,6 +2,11 @@
 media:
   input: public/images
   output: /images
+actions:
+  - name: deployer
+    label: Déployer le site
+    workflow: deploy.yml
+    ref: main
 content:
   - name: news
     label: Actualités
@@ -35,7 +40,7 @@ content:
       - { name: body, label: Texte, type: rich-text, options: { format: markdown, media: false } }
 
   - name: site
-    label: "Réglages : statut, annonce, maintenance, liens"
+    label: "Réglages : statut, annonce, maintenance, liens, menus, titre Google"
     type: file
     path: src/data/cms/site.json
     format: json
@@ -77,6 +82,28 @@ content:
           - { name: youtube, label: YouTube, type: string }
           - { name: tiktok, label: TikTok, type: string }
           - { name: github, label: GitHub, type: string }
+      - { name: title, label: "Titre du site (onglet et Google)", type: string }
+      - { name: description, label: "Description (Google et aperçus Discord)", type: text }
+      - name: mainNav
+        label: Menu principal
+        type: object
+        list: true
+        fields:
+          - { name: label, label: Texte, type: string }
+          - { name: href, label: "Lien (/page/ ou https://…)", type: string }
+      - name: footerNav
+        label: Pied de page
+        type: object
+        list: true
+        fields:
+          - { name: title, label: Titre de la colonne, type: string }
+          - name: items
+            label: Liens
+            type: object
+            list: true
+            fields:
+              - { name: label, label: Texte, type: string }
+              - { name: href, label: "Lien (/page/ ou https://…)", type: string }
 
   - name: galerie
     label: Galerie
@@ -365,3 +392,60 @@ content:
       - { name: progression, label: "Le Panneau du Destin (progression)", type: image, options: { path: site, extensions: [webp, jpg, jpeg, png], rename: true } }
       - { name: exploration, label: "Capture d'écran d'exploration (exploration)", type: image, options: { path: site, extensions: [webp, jpg, jpeg, png], rename: true } }
       - { name: launcherPreview, label: "Capture d'écran du launcher MYRHAL (launcherPreview)", type: image, options: { path: site, extensions: [webp, jpg, jpeg, png], rename: true } }
+
+  - name: aide
+    label: Centre d'aide
+    type: file
+    path: src/data/cms/aide.json
+    format: json
+    fields:
+      - name: ticketReasons
+        label: Motifs de ticket
+        type: object
+        list: true
+        fields:
+          - { name: title, label: Motif, type: string }
+          - { name: icon, label: Icône, type: select, options: { values: [help, sword, flag, scroll, shield, anvil, spark, skull, coin, compass, users, bell, map, image] } }
+      - { name: ticketTips, label: Conseils, type: text, list: true }
+      - name: guides
+        label: Guides
+        type: object
+        list: true
+        fields:
+          - { name: title, label: Titre, type: string }
+          - { name: text, label: Texte, type: text }
+          - { name: href, label: "Lien (/page/ ou https://…)", type: string }
+          - { name: ready, label: "Disponible (sinon « bientôt »)", type: boolean }
+
+  - name: histoire
+    label: "Histoire, classes et races"
+    type: file
+    path: src/data/cms/histoire.json
+    format: json
+    fields:
+      - { name: revealed, label: "Afficher l'histoire (sinon texte d'attente)", type: boolean }
+      - { name: teaser, label: "Texte d'attente", type: text }
+      - name: chapters
+        label: Chapitres
+        type: object
+        list: true
+        fields:
+          - { name: title, label: Titre, type: string }
+          - { name: text, label: Texte, type: text }
+      - name: classes
+        label: "Classes (section cachée si vide)"
+        type: object
+        list: true
+        fields:
+          - { name: name, label: Nom, type: string }
+          - { name: role, label: Rôle, type: string }
+          - { name: text, label: Texte, type: text }
+          - { name: image, label: Illustration, type: image, options: { path: site, extensions: [webp, jpg, jpeg, png], rename: true } }
+      - name: races
+        label: "Races (section cachée si vide)"
+        type: object
+        list: true
+        fields:
+          - { name: name, label: Nom, type: string }
+          - { name: text, label: Texte, type: text }
+          - { name: image, label: Illustration, type: image, options: { path: site, extensions: [webp, jpg, jpeg, png], rename: true } }

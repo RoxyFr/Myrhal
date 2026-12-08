@@ -11,9 +11,8 @@ import { str } from '../data/cms/clean';
 export const site = {
   name: 'MYRHAL',
   /** Titre affiché dans l'onglet et sur Google. */
-  title: 'MYRHAL — Serveur Minecraft MMORPG',
-  description:
-    "Site officiel de MYRHAL, serveur Minecraft MMORPG médiéval-fantastique bâti sur un mod original, en bêta fermée.",
+  title: cms.title,
+  description: cms.description,
   locale: 'fr_FR',
 
   /**
@@ -66,39 +65,6 @@ export const announcement = {
 export const maintenance = cms.maintenance;
 
 /** Menu principal (court). Le reste est dans le pied de page. */
-export const mainNav = [
-  { label: 'Le serveur', href: '/serveur/' },
-  { label: 'Actualités', href: '/actualites/' },
-  { label: 'Galerie', href: '/galerie/' },
-  { label: 'Équipe', href: '/equipe/' },
-  { label: 'FAQ', href: '/faq/' },
-];
+export const mainNav = cms.mainNav;
 
-export const footerNav = [
-  {
-    title: 'Découvrir',
-    items: [
-      { label: 'Accueil', href: '/' },
-      { label: 'Le serveur', href: '/serveur/' },
-      { label: 'Galerie', href: '/galerie/' },
-      { label: 'Actualités', href: '/actualites/' },
-    ],
-  },
-  {
-    title: 'Jouer',
-    items: [
-      { label: 'Launcher', href: '/telechargement/' },
-      { label: 'Règlement', href: '/reglement/' },
-      { label: "Conditions d'utilisation", href: '/conditions/' },
-      { label: 'Mentions légales', href: '/mentions-legales/' },
-      { label: 'FAQ', href: '/faq/' },
-    ],
-  },
-  {
-    title: 'Communauté',
-    items: [
-      { label: "L'équipe", href: '/equipe/' },
-      { label: "Centre d'aide", href: '/aide/' },
-    ],
-  },
-];
+export const footerNav = cms.footerNav;

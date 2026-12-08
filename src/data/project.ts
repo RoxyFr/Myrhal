@@ -8,6 +8,8 @@
  */
 
 import cms from './cms/projet.json';
+import hist from './cms/histoire.json';
+import { img } from './cms/clean';
 
 export const pitch = {
   short: 'Un serveur Minecraft MMORPG médiéval-fantastique, bâti sur un mod original.',
@@ -37,17 +39,17 @@ export const roadmapStateLabels = { 'en-cours': 'En cours', 'a-venir': 'À venir
 
 /** Histoire / lore : pas encore dévoilé officiellement. */
 export const lore = {
-  revealed: false,
-  teaser: "L'univers de MYRHAL et son histoire seront dévoilés par l'équipe. Cette section les accueillera.",
-  chapters: [] as { title: string; text: string }[],
+  revealed: hist.revealed,
+  teaser: hist.teaser,
+  chapters: hist.chapters as { title: string; text: string }[],
 };
 
 /**
  * Classes et races : vides tant qu'elles ne sont pas officialisées.
  * Format d'une entrée : { name, role, text, image: 'images/…' | null }
  */
-export const classes: { name: string; role: string; text: string; image: string | null }[] = [];
-export const races: { name: string; text: string; image: string | null }[] = [];
+export const classes = (hist.classes as { name: string; role: string; text: string; image: string | null }[]).map((c) => ({ ...c, image: img(c.image) }));
+export const races = (hist.races as { name: string; text: string; image: string | null }[]).map((c) => ({ ...c, image: img(c.image) }));
 
 /** Bestiaire : emplacements prêts, contenus à révéler. */
 export const bestiary = {
