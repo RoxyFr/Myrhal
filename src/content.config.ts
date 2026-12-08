@@ -14,7 +14,7 @@ const news = defineCollection({
     category: z.enum(['annonce', 'developpement', 'evenement', 'communaute', 'mise-a-jour', 'recrutement']),
     excerpt: z.string(),
     /** Chemin dans public/, ex. 'images/news/mon-image.webp'. Vide = illustration auto. */
-    image: z.string().optional(),
+    image: z.preprocess((v) => (v === '' || v === null ? undefined : v), z.string().optional()),
     imageScene: z.string().default('world'),
     author: z.string().default('Équipe MYRHAL'),
     pinned: z.boolean().default(false),

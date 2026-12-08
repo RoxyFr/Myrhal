@@ -1,0 +1,47 @@
+# Pages CMS (app.pagescms.org) : formulaire pour écrire les actualités.
+media:
+  input: public/images/news
+  output: /images/news
+content:
+  - name: news
+    label: Actualités
+    type: collection
+    path: src/content/news
+    filename: "{primary}.md"
+    view:
+      fields: [title, date, category, draft]
+      primary: title
+      default:
+        sort: date
+        order: desc
+    fields:
+      - { name: title, label: Titre, type: string, required: true }
+      - name: date
+        label: Date
+        type: date
+        required: true
+        options: { format: yyyy-MM-dd }
+      - name: category
+        label: Catégorie
+        type: select
+        required: true
+        default: annonce
+        options:
+          values:
+            - { name: annonce, label: Annonce }
+            - { name: mise-a-jour, label: Mise à jour }
+            - { name: evenement, label: Événement }
+            - { name: communaute, label: Communauté }
+            - { name: recrutement, label: Recrutement }
+            - { name: developpement, label: Développement }
+      - { name: excerpt, label: Résumé (1 à 2 phrases), type: text, required: true }
+      - name: image
+        label: Image (facultative)
+        type: image
+        options: { extensions: [webp, jpg, jpeg, png], rename: true }
+      - { name: pinned, label: Mettre en avant, type: boolean, default: false }
+      - { name: draft, label: Brouillon (caché du site), type: boolean, default: false }
+      - name: body
+        label: Texte
+        type: rich-text
+        options: { format: markdown, media: false }
