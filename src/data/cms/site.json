@@ -1,14 +1,5 @@
 {
-  "title": "MYRHAL — Serveur Minecraft MMORPG",
-  "description": "Site officiel de MYRHAL, serveur Minecraft MMORPG médiéval-fantastique bâti sur un mod original, en bêta fermée.",
-  "status": "beta",
-  "links": {
-    "discord": "https://discord.gg/7UWvUwyk9R",
-    "discordInviteCode": "7UWvUwyk9R",
-    "youtube": "https://www.youtube.com/@Myrhal",
-    "tiktok": "https://www.tiktok.com/@myrhal_",
-    "github": "https://github.com/RoxyFr/Myrhal"
-  },
+  "status": "open",
   "announcement": {
     "enabled": true,
     "id": "beta-fermee-2026-12",
@@ -21,6 +12,15 @@
     "enabled": false,
     "message": "Le site fait peau neuve. Reviens dans quelques instants."
   },
+  "links": {
+    "discord": "https://discord.gg/7UWvUwyk9R",
+    "discordInviteCode": "7UWvUwyk9R",
+    "youtube": "https://www.youtube.com/@Myrhal",
+    "tiktok": "https://www.tiktok.com/@myrhal_",
+    "github": "https://github.com/RoxyFr/Myrhal"
+  },
+  "title": "MYRHAL — Serveur Minecraft MMORPG",
+  "description": "Site officiel de MYRHAL, serveur Minecraft MMORPG médiéval-fantastique bâti sur un mod original, en bêta fermée.",
   "mainNav": [
     {
       "label": "Le serveur",
