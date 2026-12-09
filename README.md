@@ -11,7 +11,7 @@
 </p>
 
 <p align="center">
-  <img src="https://img.shields.io/badge/Statut-Bêta_fermée-c9a45c?style=for-the-badge" alt="Bêta fermée">
+  <img src="https://img.shields.io/endpoint?url=https%3A%2F%2Froxyfr.github.io%2FMyrhal%2Fbadge-statut.json&style=for-the-badge&cacheSeconds=300" alt="Statut du serveur">
   <img src="https://img.shields.io/badge/Minecraft-26.3_Fabric-5b8a3c?style=for-the-badge" alt="Minecraft 26.3 Fabric">
   <img src="https://img.shields.io/badge/Launcher-0.8.0-8a5a2b?style=for-the-badge" alt="Launcher 0.8.0">
 </p>
