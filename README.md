@@ -11,21 +11,21 @@
 </p>
 
 <p align="center">
-  <img src="https://img.shields.io/badge/Statut-B%C3%AAta_ferm%C3%A9e-c9a45c?style=for-the-badge" alt="Statut : en bêta fermée">
+  <img src="https://img.shields.io/badge/Statut-B%C3%AAta_ferm%C3%A9e-c9a45c?style=for-the-badge" alt="Statut Bêta fermée">
   <img src="https://img.shields.io/badge/Minecraft-26.3_Fabric-5b8a3c?style=for-the-badge" alt="Minecraft 26.3 Fabric">
   <img src="https://img.shields.io/badge/Launcher-0.8.0-8a5a2b?style=for-the-badge" alt="Launcher 0.8.0">
 </p>
 
 <p align="center">
-  <a href="https://github.com/RoxyFr/myrhal-launcher/releases/download/v0.8.0/MYRHAL-Launcher-Setup-0.8.0.exe"><img src="https://img.shields.io/badge/Télécharger-Windows-3f6fb5?style=for-the-badge&logo=windows&logoColor=white" alt="Télécharger pour Windows"></a>
-  <a href="https://github.com/RoxyFr/myrhal-launcher/releases/download/v0.8.0/MYRHAL-Launcher-0.8.0.AppImage"><img src="https://img.shields.io/badge/Télécharger-Linux-c2386f?style=for-the-badge&logo=linux&logoColor=white" alt="Télécharger pour Linux"></a>
-  <a href="https://github.com/RoxyFr/myrhal-launcher/releases/download/v0.8.0/MYRHAL-Launcher-0.8.0-mac.dmg"><img src="https://img.shields.io/badge/Télécharger-macOS-555555?style=for-the-badge&logo=apple&logoColor=white" alt="Télécharger pour macOS"></a>
+  <a href="https://github.com/RoxyFr/myrhal-launcher/releases/download/v0.8.0/MYRHAL-Launcher-Setup-0.8.0.exe"><img src="https://img.shields.io/badge/T%C3%A9l%C3%A9charger-Windows-3f6fb5?style=for-the-badge&logo=windows&logoColor=white" alt="Télécharger Windows"></a>
+  <a href="https://github.com/RoxyFr/myrhal-launcher/releases/download/v0.8.0/MYRHAL-Launcher-0.8.0.AppImage"><img src="https://img.shields.io/badge/T%C3%A9l%C3%A9charger-Linux-c2386f?style=for-the-badge&logo=linux&logoColor=white" alt="Télécharger Linux"></a>
+  <a href="https://github.com/RoxyFr/myrhal-launcher/releases/download/v0.8.0/MYRHAL-Launcher-0.8.0-mac.dmg"><img src="https://img.shields.io/badge/T%C3%A9l%C3%A9charger-macOS-555555?style=for-the-badge&logo=apple&logoColor=white" alt="Télécharger macOS"></a>
 </p>
 
 <p align="center">
-  <a href="https://discord.gg/7UWvUwyk9R"><img src="https://img.shields.io/badge/Discord-Rejoindre-5865F2?style=for-the-badge&logo=discord&logoColor=white" alt="Discord"></a>
-  <a href="https://www.youtube.com/@Myrhal"><img src="https://img.shields.io/badge/YouTube-@Myrhal-FF0000?style=for-the-badge&logo=youtube&logoColor=white" alt="YouTube"></a>
-  <a href="https://www.tiktok.com/@myrhal_"><img src="https://img.shields.io/badge/TikTok-@myrhal__-111111?style=for-the-badge&logo=tiktok&logoColor=white" alt="TikTok"></a>
+  <a href="https://discord.gg/7UWvUwyk9R"><img src="https://img.shields.io/badge/Discord-Rejoindre-5865F2?style=for-the-badge&logo=discord&logoColor=white" alt="Discord Rejoindre"></a>
+  <a href="https://www.youtube.com/@Myrhal"><img src="https://img.shields.io/badge/YouTube-%40Myrhal-FF0000?style=for-the-badge&logo=youtube&logoColor=white" alt="YouTube @Myrhal"></a>
+  <a href="https://www.tiktok.com/@myrhal_"><img src="https://img.shields.io/badge/TikTok-%40myrhal__-111111?style=for-the-badge&logo=tiktok&logoColor=white" alt="TikTok @myrhal_"></a>
 </p>
 
 <p align="center">
@@ -80,7 +80,7 @@ Vraies captures du jeu. Clique sur une image pour ouvrir la galerie du site.
   </tr>
   <tr>
     <td align="center"><a href="https://roxyfr.github.io/Myrhal/galerie/"><img src="public/images/gallery/bandits.webp" alt="Les bandits"></a><br><sub>Les bandits</sub></td>
-    <td align="center"><a href="https://roxyfr.github.io/Myrhal/galerie/"><img src="public/images/site/panneau-destin.webp" alt="Panneau du Destin"></a><br><sub>Le Panneau du Destin</sub></td>
+    <td align="center"><a href="https://roxyfr.github.io/Myrhal/galerie/"><img src="public/images/site/panneau-destin.webp" alt="Le Panneau du Destin"></a><br><sub>Le Panneau du Destin</sub></td>
   </tr>
 </table>
 
