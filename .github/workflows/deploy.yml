@@ -3,6 +3,7 @@ name: Déploiement GitHub Pages
 on:
   push:
     branches: [main]
+    paths-ignore: [README.md]
   workflow_dispatch:
     inputs:
       payload:

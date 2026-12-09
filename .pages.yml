@@ -105,29 +105,12 @@ content:
               - { name: label, label: Texte, type: string }
               - { name: href, label: "Lien (/page/ ou https://…)", type: string }
 
-  - name: github
-    label: "Page GitHub (README) : n'affecte pas le site"
+  - name: readme
+    label: "Page GitHub (README) : tout le texte, n'affecte pas le site"
+    description: "Texte complet de la page GitHub du projet (Markdown + HTML). Images : envoie-les dans la Médiathèque puis écris leur chemin sous la forme public/images/nom.webp"
     type: file
-    path: src/data/cms/github.json
-    format: json
-    fields:
-      - name: status
-        label: Statut affiché sur GitHub
-        description: Badge « Statut » et phrase « Serveur … » en haut de la page GitHub. Mise à jour en 1 minute environ.
-        type: select
-        options:
-          values:
-            - { name: development, label: En développement }
-            - { name: beta, label: Bêta fermée }
-            - { name: open, label: Serveur ouvert }
-            - { name: maintenance, label: Maintenance }
-      - name: tagline
-        label: Phrase d'accroche
-        type: string
-      - name: message
-        label: Message en gras (facultatif)
-        description: Affiché sous l'accroche. Laisser vide pour ne rien afficher.
-        type: string
+    path: README.md
+    format: code
   - name: galerie
     label: Galerie
     type: file
