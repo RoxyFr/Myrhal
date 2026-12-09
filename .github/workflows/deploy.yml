@@ -3,7 +3,7 @@ name: Déploiement GitHub Pages
 on:
   push:
     branches: [main]
-    paths-ignore: [README.md]
+    paths-ignore: [README.md, src/data/cms/github.json]
   workflow_dispatch:
     inputs:
       payload:

@@ -29,7 +29,7 @@
 </p>
 
 <p align="center">
-  <a href="https://roxyfr.github.io/Myrhal/"><img src="docs/site.webp" width="760" alt="Le site de MYRHAL : clique pour l'ouvrir"></a>
+  <a href="https://roxyfr.github.io/Myrhal/"><img src="public/images/github/site.webp" width="760" alt="Le site de MYRHAL : clique pour l'ouvrir"></a>
   <br>
   <a href="https://roxyfr.github.io/Myrhal/"><b>⚔️ Ouvrir le site de MYRHAL</b></a>
 </p>

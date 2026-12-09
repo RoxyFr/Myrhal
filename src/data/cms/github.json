@@ -1,0 +1,104 @@
+{
+  "header": {
+    "logo": "/brand/logo-transparent.png",
+    "title": "MYRHAL",
+    "headline": "Le site officiel de MYRHAL, serveur Minecraft MMORPG médiéval-fantastique.",
+    "tagline": "Un monde à explorer, des donjons à vaincre, bâti sur un mod original.",
+    "info": "Serveur **en bêta fermée** · Minecraft **26.3** avec **Fabric**."
+  },
+  "badges": [
+    { "left": "Statut", "right": "Bêta fermée", "color": "c9a45c", "icon": "aucune", "link": "" },
+    { "left": "Minecraft", "right": "26.3 Fabric", "color": "5b8a3c", "icon": "aucune", "link": "" },
+    { "left": "Launcher", "right": "0.8.0", "color": "8a5a2b", "icon": "aucune", "link": "" }
+  ],
+  "downloads": [
+    { "left": "Télécharger", "right": "Windows", "color": "3f6fb5", "icon": "windows", "link": "https://github.com/RoxyFr/myrhal-launcher/releases/download/v0.8.0/MYRHAL-Launcher-Setup-0.8.0.exe" },
+    { "left": "Télécharger", "right": "Linux", "color": "c2386f", "icon": "linux", "link": "https://github.com/RoxyFr/myrhal-launcher/releases/download/v0.8.0/MYRHAL-Launcher-0.8.0.AppImage" },
+    { "left": "Télécharger", "right": "macOS", "color": "555555", "icon": "apple", "link": "https://github.com/RoxyFr/myrhal-launcher/releases/download/v0.8.0/MYRHAL-Launcher-0.8.0-mac.dmg" }
+  ],
+  "socials": [
+    { "left": "Discord", "right": "Rejoindre", "color": "5865F2", "icon": "discord", "link": "https://discord.gg/7UWvUwyk9R" },
+    { "left": "YouTube", "right": "@Myrhal", "color": "FF0000", "icon": "youtube", "link": "https://www.youtube.com/@Myrhal" },
+    { "left": "TikTok", "right": "@myrhal_", "color": "111111", "icon": "tiktok", "link": "https://www.tiktok.com/@myrhal_" }
+  ],
+  "preview": {
+    "image": "/images/github/site.webp",
+    "link": "https://roxyfr.github.io/Myrhal/",
+    "button": "⚔️ Ouvrir le site de MYRHAL"
+  },
+  "features": {
+    "title": "✨ Pourquoi MYRHAL ?",
+    "cards": [
+      { "title": "⚔️ Ton arme, ton style", "text": "Pas de classe imposée : sept familles d'armes, de l'épée au bâton totémique, chacune avec ses sorts." },
+      { "title": "🏰 Des donjons vivants", "text": "Générés aléatoirement, en solo ou en groupe, gardés par des boss redoutables." },
+      { "title": "🛠️ Un vrai MMORPG", "text": "Progression par la pratique, métiers, marché entre joueurs et monnaie en pièces d'or." }
+    ]
+  },
+  "game": {
+    "title": "🎮 Le jeu",
+    "menu": "Le jeu",
+    "intro": "Contenu repris du mod officiel. ✅ = présent dans le mod, jouable en bêta fermée.",
+    "rows": [
+      { "name": "⚔️ Armes et sorts", "text": "7 familles d'armes en 2 versions, chacune avec son attaque spéciale et ses sorts", "done": true },
+      { "name": "🛡️ Armures", "text": "Tissu, cuir ou plaques : 6 ensembles, de l'Arcaniste au Gardien, et 4 tenues de récolte", "done": true },
+      { "name": "📜 Panneau du Destin", "text": "Armes, armures, outils et métiers progressent à force de pratique, avec un journal de progression", "done": true },
+      { "name": "🏰 Donjons", "text": "Forteresse ensevelie, Cavernes des géants et Château des Ossements, générés aléatoirement", "done": true },
+      { "name": "💀 Boss", "text": "Capitaine des bandits, Sorcier de braise, Doyen des géants, Roi déchu, Liche", "done": true },
+      { "name": "🔨 Métiers", "text": "10 artisans, récolte de bois, minerais, coton et pêche", "done": true },
+      { "name": "🪙 Économie", "text": "Pièces d'or, marché entre joueurs, banque et coffres", "done": true },
+      { "name": "🐗 Montures", "text": "Cerf, sanglier, ours, loup et chauve-souris de selle", "done": true },
+      { "name": "🗺️ Monde", "text": "Île de Havrebrume, châteaux, temples, villages et lieux sauvages", "done": true }
+    ]
+  },
+  "gallery": {
+    "title": "🖼️ Galerie",
+    "menu": "Galerie",
+    "intro": "Vraies captures du jeu. Clique sur une image pour ouvrir la galerie du site.",
+    "link": "https://roxyfr.github.io/Myrhal/galerie/",
+    "big": [
+      { "image": "/images/site/monde.webp", "caption": "Le monde" },
+      { "image": "/images/site/forteresse.webp", "caption": "Forteresse ensevelie" },
+      { "image": "/images/gallery/bandits.webp", "caption": "Les bandits" },
+      { "image": "/images/site/panneau-destin.webp", "caption": "Le Panneau du Destin" }
+    ],
+    "small": [
+      { "image": "/images/site/capitaine.webp", "caption": "Capitaine des bandits" },
+      { "image": "/images/site/sorcier.webp", "caption": "Sorcier de braise" },
+      { "image": "/images/site/doyen.webp", "caption": "Doyen des géants" }
+    ]
+  },
+  "secret": {
+    "enabled": true,
+    "text": "**🤫 Message secret :** l'équipe a caché un message vidéo sur le [site](https://roxyfr.github.io/Myrhal/), réservé aux curieux.\nDepuis un ordinateur, tape **R I C K** au clavier sur n'importe quelle page pour le découvrir."
+  },
+  "play": {
+    "title": "📥 Jouer",
+    "menu": "Jouer",
+    "steps": [
+      "Télécharge le **launcher MYRHAL 0.8.0** pour [Windows](https://github.com/RoxyFr/myrhal-launcher/releases/download/v0.8.0/MYRHAL-Launcher-Setup-0.8.0.exe), [Linux](https://github.com/RoxyFr/myrhal-launcher/releases/download/v0.8.0/MYRHAL-Launcher-0.8.0.AppImage) ou [macOS](https://github.com/RoxyFr/myrhal-launcher/releases/download/v0.8.0/MYRHAL-Launcher-0.8.0-mac.dmg).",
+      "Il installe Minecraft 26.3, Fabric et le mod automatiquement : rien à configurer.",
+      "Il faut un compte Minecraft officiel."
+    ],
+    "note": "Le serveur est en bêta fermée : seuls les bêta-testeurs sélectionnés peuvent jouer, uniquement depuis le launcher. L'ouverture publique sera annoncée sur le [Discord](https://discord.gg/7UWvUwyk9R)."
+  },
+  "site": {
+    "title": "🌐 Le site",
+    "menu": "Le site",
+    "rows": [
+      { "page": "🏠 Accueil", "text": "Présentation, armes et sorts, monstres et boss, donjons, actualités, stats Discord en direct" },
+      { "page": "🏰 Le serveur", "text": "Lieux, progression, métiers, feuille de route" },
+      { "page": "📰 Actualités", "text": "Articles par catégorie, page dédiée par article" },
+      { "page": "🖼️ Galerie", "text": "Captures par catégorie, visionneuse plein écran" },
+      { "page": "📥 Téléchargement", "text": "Launcher Windows, Linux et macOS, détection du système" },
+      { "page": "👥 Équipe, ❓ FAQ, 📜 Règlement", "text": "Avec recherche sur tout le site (`Ctrl+K`)" },
+      { "page": "⚖️ Conditions, Mentions légales", "text": "Propriété du mod et du launcher, éditeur, hébergeur, contact" },
+      { "page": "🔗 Pied de page", "text": "Liens Discord, YouTube, TikTok et GitHub sur toutes les pages" }
+    ]
+  },
+  "rights": "**Tous droits réservés.** Le code, les textes, les images, le logo et le nom MYRHAL appartiennent à l'équipe MYRHAL.\n\n**Sanctions et poursuites.** Toute reproduction, diffusion ou utilisation des contenus de MYRHAL sans autorisation constitue une contrefaçon (articles L335-2 et L335-3 du Code de la propriété intellectuelle). La loi prévoit des peines pouvant aller jusqu'à **3 ans d'emprisonnement et 300 000 € d'amende**, sans compter les dommages et intérêts qui peuvent être demandés devant les tribunaux.\n\nEn cas d'utilisation non autorisée, l'équipe MYRHAL se réserve le droit de :\n- demander le retrait immédiat des contenus copiés auprès des plateformes concernées ;\n- bannir définitivement les comptes impliqués du serveur et du Discord ;\n- porter plainte et engager toute action en justice pour obtenir réparation.\n\nVoir les [conditions d'utilisation](https://roxyfr.github.io/Myrhal/conditions/).",
+  "footer": {
+    "disclaimer": "MYRHAL n'est pas affilié à Mojang Studios ni à Microsoft. Minecraft est une marque de Mojang Studios.",
+    "linkText": "roxyfr.github.io/Myrhal",
+    "link": "https://roxyfr.github.io/Myrhal/"
+  }
+}

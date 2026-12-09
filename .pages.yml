@@ -105,12 +105,240 @@ content:
               - { name: label, label: Texte, type: string }
               - { name: href, label: "Lien (/page/ ou https://…)", type: string }
 
-  - name: readme
-    label: "Page GitHub (README) : tout le texte, n'affecte pas le site"
-    description: "Texte complet de la page GitHub du projet (Markdown + HTML). Images : envoie-les dans la Médiathèque puis écris leur chemin sous la forme public/images/nom.webp"
+  - name: github
+    label: "Page GitHub (README) : n'affecte pas le site"
+    description: "Tout le contenu de la page GitHub du projet. Enregistre : la page GitHub se met à jour en 1 minute environ. Une section sans titre est masquée."
     type: file
-    path: README.md
-    format: code
+    path: src/data/cms/github.json
+    format: json
+    fields:
+      - name: header
+        label: En-tête
+        type: object
+        fields:
+          - { name: logo, label: Logo, type: image }
+          - { name: title, label: Titre, type: string }
+          - { name: headline, label: Phrase en gras, type: string }
+          - { name: tagline, label: Phrase d'accroche, type: string }
+          - { name: info, label: Ligne d'infos, type: string, description: "Mise en forme possible : **gras**, [texte](lien)." }
+      - name: badges
+        label: Badges (1re ligne)
+        description: Ex. Statut, Minecraft, Launcher.
+        type: object
+        list: true
+        fields:
+          - { name: left, label: Texte gauche (gris), type: string }
+          - { name: right, label: Texte droite (en couleur), type: string }
+          - name: color
+            label: Couleur
+            type: select
+            options:
+              values:
+                - { name: "c9a45c", label: Doré }
+                - { name: "5b8a3c", label: Vert }
+                - { name: "3f9b4f", label: Vert clair }
+                - { name: "3f6fb5", label: Bleu }
+                - { name: "5865F2", label: Violet (Discord) }
+                - { name: "c2386f", label: Rose }
+                - { name: "FF0000", label: Rouge (YouTube) }
+                - { name: "b5523f", label: Rouge brique }
+                - { name: "8a5a2b", label: Marron }
+                - { name: "555555", label: Gris }
+                - { name: "111111", label: Noir }
+          - name: icon
+            label: Icône
+            type: select
+            options:
+              values:
+                - { name: aucune, label: Aucune }
+                - { name: windows, label: Windows }
+                - { name: linux, label: Linux }
+                - { name: apple, label: Apple (macOS) }
+                - { name: discord, label: Discord }
+                - { name: youtube, label: YouTube }
+                - { name: tiktok, label: TikTok }
+                - { name: github, label: GitHub }
+                - { name: instagram, label: Instagram }
+                - { name: x, label: X (Twitter) }
+          - { name: link, label: Lien (facultatif), type: string }
+      - name: downloads
+        label: Boutons de téléchargement (2e ligne)
+        description: Pense à changer les liens à chaque version du launcher.
+        type: object
+        list: true
+        fields:
+          - { name: left, label: Texte gauche (gris), type: string }
+          - { name: right, label: Texte droite (en couleur), type: string }
+          - name: color
+            label: Couleur
+            type: select
+            options:
+              values:
+                - { name: "c9a45c", label: Doré }
+                - { name: "5b8a3c", label: Vert }
+                - { name: "3f9b4f", label: Vert clair }
+                - { name: "3f6fb5", label: Bleu }
+                - { name: "5865F2", label: Violet (Discord) }
+                - { name: "c2386f", label: Rose }
+                - { name: "FF0000", label: Rouge (YouTube) }
+                - { name: "b5523f", label: Rouge brique }
+                - { name: "8a5a2b", label: Marron }
+                - { name: "555555", label: Gris }
+                - { name: "111111", label: Noir }
+          - name: icon
+            label: Icône
+            type: select
+            options:
+              values:
+                - { name: aucune, label: Aucune }
+                - { name: windows, label: Windows }
+                - { name: linux, label: Linux }
+                - { name: apple, label: Apple (macOS) }
+                - { name: discord, label: Discord }
+                - { name: youtube, label: YouTube }
+                - { name: tiktok, label: TikTok }
+                - { name: github, label: GitHub }
+                - { name: instagram, label: Instagram }
+                - { name: x, label: X (Twitter) }
+          - { name: link, label: Lien (facultatif), type: string }
+      - name: socials
+        label: Boutons réseaux (3e ligne)
+        description: Discord, YouTube, TikTok…
+        type: object
+        list: true
+        fields:
+          - { name: left, label: Texte gauche (gris), type: string }
+          - { name: right, label: Texte droite (en couleur), type: string }
+          - name: color
+            label: Couleur
+            type: select
+            options:
+              values:
+                - { name: "c9a45c", label: Doré }
+                - { name: "5b8a3c", label: Vert }
+                - { name: "3f9b4f", label: Vert clair }
+                - { name: "3f6fb5", label: Bleu }
+                - { name: "5865F2", label: Violet (Discord) }
+                - { name: "c2386f", label: Rose }
+                - { name: "FF0000", label: Rouge (YouTube) }
+                - { name: "b5523f", label: Rouge brique }
+                - { name: "8a5a2b", label: Marron }
+                - { name: "555555", label: Gris }
+                - { name: "111111", label: Noir }
+          - name: icon
+            label: Icône
+            type: select
+            options:
+              values:
+                - { name: aucune, label: Aucune }
+                - { name: windows, label: Windows }
+                - { name: linux, label: Linux }
+                - { name: apple, label: Apple (macOS) }
+                - { name: discord, label: Discord }
+                - { name: youtube, label: YouTube }
+                - { name: tiktok, label: TikTok }
+                - { name: github, label: GitHub }
+                - { name: instagram, label: Instagram }
+                - { name: x, label: X (Twitter) }
+          - { name: link, label: Lien (facultatif), type: string }
+      - name: preview
+        label: Aperçu du site
+        type: object
+        fields:
+          - { name: image, label: Capture du site, type: image }
+          - { name: link, label: Lien, type: string }
+          - { name: button, label: Texte du bouton, type: string }
+      - name: features
+        label: "Section « Pourquoi MYRHAL ? »"
+        type: object
+        fields:
+          - { name: title, label: Titre, type: string }
+          - name: cards
+            label: Cartes
+            type: object
+            list: true
+            fields:
+              - { name: title, label: Titre, type: string }
+              - { name: text, label: Texte, type: text }
+      - name: game
+        label: "Section « Le jeu »"
+        type: object
+        fields:
+          - { name: title, label: Titre, type: string }
+          - { name: menu, label: Nom dans le menu, type: string, description: Laisser vide pour ne pas l'afficher dans le menu. }
+          - { name: intro, label: Introduction, type: text }
+          - name: rows
+            label: Lignes du tableau
+            type: object
+            list: true
+            fields:
+              - { name: name, label: Système, type: string }
+              - { name: text, label: Description, type: text }
+              - { name: done, label: "Disponible (✅) — sinon 🚧", type: boolean }
+      - name: gallery
+        label: "Section « Galerie »"
+        type: object
+        fields:
+          - { name: title, label: Titre, type: string }
+          - { name: menu, label: Nom dans le menu, type: string }
+          - { name: intro, label: Introduction, type: text }
+          - { name: link, label: Lien au clic sur une image, type: string }
+          - name: big
+            label: Grandes images (2 par ligne)
+            type: object
+            list: true
+            fields:
+              - { name: image, label: Image, type: image }
+              - { name: caption, label: Légende, type: string }
+          - name: small
+            label: Petites images (3 par ligne)
+            type: object
+            list: true
+            fields:
+              - { name: image, label: Image, type: image }
+              - { name: caption, label: Légende, type: string }
+      - name: secret
+        label: Encadré « Message secret »
+        type: object
+        fields:
+          - { name: enabled, label: Afficher, type: boolean }
+          - { name: text, label: Texte, type: text, description: "Mise en forme possible : **gras**, [texte](lien)." }
+      - name: play
+        label: "Section « Jouer »"
+        type: object
+        fields:
+          - { name: title, label: Titre, type: string }
+          - { name: menu, label: Nom dans le menu, type: string }
+          - name: steps
+            label: Étapes
+            description: "Mise en forme possible : **gras**, [texte](lien)."
+            type: text
+            list: true
+          - { name: note, label: Encadré bleu (note), type: text, description: "Mise en forme possible : **gras**, [texte](lien). Laisser vide pour masquer." }
+      - name: site
+        label: "Section « Le site »"
+        type: object
+        fields:
+          - { name: title, label: Titre, type: string }
+          - { name: menu, label: Nom dans le menu, type: string }
+          - name: rows
+            label: Lignes du tableau
+            type: object
+            list: true
+            fields:
+              - { name: page, label: Page, type: string }
+              - { name: text, label: Contenu, type: string }
+      - name: rights
+        label: Encadré violet « Droits »
+        description: "Mise en forme possible : **gras**, [texte](lien). Une ligne commençant par « - » fait une puce. Laisser vide pour masquer."
+        type: text
+      - name: footer
+        label: Bas de page
+        type: object
+        fields:
+          - { name: disclaimer, label: Mention en petit, type: text }
+          - { name: linkText, label: Texte du lien, type: string }
+          - { name: link, label: Lien, type: string }
   - name: galerie
     label: Galerie
     type: file
