@@ -28,7 +28,10 @@ const api = async (path, opts = {}) => {
   return res.status === 204 ? null : res.json();
 };
 
-const releases = await api('/releases?per_page=100');
+// Jamais touchées : « modpack » (fichiers du jeu, mod MYRHAL chiffré) doit rester en ligne pour que les
+// launchers installés et les compilations du launcher fonctionnent ; « mmorpg-core-depot » reste un brouillon.
+const KEEP = ['modpack', 'mmorpg-core-depot'];
+const releases = (await api('/releases?per_page=100')).filter((r) => !KEEP.includes(r.tag_name));
 const semver = (t) => (t.match(/\d+/g) ?? []).map(Number);
 const cmp = (a, b) => { const x = semver(a.tag_name), y = semver(b.tag_name); for (let i = 0; i < 4; i++) if ((x[i] ?? 0) !== (y[i] ?? 0)) return (x[i] ?? 0) - (y[i] ?? 0); return 0; };
 
