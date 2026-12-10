@@ -1,0 +1,49 @@
+// Bloque / débloque le téléchargement du launcher sur GitHub selon Pages CMS (Réglages › Téléchargement du launcher).
+// Bloqué  : chaque version publiée de RoxyFr/myrhal-launcher repasse en brouillon (invisible, fichiers inaccessibles),
+//           avec un repère dans sa description pour savoir lesquelles republier.
+// Débloqué : seules les versions marquées par ce script sont republiées (les vrais brouillons restent brouillons).
+// Variable : LAUNCHER_TOKEN (jeton GitHub avec accès « Contents : lecture et écriture » au dépôt du launcher).
+import { readFileSync } from 'node:fs';
+
+const REPO = 'RoxyFr/myrhal-launcher';
+const MARK = '<!-- masqué par le site MYRHAL : ne pas retirer -->';
+const token = process.env.LAUNCHER_TOKEN;
+const enabled = JSON.parse(readFileSync('src/data/cms/site.json', 'utf8')).launcher?.enabled !== false;
+console.log(`Téléchargement du launcher : ${enabled ? 'autorisé' : 'BLOQUÉ'}`);
+if (!token) {
+  console.log('Secret LAUNCHER_TOKEN absent : les versions GitHub du launcher ne sont pas modifiées.');
+  process.exit(enabled ? 0 : 1);
+}
+
+const api = async (path, opts = {}) => {
+  const res = await fetch(`https://api.github.com/repos/${REPO}${path}`, {
+    ...opts,
+    headers: { Authorization: `Bearer ${token}`, Accept: 'application/vnd.github+json', 'X-GitHub-Api-Version': '2022-11-28', 'Content-Type': 'application/json' },
+  });
+  if (!res.ok) throw new Error(`GitHub ${res.status} sur ${path} : ${(await res.text()).slice(0, 200)}`);
+  return res.status === 204 ? null : res.json();
+};
+
+const releases = await api('/releases?per_page=100');
+const semver = (t) => (t.match(/\d+/g) ?? []).map(Number);
+const cmp = (a, b) => { const x = semver(a.tag_name), y = semver(b.tag_name); for (let i = 0; i < 4; i++) if ((x[i] ?? 0) !== (y[i] ?? 0)) return (x[i] ?? 0) - (y[i] ?? 0); return 0; };
+
+if (!enabled) {
+  const pub = releases.filter((r) => !r.draft);
+  for (const r of pub) {
+    await api(`/releases/${r.id}`, { method: 'PATCH', body: JSON.stringify({ draft: true, body: `${r.body ?? ''}\n\n${MARK}` }) });
+    console.log(`🔒 Masquée : ${r.tag_name}`);
+  }
+  if (!pub.length) console.log('Aucune version publiée : rien à masquer.');
+} else {
+  const hidden = releases.filter((r) => r.draft && (r.body ?? '').includes(MARK)).sort(cmp);
+  for (const [i, r] of hidden.entries()) {
+    const last = i === hidden.length - 1;
+    await api(`/releases/${r.id}`, {
+      method: 'PATCH',
+      body: JSON.stringify({ draft: false, body: (r.body ?? '').replace(`\n\n${MARK}`, '').replace(MARK, ''), make_latest: last ? 'true' : 'false' }),
+    });
+    console.log(`🔓 Republiée : ${r.tag_name}${last ? ' (dernière version)' : ''}`);
+  }
+  if (!hidden.length) console.log('Aucune version masquée par le site : rien à republier.');
+}

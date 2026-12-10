@@ -52,10 +52,11 @@ const actionName = String(find(payload, 'action')?.name ?? '');
 const providerId = String(find(payload, 'provider') ?? 'groq').toLowerCase();
 const idea = String(find(payload, 'idee') ?? '').trim();
 const changes = String(find(payload, 'modifs') ?? '').trim();
+const theme = String(find(payload, 'theme') ?? '').trim();
 const entryPath = find(payload, 'path');
 const MODES = {
   'ia-nouvelle': 'new', 'ia-modifier': 'edit', 'ia-orthographe': 'spell', 'ia-reseaux': 'social',
-  'ia-faq': 'faq', 'ia-reglement': 'rule',
+  'ia-faq': 'faq', 'ia-reglement': 'rule', 'ia-idees': 'ideas',
 };
 const mode = MODES[actionName] ?? (changes ? 'edit' : 'new');
 console.log(`Action : ${actionName || '?'} · mode : ${mode} · IA : ${providerId}`);
@@ -159,6 +160,13 @@ Réponds UNIQUEMENT avec un objet JSON : {"discord": "...", "tiktok": "...", "yo
 - Choisis la catégorie la plus adaptée parmi : ${faq.categories.map((c) => `${c.id} (${c.title})`).join(', ')}.
 Réponds UNIQUEMENT avec un objet JSON : {"category": "id de la catégorie", "q": "la question", "a": "la réponse"}`;
   user = `FAQ actuelle :\n${JSON.stringify(faq)}\n\n${facts}\n\nAjoute une question à partir de cette idée :\n${idea}`;
+} else if (mode === 'ideas') {
+  system = `${INTRO} Tu proposes des sujets d'actualités pour le site.\n${RULES}
+- Propose 5 sujets variés, réalistes et intéressants pour les joueurs, basés UNIQUEMENT sur les infos fournies (pas de nouveauté inventée).
+- Évite de répéter les sujets des actus récentes.
+- Pour chaque sujet : un titre accrocheur et 1 à 2 phrases qui disent ce que l'actu raconterait (à recopier dans « Nouvelle actu avec l'IA »).
+Réponds UNIQUEMENT avec un objet JSON : {"ideas": [{"title": "...", "pitch": "..."}]}`;
+  user = `${examples}\n\n${facts}\n\n${theme ? `Thème souhaité : ${theme}` : 'Aucun thème imposé.'}`;
 } else if (mode === 'rule') {
   const reg = readJson(RULES_FILE);
   system = `${INTRO} Tu rédiges une règle du règlement.\n${RULES}
@@ -271,6 +279,15 @@ if (mode === 'new' || mode === 'edit') {
   cat.items.push({ q, a });
   writeJson(FAQ, faq);
   console.log(`✅ Question ajoutée à la FAQ (${cat.title}) : ${q}`);
+} else if (mode === 'ideas') {
+  const ideas = (Array.isArray(result.ideas) ? result.ideas : [])
+    .map((i) => ({ title: clean(i?.title), pitch: clean(i?.pitch) }))
+    .filter((i) => i.title)
+    .slice(0, 5);
+  need(ideas.length);
+  writeJson('src/data/cms/idees.json', { generated: today, ideas });
+  console.log(`✅ ${ideas.length} idées d'actus :`);
+  for (const i of ideas) console.log(`- ${i.title}`);
 } else if (mode === 'rule') {
   const reg = readJson(RULES_FILE);
   const title = clean(result.title);

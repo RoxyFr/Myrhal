@@ -1,3 +1,4 @@
+import { goatcounter } from '../config/site';
 /**
  * Conditions d'utilisation de MYRHAL (site, launcher, mod, serveur).
  * Chaque section : { id, title, paragraphs[], list?[] }. Texte simple ou HTML léger.
@@ -76,6 +77,7 @@ export const sections = [
     paragraphs: [
       'Le site ne propose ni compte ni inscription et ne collecte aucune donnée personnelle. Il garde seulement quelques préférences dans ton navigateur (annonce fermée, dernière actualité vue), que tu peux effacer à tout moment.',
       'Pour afficher le nombre de membres du Discord, ton navigateur interroge directement Discord, qui peut voir ton adresse IP. Le site est hébergé par GitHub Pages, qui peut conserver des journaux techniques.',
+      ...(goatcounter ? ['Le site mesure son audience avec GoatCounter, sans cookie et sans suivi d’une visite à l’autre : seules des statistiques anonymes sont gardées (pages vues, site d’origine, type d’appareil, pays).'] : []),
     ],
   },
   {

@@ -1,0 +1,55 @@
+---
+/** Compte à rebours de l'accueil, réglé dans Pages CMS (Réglages › Compte à rebours). */
+import { countdown } from '../config/site';
+const { enabled, title, target, endText } = countdown;
+const passed = !!target && target.getTime() <= Date.now();
+const show = enabled && target && (!passed || endText);
+const when = target?.toLocaleString('fr-FR', { timeZone: 'Europe/Paris', weekday: 'long', day: 'numeric', month: 'long', hour: '2-digit', minute: '2-digit' });
+---
+{show && (
+  <div class="cd" data-countdown={target!.toISOString()} data-end={endText ?? ''} role="timer" aria-label={`${title} : ${when}`}>
+    <p class="cd-title">{title}</p>
+    <div class="cd-grid" data-cd-grid hidden={passed}>
+      <span><b data-u="d">–</b>jours</span>
+      <span><b data-u="h">–</b>heures</span>
+      <span><b data-u="m">–</b>minutes</span>
+      <span><b data-u="s">–</b>secondes</span>
+    </div>
+    <p class="cd-end" data-cd-end hidden={!passed}>{endText}</p>
+    <p class="cd-when" data-cd-when hidden={passed}>{when}</p>
+  </div>
+)}
+
+<script>
+  document.querySelectorAll<HTMLElement>('[data-countdown]').forEach((el) => {
+    const target = new Date(el.dataset.countdown!).getTime();
+    const end = el.dataset.end;
+    const set = (u: string, v: number) => { const b = el.querySelector<HTMLElement>(`[data-u="${u}"]`); if (b) b.textContent = String(v).padStart(2, '0'); };
+    const tick = () => {
+      const left = target - Date.now();
+      if (left <= 0) {
+        if (!end) { el.remove(); return; }
+        el.querySelector<HTMLElement>('[data-cd-grid]')!.hidden = true;
+        el.querySelector<HTMLElement>('[data-cd-when]')!.hidden = true;
+        el.querySelector<HTMLElement>('[data-cd-end]')!.hidden = false;
+        return;
+      }
+      const s = Math.floor(left / 1000);
+      set('d', Math.floor(s / 86400)); set('h', Math.floor((s % 86400) / 3600)); set('m', Math.floor((s % 3600) / 60)); set('s', s % 60);
+      setTimeout(tick, 1000 - (Date.now() % 1000));
+    };
+    tick();
+  });
+</script>
+
+<style>
+  .cd { display: grid; justify-items: center; gap: 10px; margin: 8px auto 4px; }
+  .cd-title { margin: 0; font-family: var(--f-titre); color: var(--or-clair); letter-spacing: .04em; font-size: 1.125rem; }
+  .cd-grid { display: flex; gap: 12px; }
+  .cd-grid[hidden], .cd-end[hidden], .cd-when[hidden] { display: none; }
+  .cd-grid span { display: grid; justify-items: center; min-width: 72px; padding: 10px 8px; border: 1px solid var(--cendre); border-radius: var(--rayon-s); background: rgb(20 16 13 / .6); font-size: .75rem; text-transform: uppercase; letter-spacing: .08em; color: var(--brume); }
+  .cd-grid b { font-family: var(--f-titre); font-size: clamp(1.5rem, 4vw, 2.25rem); color: var(--parchemin, #f3e7cf); font-variant-numeric: tabular-nums; line-height: 1.1; }
+  .cd-when { margin: 0; font-size: .875rem; color: var(--brume); }
+  .cd-end { margin: 0; font-family: var(--f-titre); font-size: 1.25rem; color: var(--or-clair); }
+  @media (max-width: 480px) { .cd-grid { gap: 8px; } .cd-grid span { min-width: 60px; } }
+</style>

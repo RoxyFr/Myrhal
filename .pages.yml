@@ -134,8 +134,40 @@ content:
               - { label: "Groq (gratuit)", value: groq }
               - { label: "Google Gemini", value: gemini }
 
+  - name: idees
+    label: "Idées d'actus (IA)"
+    type: file
+    path: src/data/cms/idees.json
+    format: json
+    fields:
+      - { name: generated, label: "Proposées le", type: date, options: { format: yyyy-MM-dd } }
+      - name: ideas
+        label: "Idées (recopie celle qui te plaît dans « Nouvelle actu avec l'IA »)"
+        type: object
+        list: true
+        fields:
+          - { name: title, label: Titre, type: string }
+          - { name: pitch, label: "Ce que l'actu raconterait", type: text }
+    actions:
+      - name: ia-idees
+        label: "Trouver des idées d'actus (IA)"
+        workflow: ai-news.yml
+        ref: main
+        fields:
+          - name: theme
+            label: "Thème (facultatif, ex. donjons, communauté…)"
+            type: text
+          - name: provider
+            label: IA à utiliser
+            type: select
+            required: true
+            default: groq
+            options:
+              - { label: "Groq (gratuit)", value: groq }
+              - { label: "Google Gemini", value: gemini }
+
   - name: site
-    label: "Réglages : statut, annonce, maintenance, liens, menus, titre Google"
+    label: "Réglages : statut, annonce, maintenance, launcher, compte à rebours, stats, liens, menus"
     type: file
     path: src/data/cms/site.json
     format: json
@@ -168,6 +200,31 @@ content:
         fields:
           - { name: enabled, label: "Activer (tout le site affiche l'écran de maintenance)", type: boolean }
           - { name: message, label: Message, type: text }
+      - name: launcher
+        label: Téléchargement du launcher
+        type: object
+        fields:
+          - name: enabled
+            label: "Téléchargement autorisé"
+            description: "Décoché : plus aucun moyen de télécharger le launcher (site, README et versions GitHub du launcher masquées). Les launchers déjà installés ne reçoivent plus de mise à jour tant que c'est décoché."
+            type: boolean
+          - { name: offMessage, label: "Message affiché quand c'est bloqué", type: text }
+      - name: countdown
+        label: Compte à rebours (accueil)
+        type: object
+        fields:
+          - { name: enabled, label: Afficher le compte à rebours, type: boolean }
+          - { name: title, label: "Titre (ex. Ouverture du serveur)", type: string }
+          - { name: date, label: "Date et heure (heure de Paris)", type: date, options: { time: true, format: "yyyy-MM-dd'T'HH:mm" } }
+          - { name: endText, label: "Texte une fois la date passée (vide = le compte à rebours disparaît)", type: string }
+      - name: stats
+        label: Statistiques de visite
+        type: object
+        fields:
+          - name: goatcounter
+            label: "Code GoatCounter (vide = désactivé)"
+            description: "Le mot choisi à l'inscription sur goatcounter.com (ex. myrhal pour myrhal.goatcounter.com). Sans cookies."
+            type: string
       - name: links
         label: "Liens (laisser vide = « bientôt »)"
         type: object

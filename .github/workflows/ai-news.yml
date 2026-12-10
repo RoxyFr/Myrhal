@@ -36,7 +36,7 @@ jobs:
         run: node scripts/ai-news.mjs
       - name: Enregistrer
         run: |
-          git add src/content/news src/data/cms/faq.json src/data/cms/reglement.json
+          git add src/content/news src/data/cms/faq.json src/data/cms/reglement.json src/data/cms/idees.json
           if git diff --cached --quiet; then echo "Rien à enregistrer"; exit 0; fi
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"

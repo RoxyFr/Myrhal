@@ -3,7 +3,7 @@ name: Déploiement GitHub Pages
 on:
   push:
     branches: [main]
-    paths-ignore: [README.md, src/data/cms/github.json]
+    paths-ignore: [README.md, src/data/cms/github.json, src/data/cms/idees.json]
   # Chaque matin (~6 h, heure de Paris) : publie les actus programmées pour ce jour.
   schedule:
     - cron: '5 5 * * *'

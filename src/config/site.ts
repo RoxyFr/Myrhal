@@ -68,3 +68,30 @@ export const maintenance = cms.maintenance;
 export const mainNav = cms.mainNav;
 
 export const footerNav = cms.footerNav;
+
+/** Téléchargement du launcher autorisé (Pages CMS › Réglages). Bloqué = aucun lien nulle part. */
+export const launcherAccess = {
+  enabled: cms.launcher?.enabled !== false,
+  offMessage: str(cms.launcher?.offMessage) ?? 'Le téléchargement du launcher est momentanément indisponible.',
+};
+
+/** Convertit « 2026-12-16T18:00 » (heure de Paris) en date absolue. */
+const parisToDate = (v: string): Date | null => {
+  const m = v.match(/^(\d{4})-(\d{2})-(\d{2})(?:[T ](\d{2}):(\d{2}))?/);
+  if (!m) return null;
+  const [y, mo, d, h = '0', mi = '0'] = m.slice(1);
+  const guess = Date.UTC(+y, +mo - 1, +d, +h, +mi);
+  const asParis = new Date(new Date(guess).toLocaleString('en-US', { timeZone: 'Europe/Paris' })).getTime();
+  const asUtc = new Date(new Date(guess).toLocaleString('en-US', { timeZone: 'UTC' })).getTime();
+  return new Date(guess - (asParis - asUtc));
+};
+
+/** Compte à rebours de l'accueil (Pages CMS › Réglages). */
+export const countdown = (() => {
+  const c = cms.countdown ?? { enabled: false, title: '', date: '', endText: '' };
+  const target = c.enabled ? parisToDate(String(c.date ?? '')) : null;
+  return { enabled: !!target, title: str(c.title) ?? 'Compte à rebours', target, endText: str(c.endText) };
+})();
+
+/** Code GoatCounter (statistiques sans cookies) ; null = désactivé. */
+export const goatcounter = (str(cms.stats?.goatcounter) ?? '').trim().toLowerCase().replace(/[^a-z0-9-]/g, '') || null;

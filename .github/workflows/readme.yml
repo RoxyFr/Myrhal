@@ -4,7 +4,7 @@ name: Page GitHub (README)
 on:
   push:
     branches: [main]
-    paths: [src/data/cms/github.json, scripts/build-readme.mjs]
+    paths: [src/data/cms/github.json, src/data/cms/site.json, scripts/build-readme.mjs]
   workflow_dispatch:
 
 permissions:

@@ -12,6 +12,19 @@
     "enabled": false,
     "message": "Le site fait peau neuve. Reviens dans quelques instants."
   },
+  "launcher": {
+    "enabled": true,
+    "offMessage": "Le téléchargement du launcher est momentanément indisponible. Suis le Discord pour savoir quand il revient."
+  },
+  "countdown": {
+    "enabled": false,
+    "title": "",
+    "date": "",
+    "endText": ""
+  },
+  "stats": {
+    "goatcounter": ""
+  },
   "links": {
     "discord": "https://discord.gg/7UWvUwyk9R",
     "discordInviteCode": "7UWvUwyk9R",

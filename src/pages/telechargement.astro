@@ -4,21 +4,24 @@ import PageHero from '../components/PageHero.astro';
 import ImageSlot from '../components/ImageSlot.astro';
 import Icon from '../components/Icon.astro';
 import { launcher } from '../config/launcher';
-import { links } from '../config/site';
+import { links, launcherAccess } from '../config/site';
 import { images } from '../config/images';
 import { url } from '../lib/url';
-const anyReady = launcher.builds.some((b) => b.url);
+// Téléchargement bloqué depuis Pages CMS : aucun lien n'est mis dans la page.
+const builds = launcher.builds.map((b) => ({ ...b, url: launcherAccess.enabled ? b.url : null }));
+const anyReady = builds.some((b) => b.url);
 ---
 <BaseLayout title="Télécharger le launcher" description="Téléchargement du launcher officiel MYRHAL pour Windows, macOS et Linux.">
   <PageHero title="Le launcher MYRHAL" intro="Le launcher installe le mod MYRHAL et te connecte au serveur, sans configuration manuelle." crumbs={[{ label: 'Téléchargement' }]}>
-    {!anyReady && <p class="soon-banner"><span class="dot dot-live" aria-hidden="true"></span>Le launcher sera bientôt disponible.</p>}
-    {launcher.version && <p class="tag tag-gold">Version {launcher.version}</p>}
+    {!launcherAccess.enabled && <p class="soon-banner"><span class="dot dot-live" aria-hidden="true"></span>{launcherAccess.offMessage}</p>}
+    {launcherAccess.enabled && !anyReady && <p class="soon-banner"><span class="dot dot-live" aria-hidden="true"></span>Le launcher sera bientôt disponible.</p>}
+    {launcherAccess.enabled && launcher.version && <p class="tag tag-gold">Version {launcher.version}</p>}
   </PageHero>
 
   <section class="section">
     <div class="wrap dl">
       <div class="dl-cards">
-        {launcher.builds.map((b) => (
+        {builds.map((b) => (
           <article class:list={['dl-card', { 'is-ready': !!b.url }]} data-platform={b.platform}>
             <span class="rec tag tag-frost" hidden data-rec>Recommandé pour ton appareil</span>
             <Icon name={b.platform} size={44} />
@@ -34,12 +37,12 @@ const anyReady = launcher.builds.some((b) => b.url);
               </button>
             )}
             <p class="dl-meta">
-              {b.url ? <>{[b.version && `Version ${b.version}`, b.size].filter(Boolean).join(", ")}</> : 'Bientôt disponible'}
+              {b.url ? <>{[b.version && `Version ${b.version}`, b.size].filter(Boolean).join(", ")}</> : (launcherAccess.enabled ? 'Bientôt disponible' : 'Indisponible pour le moment')}
             </p>
           </article>
         ))}
       </div>
-      <p class="dl-msg" role="status" aria-live="polite" data-soon-msg></p>
+      <p class="dl-msg" role="status" aria-live="polite" data-soon-msg data-off={launcherAccess.enabled ? undefined : launcherAccess.offMessage}></p>
       <p class="dl-legal">En téléchargeant le launcher, tu acceptes les <a href={url('/conditions/')}>conditions d’utilisation</a>. Le mod et ses ressources sont réservés au serveur officiel MYRHAL.</p>
 
       <div class="dl-side">
@@ -82,7 +85,7 @@ const anyReady = launcher.builds.some((b) => b.url);
   const msg = document.querySelector<HTMLElement>('[data-soon-msg]')!;
   document.querySelectorAll<HTMLButtonElement>('[data-soon]').forEach((b) =>
     b.addEventListener('click', () => {
-      msg.textContent = `Le launcher ${b.dataset.soon} n’est pas encore disponible. Sa sortie sera annoncée sur Discord et dans les actualités.`;
+      msg.textContent = msg.dataset.off ?? `Le launcher ${b.dataset.soon} n’est pas encore disponible. Sa sortie sera annoncée sur Discord et dans les actualités.`;
       msg.classList.remove('flash'); void msg.offsetWidth; msg.classList.add('flash');
     }),
   );

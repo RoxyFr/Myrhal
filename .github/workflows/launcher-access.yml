@@ -1,0 +1,28 @@
+name: Accès au launcher
+
+# Applique le réglage « Téléchargement autorisé » de Pages CMS aux versions GitHub du launcher.
+on:
+  push:
+    branches: [main]
+    paths: [src/data/cms/site.json]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: launcher-access
+  cancel-in-progress: false
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Bloquer ou débloquer les téléchargements
+        env:
+          LAUNCHER_TOKEN: ${{ secrets.LAUNCHER_TOKEN }}
+        run: node scripts/launcher-access.mjs

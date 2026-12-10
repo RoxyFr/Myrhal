@@ -5,6 +5,11 @@
 import { readFileSync, writeFileSync } from 'node:fs';
 
 const d = JSON.parse(readFileSync('src/data/cms/github.json', 'utf8'));
+// Téléchargement du launcher bloqué dans Pages CMS (Réglages) → aucun lien de téléchargement.
+const siteCfg = JSON.parse(readFileSync('src/data/cms/site.json', 'utf8'));
+const launcherOn = siteCfg.launcher?.enabled !== false;
+const OFF = (typeof siteCfg.launcher?.offMessage === 'string' && siteCfg.launcher.offMessage.trim()) || 'Le téléchargement du launcher est momentanément indisponible.';
+const isDownload = (t) => /releases\/download|releases\/latest/.test(String(t ?? ''));
 const list = (v) => (Array.isArray(v) ? v : []);
 const str = (v) => (typeof v === 'string' ? v.trim() : '');
 const attr = (t) => str(t).replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;');
@@ -81,7 +86,8 @@ if (str(h.logo)) add('<p align="center">', `  <a href="${attr(d.footer?.link)}">
 if (str(h.title)) add(`<h1 align="center">${inline(h.title)}</h1>`);
 const intro = [h.headline && `<b>${inline(h.headline)}</b>`, h.tagline && inline(h.tagline), h.info && inline(h.info)].filter(Boolean);
 if (intro.length) add('<p align="center">', intro.map((l, i) => `  ${l}${i < intro.length - 1 ? '<br>' : ''}`), '</p>');
-for (const row of [d.badges, d.downloads, d.socials]) {
+const downloads = launcherOn ? d.downloads : list(d.downloads).length ? [{ left: 'Launcher', right: 'Indisponible', color: '555555', icon: 'aucune', link: '' }] : [];
+for (const row of [d.badges, downloads, d.socials]) {
   const r = badgeRow(row);
   if (r.length) add(r);
 }
@@ -144,7 +150,7 @@ if (d.secret?.enabled) {
 const pl = d.play ?? {};
 if (str(pl.title)) {
   add(`## ${str(pl.title)}`);
-  const steps = list(pl.steps).map(str).filter(Boolean);
+  const steps = list(pl.steps).map(str).filter(Boolean).map((t) => (!launcherOn && isDownload(t) ? OFF : t));
   if (steps.length) add(steps.map((s, i) => `${i + 1}. ${s}`));
   const c = callout('NOTE', pl.note);
   if (c.length) add(c);

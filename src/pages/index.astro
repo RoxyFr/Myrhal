@@ -14,6 +14,7 @@ import { pitch, systems, statusLabels, roadmap, roadmapStateLabels } from '../da
 import { weapons, armorFamilies, bosses, creatures, mounts, dungeons, dungeonRules } from '../data/game';
 import { gallery } from '../data/gallery';
 import { url, asset } from '../lib/url';
+import Countdown from '../components/Countdown.astro';
 
 const news = (await getCollection('news', isPublished))
   .sort((a, b) => Number(b.data.pinned) - Number(a.data.pinned) || +b.data.date - +a.data.date)
@@ -35,6 +36,7 @@ const img = images;
         <span class="sr-only"> : serveur Minecraft MMORPG</span>
       </h1>
       <p class="hero-sub">{pitch.short}</p>
+      <Countdown />
       <div class="btn-row hero-cta">
         <a class="btn btn-primary" href={url('/serveur/')}>Découvrir le serveur</a>
         <a class="btn btn-gold" href={url('/telechargement/')}><Icon name="download" />Télécharger le launcher</a>
