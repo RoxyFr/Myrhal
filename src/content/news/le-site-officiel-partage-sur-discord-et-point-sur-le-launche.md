@@ -1,5 +1,5 @@
 ---
-title: Le site officiel partagé sur Discord et point sur le launcher
+title: Le site officiel partagé sur Discord
 date: 2026-12-10
 category: annonce
 excerpt: >-
