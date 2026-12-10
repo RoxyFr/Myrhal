@@ -13,7 +13,7 @@
 <p align="center">
   <img src="https://img.shields.io/badge/Statut-B%C3%AAta_ferm%C3%A9e-c9a45c?style=for-the-badge" alt="Statut Bêta fermée">
   <img src="https://img.shields.io/badge/Minecraft-26.3_Fabric-5b8a3c?style=for-the-badge" alt="Minecraft 26.3 Fabric">
-  <img src="https://img.shields.io/badge/Launcher-0.8.1-8a5a2b?style=for-the-badge" alt="Launcher 0.8.1">
+  <img src="https://img.shields.io/badge/Launcher-0.8.2-8a5a2b?style=for-the-badge" alt="Launcher 0.8.2">
 </p>
 
 <p align="center">
