@@ -17,7 +17,7 @@
 </p>
 
 <p align="center">
-  <img src="https://img.shields.io/badge/Launcher-Indisponible-555555?style=for-the-badge" alt="Launcher Indisponible">
+  <img src="https://img.shields.io/badge/Launcher-B%C3%AAta--testeurs_uniquement-c9a45c?style=for-the-badge" alt="Launcher Bêta-testeurs uniquement">
 </p>
 
 <p align="center">
@@ -96,7 +96,7 @@ Vraies captures du jeu. Clique sur une image pour ouvrir la galerie du site.
 
 ## 📥 Jouer
 
-1. Le téléchargement du launcher est momentanément indisponible. Suis le Discord pour savoir quand il revient.
+1. Le launcher est réservé aux bêta-testeurs pendant la bêta fermée.
 2. Il installe Minecraft 26.3, Fabric et le mod automatiquement : rien à configurer.
 3. Il faut un compte Minecraft officiel.
 
