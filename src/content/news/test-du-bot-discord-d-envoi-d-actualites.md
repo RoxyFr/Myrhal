@@ -2,11 +2,13 @@
 title: Test du bot Discord d'envoi d'actualités
 date: 2026-12-10
 category: annonce
-excerpt: Cette actualité sert de test pour vérifier le bon fonctionnement du bot Discord qui diffuse les news.
+excerpt: >-
+  Cette actualité sert de test pour vérifier le bon fonctionnement du bot
+  Discord qui diffuse les news.
+imageScene: city
 pinned: false
-draft: true
+draft: false
 ---
-
 ## Test du système de diffusion
 
 Le bot Discord a été déclenché pour publier cette actualité de test.
