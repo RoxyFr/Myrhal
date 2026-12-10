@@ -13,8 +13,10 @@
     "message": "Le site fait peau neuve. Reviens dans quelques instants."
   },
   "launcher": {
+    "mode": "closed",
     "enabled": false,
-    "offMessage": "Le téléchargement du launcher est momentanément indisponible. Suis le Discord pour savoir quand il revient."
+    "offMessage": "Le téléchargement du launcher est momentanément indisponible. Suis le Discord pour savoir quand il revient.",
+    "betaMessage": "Le launcher est réservé aux bêta-testeurs pendant la bêta fermée."
   },
   "countdown": {
     "enabled": true,

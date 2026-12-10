@@ -7,8 +7,12 @@ import { readFileSync, writeFileSync } from 'node:fs';
 const d = JSON.parse(readFileSync('src/data/cms/github.json', 'utf8'));
 // Téléchargement du launcher bloqué dans Pages CMS (Réglages) → aucun lien de téléchargement.
 const siteCfg = JSON.parse(readFileSync('src/data/cms/site.json', 'utf8'));
-const launcherOn = siteCfg.launcher?.enabled !== false;
-const OFF = (typeof siteCfg.launcher?.offMessage === 'string' && siteCfg.launcher.offMessage.trim()) || 'Le téléchargement du launcher est momentanément indisponible.';
+const mode = ['open', 'beta', 'closed'].includes(siteCfg.launcher?.mode) ? siteCfg.launcher.mode : siteCfg.launcher?.enabled === false ? 'closed' : 'open';
+const launcherOn = mode === 'open';
+const msg = (k) => (typeof siteCfg.launcher?.[k] === 'string' && siteCfg.launcher[k].trim()) || '';
+const OFF = mode === 'beta'
+  ? msg('betaMessage') || 'Le launcher est réservé aux bêta-testeurs pendant la bêta fermée.'
+  : msg('offMessage') || 'Le téléchargement du launcher est momentanément indisponible.';
 const isDownload = (t) => /releases\/download|releases\/latest/.test(String(t ?? ''));
 const list = (v) => (Array.isArray(v) ? v : []);
 const str = (v) => (typeof v === 'string' ? v.trim() : '');
@@ -86,7 +90,7 @@ if (str(h.logo)) add('<p align="center">', `  <a href="${attr(d.footer?.link)}">
 if (str(h.title)) add(`<h1 align="center">${inline(h.title)}</h1>`);
 const intro = [h.headline && `<b>${inline(h.headline)}</b>`, h.tagline && inline(h.tagline), h.info && inline(h.info)].filter(Boolean);
 if (intro.length) add('<p align="center">', intro.map((l, i) => `  ${l}${i < intro.length - 1 ? '<br>' : ''}`), '</p>');
-const downloads = launcherOn ? d.downloads : list(d.downloads).length ? [{ left: 'Launcher', right: 'Indisponible', color: '555555', icon: 'aucune', link: '' }] : [];
+const downloads = launcherOn ? d.downloads : list(d.downloads).length ? [{ left: 'Launcher', right: mode === 'beta' ? 'Bêta-testeurs uniquement' : 'Indisponible', color: mode === 'beta' ? 'c9a45c' : '555555', icon: 'aucune', link: '' }] : [];
 for (const row of [d.badges, downloads, d.socials]) {
   const r = badgeRow(row);
   if (r.length) add(r);

@@ -8,8 +8,12 @@ import { readFileSync } from 'node:fs';
 const REPO = 'RoxyFr/myrhal-launcher';
 const MARK = '<!-- masqué par le site MYRHAL : ne pas retirer -->';
 const token = process.env.LAUNCHER_TOKEN;
-const enabled = JSON.parse(readFileSync('src/data/cms/site.json', 'utf8')).launcher?.enabled !== false;
-console.log(`Téléchargement du launcher : ${enabled ? 'autorisé' : 'BLOQUÉ'}`);
+// Seul « Bloqué pour tout le monde » masque les versions GitHub. En mode « Bêta-testeurs », elles restent
+// publiées (installation par le lien donné aux bêta-testeurs, mises à jour) : le launcher demande le mot de passe.
+const cfg = JSON.parse(readFileSync('src/data/cms/site.json', 'utf8')).launcher ?? {};
+const mode = ['open', 'beta', 'closed'].includes(cfg.mode) ? cfg.mode : cfg.enabled === false ? 'closed' : 'open';
+const enabled = mode !== 'closed';
+console.log(`Accès au launcher : ${{ open: 'ouvert à tous', beta: 'bêta-testeurs uniquement', closed: 'BLOQUÉ' }[mode]}`);
 if (!token) {
   console.log('Secret LAUNCHER_TOKEN absent : les versions GitHub du launcher ne sont pas modifiées.');
   process.exit(enabled ? 0 : 1);

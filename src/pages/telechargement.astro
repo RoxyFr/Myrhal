@@ -37,7 +37,7 @@ const anyReady = builds.some((b) => b.url);
               </button>
             )}
             <p class="dl-meta">
-              {b.url ? <>{[b.version && `Version ${b.version}`, b.size].filter(Boolean).join(", ")}</> : (launcherAccess.enabled ? 'Bientôt disponible' : 'Indisponible pour le moment')}
+              {b.url ? <>{[b.version && `Version ${b.version}`, b.size].filter(Boolean).join(", ")}</> : (launcherAccess.enabled ? 'Bientôt disponible' : launcherAccess.mode === 'beta' ? 'Réservé aux bêta-testeurs' : 'Indisponible pour le moment')}
             </p>
           </article>
         ))}

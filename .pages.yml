@@ -201,14 +201,21 @@ content:
           - { name: enabled, label: "Activer (tout le site affiche l'écran de maintenance)", type: boolean }
           - { name: message, label: Message, type: text }
       - name: launcher
-        label: Téléchargement du launcher
+        label: Accès au launcher
         type: object
         fields:
-          - name: enabled
-            label: "Téléchargement autorisé"
-            description: "Décoché : plus aucun moyen de télécharger le launcher (site, README et versions GitHub du launcher masquées). Les launchers déjà installés ne reçoivent plus de mise à jour tant que c'est décoché."
-            type: boolean
-          - { name: offMessage, label: "Message affiché quand c'est bloqué", type: text }
+          - name: mode
+            label: Accès au launcher
+            description: "Ouvert à tous : téléchargement normal. Bêta-testeurs uniquement : plus de téléchargement sur le site ni le README (les versions GitHub restent pour les mises à jour), le launcher demandera le mot de passe bêta. Bloqué : plus aucun téléchargement (versions GitHub masquées) et les launchers installés (0.8.2 et plus) refusent de s'ouvrir."
+            type: select
+            default: open
+            options:
+              values:
+                - { value: open, label: "Ouvert à tous" }
+                - { value: beta, label: "Bêta-testeurs uniquement" }
+                - { value: closed, label: "Bloqué pour tout le monde" }
+          - { name: offMessage, label: "Message quand c'est bloqué", type: text }
+          - { name: betaMessage, label: "Message quand c'est réservé aux bêta-testeurs", type: text }
       - name: countdown
         label: Compte à rebours (accueil)
         type: object

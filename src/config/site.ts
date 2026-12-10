@@ -69,10 +69,22 @@ export const mainNav = cms.mainNav;
 
 export const footerNav = cms.footerNav;
 
-/** Téléchargement du launcher autorisé (Pages CMS › Réglages). Bloqué = aucun lien nulle part. */
+/**
+ * Accès au launcher (Pages CMS › Réglages) :
+ *  - 'open'   : téléchargement pour tous
+ *  - 'beta'   : réservé aux bêta-testeurs (aucun lien sur le site ; le launcher demande le mot de passe bêta)
+ *  - 'closed' : bloqué pour tous (aucun lien, versions GitHub masquées, le launcher se ferme)
+ * Le launcher lit cet état sur /launcher-status.json (et launcher.enabled dans site.json pour la 0.8.2).
+ */
+const launcherMode: 'open' | 'beta' | 'closed' = ['open', 'beta', 'closed'].includes(cms.launcher?.mode)
+  ? cms.launcher.mode
+  : cms.launcher?.enabled === false ? 'closed' : 'open';
 export const launcherAccess = {
-  enabled: cms.launcher?.enabled !== false,
-  offMessage: str(cms.launcher?.offMessage) ?? 'Le téléchargement du launcher est momentanément indisponible.',
+  mode: launcherMode,
+  enabled: launcherMode === 'open',
+  offMessage: launcherMode === 'beta'
+    ? str(cms.launcher?.betaMessage) ?? 'Le launcher est réservé aux bêta-testeurs pendant la bêta fermée.'
+    : str(cms.launcher?.offMessage) ?? 'Le téléchargement du launcher est momentanément indisponible.',
 };
 
 /** Convertit « 2026-12-16T18:00 » (heure de Paris) en date absolue. */
