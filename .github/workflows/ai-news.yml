@@ -1,0 +1,44 @@
+name: Actu avec l'IA
+
+# Lancé par les boutons « Nouvelle actu avec l'IA » et « Modifier avec l'IA » de Pages CMS.
+on:
+  workflow_dispatch:
+    inputs:
+      payload:
+        description: Données envoyées par Pages CMS
+        required: false
+        type: string
+
+permissions:
+  contents: write
+
+concurrency:
+  group: ai-news
+  cancel-in-progress: false
+
+jobs:
+  rediger:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - name: Rédiger avec l'IA
+        env:
+          PAYLOAD: ${{ inputs.payload }}
+          GROQ_API_KEY: ${{ secrets.GROQ_API_KEY }}
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+        run: node scripts/ai-news.mjs
+      - name: Enregistrer
+        run: |
+          git add src/content/news
+          if git diff --cached --quiet; then echo "Rien à enregistrer"; exit 0; fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "Actualité rédigée avec l'IA (Pages CMS)"
+          git pull --rebase
+          git push

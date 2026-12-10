@@ -38,6 +38,43 @@ content:
       - { name: pinned, label: Mettre en avant, type: boolean, default: false }
       - { name: draft, label: "Brouillon (caché du site)", type: boolean, default: false }
       - { name: body, label: Texte, type: rich-text, options: { format: markdown, media: false } }
+    actions:
+      - name: ia-nouvelle
+        label: Nouvelle actu avec l'IA
+        workflow: ai-news.yml
+        ref: main
+        scope: collection
+        fields:
+          - name: idee
+            label: "Ton idée (ce que l'actu doit dire, le ton, la longueur…)"
+            type: textarea
+            required: true
+          - name: provider
+            label: IA à utiliser
+            type: select
+            required: true
+            default: groq
+            options:
+              - { label: "Groq (gratuit)", value: groq }
+              - { label: "Google Gemini", value: gemini }
+      - name: ia-modifier
+        label: Modifier avec l'IA
+        workflow: ai-news.yml
+        ref: main
+        scope: entry
+        fields:
+          - name: modifs
+            label: "Modifications à faire (ex. plus court, ajoute un lien Discord…)"
+            type: textarea
+            required: true
+          - name: provider
+            label: IA à utiliser
+            type: select
+            required: true
+            default: groq
+            options:
+              - { label: "Groq (gratuit)", value: groq }
+              - { label: "Google Gemini", value: gemini }
 
   - name: site
     label: "Réglages : statut, annonce, maintenance, liens, menus, titre Google"
