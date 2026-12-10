@@ -13,7 +13,7 @@
     "message": "Le site fait peau neuve. Reviens dans quelques instants."
   },
   "launcher": {
-    "enabled": false,
+    "enabled": true,
     "offMessage": "Le téléchargement du launcher est momentanément indisponible. Suis le Discord pour savoir quand il revient."
   },
   "countdown": {
