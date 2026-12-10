@@ -1,0 +1,34 @@
+name: Tester l'annonce Discord
+
+# Envoie la dernière actu publiée dans un salon de test, au format des annonces (sans mention).
+on:
+  workflow_dispatch:
+    inputs:
+      channel:
+        description: ID du salon Discord de test
+        required: true
+        type: string
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: npm run build
+      - id: latest
+        run: node scripts/discord-news.mjs latest
+      - name: Envoyer
+        env:
+          NEWS: ${{ steps.latest.outputs.news }}
+          DISCORD_BOT_TOKEN: ${{ secrets.DISCORD_BOT_TOKEN }}
+          DISCORD_CHANNEL_ID: ${{ inputs.channel }}
+          DISCORD_ROLE_ID: ''
+        run: node scripts/discord-news.mjs send
