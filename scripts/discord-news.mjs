@@ -1,7 +1,8 @@
 // Annonce automatique des nouvelles actus sur Discord (webhook), lancée par le déploiement.
 // detect : compare le flux RSS en ligne (avant déploiement) avec celui qui vient d'être construit
 //          et écrit la liste des actus nouvellement publiées dans $GITHUB_OUTPUT (clé "news").
-// send   : poste ces actus sur Discord via le secret DISCORD_WEBHOOK_URL (rien si absent).
+// send   : poste ces actus dans #annonces avec le bot MYRHAL (secret DISCORD_BOT_TOKEN),
+//          ou à défaut via un webhook (secret DISCORD_WEBHOOK_URL). Rien si aucun des deux.
 import { readFileSync, existsSync, appendFileSync } from 'node:fs';
 import YAML from 'yaml';
 
@@ -27,21 +28,34 @@ if (process.argv[2] === 'detect') {
   for (const n of news) console.log(`- ${n.title}`);
   if (process.env.GITHUB_OUTPUT) appendFileSync(process.env.GITHUB_OUTPUT, `news=${JSON.stringify(news)}\n`);
 } else if (process.argv[2] === 'send') {
+  // Priorité au bot MYRHAL (token du bot) ; sinon webhook ; sinon rien.
+  const token = process.env.DISCORD_BOT_TOKEN;
   const hook = process.env.DISCORD_WEBHOOK_URL;
+  const channel = process.env.DISCORD_CHANNEL_ID || '1575269789524557896'; // #📢┊annonces
+  const role = process.env.DISCORD_ROLE_ID ?? '1575268097156186192'; // @Notif Annonces (vide = pas de mention)
   const news = JSON.parse(process.env.NEWS || '[]');
-  if (!hook) console.log('Secret DISCORD_WEBHOOK_URL absent : annonce Discord désactivée.');
+  if (!token && !hook) console.log('Ni DISCORD_BOT_TOKEN ni DISCORD_WEBHOOK_URL : annonce Discord désactivée.');
   else
     for (const n of news) {
-      const res = await fetch(hook, {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({
-          username: 'MYRHAL',
-          avatar_url: `${SITE}/brand/logo-transparent.png`,
-          embeds: [{ title: n.title.slice(0, 256), description: `${n.excerpt}\n\n**[Lire l'actualité](${n.url})**`.slice(0, 4000), url: n.url, color: 0xc9a45c, ...(n.image ? { image: { url: n.image } } : {}) }],
-        }),
-      });
+      const message = {
+        ...(role ? { content: `<@&${role}>`, allowed_mentions: { roles: [role] } } : {}),
+        embeds: [{ title: n.title.slice(0, 256), description: `${n.excerpt}\n\n**[Lire l'actualité](${n.url})**`.slice(0, 4000), url: n.url, color: 0xc9a45c, ...(n.image ? { image: { url: n.image } } : {}) }],
+      };
+      const res = token
+        ? await fetch(`https://discord.com/api/v10/channels/${channel}/messages`, {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json', Authorization: `Bot ${token}` },
+            body: JSON.stringify(message),
+          })
+        : await fetch(hook, {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ username: 'MYRHAL', avatar_url: `${SITE}/brand/logo-transparent.png`, ...message }),
+          });
       console.log(`${res.ok ? '✅' : '❌'} Discord (${res.status}) : ${n.title}`);
-      if (!res.ok) process.exitCode = 1;
+      if (!res.ok) {
+        console.log((await res.text()).slice(0, 300));
+        process.exitCode = 1;
+      }
     }
 }

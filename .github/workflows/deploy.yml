@@ -73,5 +73,6 @@ jobs:
       - name: Poster sur Discord
         env:
           NEWS: ${{ needs.build.outputs.news }}
+          DISCORD_BOT_TOKEN: ${{ secrets.DISCORD_BOT_TOKEN }}
           DISCORD_WEBHOOK_URL: ${{ secrets.DISCORD_WEBHOOK_URL }}
         run: node scripts/discord-news.mjs send
