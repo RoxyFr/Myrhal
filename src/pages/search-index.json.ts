@@ -1,4 +1,5 @@
 /** Index de recherche généré au build (aucun serveur nécessaire). */
+import { isPublished } from '../lib/news';
 import type { APIRoute } from 'astro';
 import { getCollection } from 'astro:content';
 import { faq } from '../data/faq';
@@ -12,7 +13,7 @@ import { sections as legal } from '../data/legal';
 const strip = (s: string) => s.replace(/<[^>]+>/g, '').replace(/\{[a-z]+\}/g, '').replace(/[#*_>`]/g, '').replace(/\s+/g, ' ').trim();
 
 export const GET: APIRoute = async () => {
-  const news = await getCollection('news', ({ data }) => !data.draft);
+  const news = await getCollection('news', isPublished);
   const entries = [
     { type: 'Page', title: 'Accueil', href: url('/'), text: pitch.long },
     { type: 'Page', title: 'Le serveur', href: url('/serveur/'), text: `${pitch.long} ${systems.map((s) => `${s.name} ${s.text}`).join(' ')} ${roadmap.map((r) => r.step).join(' ')}` },

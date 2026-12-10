@@ -19,7 +19,12 @@ content:
       default: { sort: date, order: desc }
     fields:
       - { name: title, label: Titre, type: string, required: true }
-      - { name: date, label: Date, type: date, required: true, options: { format: yyyy-MM-dd } }
+      - name: date
+        label: Date de publication
+        description: "Date future = publication programmée : l'actu apparaît toute seule ce jour-là vers 6 h (et part sur Discord)."
+        type: date
+        required: true
+        options: { format: yyyy-MM-dd }
       - name: category
         label: Catégorie
         type: select
@@ -35,9 +40,34 @@ content:
             - { name: developpement, label: Développement }
       - { name: excerpt, label: "Résumé (1 à 2 phrases)", type: text, required: true }
       - { name: image, label: "Image (facultative)", type: image, options: { path: news, extensions: [webp, jpg, jpeg, png], rename: true } }
+      - name: imageScene
+        label: "Illustration auto (si pas d'image)"
+        type: select
+        default: world
+        options:
+          values:
+            - { name: world, label: Monde }
+            - { name: landscape, label: Paysage }
+            - { name: city, label: Ville }
+            - { name: dungeon, label: Donjon }
+            - { name: boss, label: Boss }
+            - { name: monster, label: Monstre }
+            - { name: equipment, label: Équipement }
+            - { name: event, label: Événement }
+            - { name: quest, label: Quête }
+            - { name: guild, label: Guilde }
+            - { name: npc, label: Personnage }
       - { name: pinned, label: Mettre en avant, type: boolean, default: false }
-      - { name: draft, label: "Brouillon (caché du site)", type: boolean, default: false }
+      - name: draft
+        label: "Brouillon (caché du site)"
+        description: "Aperçu avant publication : roxyfr.github.io/Myrhal/apercu/NOM-DU-FICHIER/ (nom du fichier sans .md), environ 2 min après l'enregistrement."
+        type: boolean
+        default: false
       - { name: body, label: Texte, type: rich-text, options: { format: markdown, media: false } }
+      - name: social
+        label: "Textes pour les réseaux (pas affiché sur le site)"
+        description: "Rempli par le bouton « Textes pour les réseaux (IA) » : à copier sur Discord, TikTok ou YouTube."
+        type: text
     actions:
       - name: ia-nouvelle
         label: Nouvelle actu avec l'IA
@@ -67,6 +97,34 @@ content:
             label: "Modifications à faire (ex. plus court, ajoute un lien Discord…)"
             type: textarea
             required: true
+          - name: provider
+            label: IA à utiliser
+            type: select
+            required: true
+            default: groq
+            options:
+              - { label: "Groq (gratuit)", value: groq }
+              - { label: "Google Gemini", value: gemini }
+      - name: ia-orthographe
+        label: Corriger l'orthographe (IA)
+        workflow: ai-news.yml
+        ref: main
+        scope: entry
+        fields:
+          - name: provider
+            label: IA à utiliser
+            type: select
+            required: true
+            default: groq
+            options:
+              - { label: "Groq (gratuit)", value: groq }
+              - { label: "Google Gemini", value: gemini }
+      - name: ia-reseaux
+        label: Textes pour les réseaux (IA)
+        workflow: ai-news.yml
+        ref: main
+        scope: entry
+        fields:
           - name: provider
             label: IA à utiliser
             type: select
@@ -423,6 +481,24 @@ content:
             fields:
               - { name: q, label: Question, type: string }
               - { name: a, label: "Réponse (HTML simple accepté : <a>, <strong>)", type: text }
+    actions:
+      - name: ia-faq
+        label: Ajouter une question avec l'IA
+        workflow: ai-news.yml
+        ref: main
+        fields:
+          - name: idee
+            label: "Ton idée (la question et ce que la réponse doit dire)"
+            type: textarea
+            required: true
+          - name: provider
+            label: IA à utiliser
+            type: select
+            required: true
+            default: groq
+            options:
+              - { label: "Groq (gratuit)", value: groq }
+              - { label: "Google Gemini", value: gemini }
 
   - name: projet
     label: "Systèmes de jeu et feuille de route"
@@ -535,6 +611,24 @@ content:
           - { name: text, label: Texte, type: text }
           - { name: scale, label: Échelle des sanctions, type: string, list: true }
           - { name: footer, label: Note de bas de page, type: text }
+    actions:
+      - name: ia-reglement
+        label: Ajouter une règle avec l'IA
+        workflow: ai-news.yml
+        ref: main
+        fields:
+          - name: idee
+            label: "Ton idée de règle"
+            type: textarea
+            required: true
+          - name: provider
+            label: IA à utiliser
+            type: select
+            required: true
+            default: groq
+            options:
+              - { label: "Groq (gratuit)", value: groq }
+              - { label: "Google Gemini", value: gemini }
 
   - name: jeu
     label: "Le jeu (armes, donjons, boss, montures…)"

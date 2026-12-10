@@ -1,11 +1,12 @@
 import rss from '@astrojs/rss';
+import { isPublished } from '../lib/news';
 import type { APIContext } from 'astro';
 import { getCollection } from 'astro:content';
 import { site } from '../config/site';
 import { url } from '../lib/url';
 
 export async function GET(context: APIContext) {
-  const news = (await getCollection('news', ({ data }) => !data.draft)).sort((a, b) => +b.data.date - +a.data.date);
+  const news = (await getCollection('news', isPublished)).sort((a, b) => +b.data.date - +a.data.date);
   return rss({
     title: 'Actualités MYRHAL',
     description: site.description,

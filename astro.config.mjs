@@ -12,5 +12,5 @@ export default defineConfig({
   base: BASE,
   trailingSlash: 'ignore',
   build: { format: 'directory' },
-  integrations: [sitemap({ filter: (page) => !/\/(maintenance|404)\/?$/.test(page) })],
+  integrations: [sitemap({ filter: (page) => !/\/(maintenance|404)\/?$/.test(page) && !/\/apercu\//.test(page) })],
 });

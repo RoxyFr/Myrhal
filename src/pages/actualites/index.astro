@@ -1,4 +1,5 @@
 ---
+import { isPublished } from '../../lib/news';
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import PageHero from '../../components/PageHero.astro';
 import NewsCard from '../../components/NewsCard.astro';
@@ -6,7 +7,7 @@ import Icon from '../../components/Icon.astro';
 import { getCollection } from 'astro:content';
 import { newsCategories, url } from '../../lib/url';
 
-const news = (await getCollection('news', ({ data }) => !data.draft)).sort((a, b) => +b.data.date - +a.data.date);
+const news = (await getCollection('news', isPublished)).sort((a, b) => +b.data.date - +a.data.date);
 const used = Object.entries(newsCategories).filter(([k]) => news.some((n) => n.data.category === k));
 const pinned = news.find((n) => n.data.pinned) ?? news[0];
 const rest = news.filter((n) => n !== pinned);

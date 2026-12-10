@@ -4,6 +4,9 @@ on:
   push:
     branches: [main]
     paths-ignore: [README.md, src/data/cms/github.json]
+  # Chaque matin (~6 h, heure de Paris) : publie les actus programmées pour ce jour.
+  schedule:
+    - cron: '5 5 * * *'
   workflow_dispatch:
     inputs:
       payload:
@@ -23,6 +26,8 @@ concurrency:
 jobs:
   build:
     runs-on: ubuntu-latest
+    outputs:
+      news: ${{ steps.detect.outputs.news }}
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
@@ -30,8 +35,15 @@ jobs:
           node-version: 22
           cache: npm
       - run: npm ci
+      - name: Récupérer le flux RSS actuellement en ligne
+        run: curl -sf https://roxyfr.github.io/Myrhal/rss.xml -o "$RUNNER_TEMP/old-rss.xml" || true
       - name: Construire le site et vérifier les liens
         run: npm test
+      - name: Repérer les actus nouvellement publiées
+        id: detect
+        env:
+          OLD_RSS: ${{ runner.temp }}/old-rss.xml
+        run: node scripts/discord-news.mjs detect
       - uses: actions/upload-pages-artifact@v3
         with:
           path: dist
@@ -45,3 +57,21 @@ jobs:
     steps:
       - id: deployment
         uses: actions/deploy-pages@v4
+
+  # Annonce les nouvelles actus sur Discord, une fois le site en ligne.
+  discord:
+    needs: [build, deploy]
+    if: needs.build.outputs.news != '' && needs.build.outputs.news != '[]'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - name: Poster sur Discord
+        env:
+          NEWS: ${{ needs.build.outputs.news }}
+          DISCORD_WEBHOOK_URL: ${{ secrets.DISCORD_WEBHOOK_URL }}
+        run: node scripts/discord-news.mjs send

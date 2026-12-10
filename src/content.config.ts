@@ -20,6 +20,8 @@ const news = defineCollection({
     pinned: z.boolean().default(false),
     /** true = n'apparaît pas sur le site (brouillon). */
     draft: z.boolean().default(false),
+    /** Textes prêts à copier pour Discord / TikTok / YouTube (non affichés sur le site). */
+    social: z.string().optional(),
   }),
 });
 
