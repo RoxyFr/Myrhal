@@ -8,7 +8,7 @@ excerpt: >-
   17:00.
 image: /images/news/myrhal-site.webp
 imageScene: world
-pinned: false
+pinned: true
 draft: false
 ---
 Le site officiel de **MYRHAL** a été partagé publiquement sur notre Discord officiel. Vous pouvez dès à présent y explorer les systèmes du jeu, les armes, les donjons et la feuille de route du projet.
