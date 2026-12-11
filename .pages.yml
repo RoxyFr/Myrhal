@@ -64,6 +64,10 @@ content:
         type: boolean
         default: false
       - { name: body, label: Texte, type: rich-text, options: { format: markdown, media: false } }
+      - name: titres
+        label: "Titres proposés par l'IA (pas affiché sur le site)"
+        description: "Rempli par le bouton « Améliorer le titre (IA) » : recopie celui qui te plaît dans Titre."
+        type: text
       - name: social
         label: "Textes pour les réseaux (pas affiché sur le site)"
         description: "Rempli par le bouton « Textes pour les réseaux (IA) » : à copier sur Discord, TikTok ou YouTube."
@@ -107,6 +111,34 @@ content:
               - { label: "Google Gemini", value: gemini }
       - name: ia-orthographe
         label: Corriger l'orthographe (IA)
+        workflow: ai-news.yml
+        ref: main
+        scope: entry
+        fields:
+          - name: provider
+            label: IA à utiliser
+            type: select
+            required: true
+            default: groq
+            options:
+              - { label: "Groq (gratuit)", value: groq }
+              - { label: "Google Gemini", value: gemini }
+      - name: ia-titres
+        label: Améliorer le titre (IA)
+        workflow: ai-news.yml
+        ref: main
+        scope: entry
+        fields:
+          - name: provider
+            label: IA à utiliser
+            type: select
+            required: true
+            default: groq
+            options:
+              - { label: "Groq (gratuit)", value: groq }
+              - { label: "Google Gemini", value: gemini }
+      - name: ia-resume
+        label: Résumé court (IA)
         workflow: ai-news.yml
         ref: main
         scope: entry

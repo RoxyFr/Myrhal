@@ -1,0 +1,56 @@
+name: Images allégées
+
+# Redimensionne (1920 px max) et recompresse les images envoyées, sans changer leur nom.
+on:
+  push:
+    branches: [main]
+    paths: ['public/**.png', 'public/**.jpg', 'public/**.jpeg', 'public/**.webp', 'public/**.PNG', 'public/**.JPG']
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  actions: write
+
+concurrency:
+  group: images
+  cancel-in-progress: false
+
+jobs:
+  alleger:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - name: Alléger les images envoyées
+        env:
+          BEFORE: ${{ github.event.before }}
+        run: |
+          if [ -n "$BEFORE" ] && git cat-file -e "$BEFORE" 2>/dev/null; then
+            git diff --name-only --diff-filter=AM "$BEFORE" HEAD -- public | grep -iE '\.(png|jpe?g|webp)$' > "$RUNNER_TEMP/files.txt" || true
+            xargs -r -d '\n' node scripts/optimize-images.mjs < "$RUNNER_TEMP/files.txt"
+          else
+            node scripts/optimize-images.mjs
+          fi
+      - name: Enregistrer et remettre le site à jour
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          if git diff --quiet; then echo "Rien à alléger"; exit 0; fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -am "Images allégées automatiquement"
+          git pull --rebase
+          git push
+          gh workflow run deploy.yml --ref main
+      - name: Prévenir l'équipe sur Discord
+        if: failure()
+        env:
+          DISCORD_BOT_TOKEN: ${{ secrets.DISCORD_BOT_TOKEN }}
+        run: |
+          node scripts/discord-notify.mjs "❌ Allègement des images : échec" "Détail : ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}"

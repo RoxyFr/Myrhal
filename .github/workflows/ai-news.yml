@@ -33,6 +33,7 @@ jobs:
           PAYLOAD: ${{ inputs.payload }}
           GROQ_API_KEY: ${{ secrets.GROQ_API_KEY }}
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          ERROR_FILE: ${{ runner.temp }}/erreur-ia.txt
         run: node scripts/ai-news.mjs
       - name: Enregistrer
         run: |
@@ -48,3 +49,13 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: gh workflow run deploy.yml --ref main
+      - name: Prévenir l'équipe sur Discord
+        if: failure()
+        env:
+          DISCORD_BOT_TOKEN: ${{ secrets.DISCORD_BOT_TOKEN }}
+          ACTION: ${{ fromJSON(inputs.payload || '{}').action.label || fromJSON(inputs.payload || '{}').action.name || 'IA' }}
+        run: |
+          ERR=$(cat "$RUNNER_TEMP/erreur-ia.txt" 2>/dev/null || echo "Erreur inattendue, voir le détail.")
+          node scripts/discord-notify.mjs "❌ Le bouton IA « $ACTION » a échoué" "$ERR
+
+          Détail : ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}"

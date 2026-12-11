@@ -76,3 +76,19 @@ jobs:
           DISCORD_BOT_TOKEN: ${{ secrets.DISCORD_BOT_TOKEN }}
           DISCORD_WEBHOOK_URL: ${{ secrets.DISCORD_WEBHOOK_URL }}
         run: node scripts/discord-news.mjs send
+
+  # Prévient l'équipe en privé sur Discord si la mise en ligne échoue.
+  alerte:
+    needs: [build, deploy]
+    if: failure()
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Prévenir l'équipe sur Discord
+        env:
+          DISCORD_BOT_TOKEN: ${{ secrets.DISCORD_BOT_TOKEN }}
+          MSG: ${{ github.event.head_commit.message || github.event_name }}
+        run: |
+          node scripts/discord-notify.mjs "❌ La mise en ligne du site a échoué" "Le site en ligne n'a pas changé. Dernière modification : $(printf '%s' "$MSG" | head -1)
+
+          Détail : ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}"

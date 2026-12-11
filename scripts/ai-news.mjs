@@ -28,6 +28,7 @@ const PROVIDERS = {
 
 const fail = (msg) => {
   console.error(`\n❌ ${msg}\n`);
+  if (process.env.ERROR_FILE) writeFileSync(process.env.ERROR_FILE, msg);
   process.exit(1);
 };
 
@@ -57,6 +58,7 @@ const entryPath = find(payload, 'path');
 const MODES = {
   'ia-nouvelle': 'new', 'ia-modifier': 'edit', 'ia-orthographe': 'spell', 'ia-reseaux': 'social',
   'ia-faq': 'faq', 'ia-reglement': 'rule', 'ia-idees': 'ideas',
+  'ia-titres': 'titles', 'ia-resume': 'summary',
 };
 const mode = MODES[actionName] ?? (changes ? 'edit' : 'new');
 console.log(`Action : ${actionName || '?'} · mode : ${mode} · IA : ${providerId}`);
@@ -90,7 +92,7 @@ const recent = all
   .slice(0, 5);
 
 let target = null;
-if (['edit', 'spell', 'social'].includes(mode)) {
+if (['edit', 'spell', 'social', 'titles', 'summary'].includes(mode)) {
   const file = String(entryPath ?? '').split('/').pop();
   if (!file || !existsSync(join(NEWS_DIR, file))) fail("Actu introuvable : ouvre l'actu à modifier puis relance.");
   target = readNews(file);
@@ -153,6 +155,18 @@ Réponds UNIQUEMENT avec un objet JSON : {"title": "...", "excerpt": "...", "bod
 Réponds UNIQUEMENT avec un objet JSON : {"discord": "...", "tiktok": "...", "youtube": "..."}`;
   const link = `https://roxyfr.github.io/Myrhal/actualites/${target.file.replace(/\.md$/, '')}/`;
   user = `${facts}\n\nActu à annoncer (lien : ${link}) :\n\n${show(target)}`;
+} else if (mode === 'titles') {
+  temperature = 0.8;
+  system = `${INTRO} Tu proposes des titres d'actualité.\n${RULES}
+- Propose 3 titres différents, plus accrocheurs que le titre actuel, fidèles au contenu (rien d'inventé), moins de 70 caractères chacun, sans emoji.
+Réponds UNIQUEMENT avec un objet JSON : {"titles": ["...", "...", "..."]}`;
+  user = `Actu :\n\n${show(target)}`;
+} else if (mode === 'summary') {
+  temperature = 0.4;
+  system = `${INTRO} Tu écris le résumé court d'une actualité : il s'affiche sous le titre dans la liste des actus, sur Google et dans les aperçus de lien.\n${RULES}
+- 1 à 2 phrases, 110 à 160 caractères, qui donnent envie de lire, fidèles au contenu (rien d'inventé), sans emoji ni Markdown.
+Réponds UNIQUEMENT avec un objet JSON : {"excerpt": "..."}`;
+  user = `Actu :\n\n${show(target)}`;
 } else if (mode === 'faq') {
   const faq = readJson(FAQ);
   system = `${INTRO} Tu rédiges une question de la FAQ.\n${RULES}
@@ -270,6 +284,17 @@ if (mode === 'new' || mode === 'edit') {
   const social = [`DISCORD :\n${discord}`, `TIKTOK :\n${tiktok}`, `YOUTUBE :\n${youtube}`].join('\n\n');
   writeNews(target.file, { ...target.data, social }, target.body);
   console.log(`✅ Textes pour les réseaux ajoutés : ${target.file}`);
+} else if (mode === 'titles') {
+  const titles = (Array.isArray(result.titles) ? result.titles : []).map(clean).filter(Boolean).slice(0, 3);
+  need(titles.length);
+  writeNews(target.file, { ...target.data, titres: titles.map((t, i) => `${i + 1}. ${t}`).join('\n') }, target.body);
+  console.log(`✅ Titres proposés pour ${target.file} :`);
+  for (const t of titles) console.log(`- ${t}`);
+} else if (mode === 'summary') {
+  const excerpt = clean(result.excerpt).replace(/\s+/g, ' ');
+  need(excerpt);
+  writeNews(target.file, { ...target.data, excerpt }, target.body);
+  console.log(`✅ Résumé court mis à jour : ${target.file}\n${excerpt}`);
 } else if (mode === 'faq') {
   const faq = readJson(FAQ);
   const q = clean(result.q);

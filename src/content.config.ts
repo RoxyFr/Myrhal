@@ -22,6 +22,8 @@ const news = defineCollection({
     draft: z.boolean().default(false),
     /** Textes prêts à copier pour Discord / TikTok / YouTube (non affichés sur le site). */
     social: z.string().optional(),
+    /** Titres proposés par l'IA (non affichés sur le site). */
+    titres: z.string().optional(),
   }),
 });
 

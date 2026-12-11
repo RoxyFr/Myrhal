@@ -41,3 +41,11 @@ jobs:
         env:
           LAUNCHER_TOKEN: ${{ secrets.LAUNCHER_TOKEN }}
         run: node scripts/launcher-access.mjs
+      - name: Prévenir l'équipe sur Discord
+        if: failure()
+        env:
+          DISCORD_BOT_TOKEN: ${{ secrets.DISCORD_BOT_TOKEN }}
+        run: |
+          node scripts/discord-notify.mjs "❌ Accès au launcher : échec" "Le réglage n'a pas pu être appliqué aux versions GitHub du launcher.
+
+          Détail : ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}"
