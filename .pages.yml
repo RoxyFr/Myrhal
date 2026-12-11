@@ -385,7 +385,6 @@ content:
           - name: announcement
             label: "📢 Bandeau en haut du site"
             type: object
-            collapsible: { collapsed: true }
             fields:
               - { name: enabled, label: Afficher le bandeau, type: boolean }
               - { name: text, label: Texte, type: text }
@@ -405,14 +404,12 @@ content:
           - name: maintenance
             label: "🛠️ Mode maintenance"
             type: object
-            collapsible: { collapsed: true }
             fields:
               - { name: enabled, label: "Activer (tout le site affiche l'écran de maintenance)", type: boolean }
               - { name: message, label: Message, type: text }
           - name: countdown
             label: "⏳ Compte à rebours (accueil)"
             type: object
-            collapsible: { collapsed: true }
             fields:
               - { name: enabled, label: Afficher le compte à rebours, type: boolean }
               - { name: title, label: Titre, description: "Ex. Ouverture du serveur", type: string }
@@ -421,7 +418,6 @@ content:
           - name: stats
             label: "📊 Statistiques de visite"
             type: object
-            collapsible: { collapsed: true }
             fields:
               - name: goatcounter
                 label: "Code GoatCounter (vide = désactivé)"
@@ -431,7 +427,6 @@ content:
             label: "🔗 Liens des réseaux"
             description: "Laisser vide = « bientôt » sur le site."
             type: object
-            collapsible: { collapsed: true }
             fields:
               - { name: discord, label: "Invitation Discord", type: string }
               - { name: discordInviteCode, label: "Code d'invitation Discord", description: "La fin du lien (après discord.gg/). Sert au compteur de membres.", type: string }
@@ -502,7 +497,6 @@ content:
               - name: variant
                 label: "Deuxième version de l'arme (sorts 3 à 5 différents)"
                 type: object
-                collapsible: { collapsed: true }
                 fields:
                   - { name: name, label: Nom, type: string }
                   - { name: special, label: Attaque spéciale, type: string }
@@ -527,7 +521,6 @@ content:
           - name: progression
             label: "📈 Progression"
             type: object
-            collapsible: { collapsed: true }
             fields:
               - { name: tiers, label: Tiers, type: string, list: true }
               - { name: qualities, label: Qualités, type: string, list: true }
@@ -569,7 +562,6 @@ content:
           - name: professions
             label: "⚒️ Métiers"
             type: object
-            collapsible: { collapsed: true }
             fields:
               - { name: artisans, label: Artisans, type: string, list: true }
               - { name: gathering, label: Récolte, type: string, list: true }
@@ -728,7 +720,6 @@ content:
           - name: sanctions
             label: Sanctions
             type: object
-            collapsible: { collapsed: true }
             fields:
               - { name: text, label: Texte, type: text }
               - { name: scale, label: "Échelle des sanctions (de la plus légère à la plus lourde)", type: string, list: true }
@@ -782,7 +773,6 @@ content:
           - name: recruitment
             label: Recrutement
             type: object
-            collapsible: { collapsed: true }
             fields:
               - { name: open, label: Recrutement ouvert, type: boolean }
               - name: positions
@@ -941,7 +931,6 @@ content:
           - name: header
             label: En-tête
             type: object
-            collapsible: { collapsed: true }
             fields:
               - { name: logo, label: Logo, type: image }
               - { name: title, label: Titre, type: string }
@@ -954,7 +943,6 @@ content:
           - name: preview
             label: Aperçu du site
             type: object
-            collapsible: { collapsed: true }
             fields:
               - { name: image, label: Capture du site, type: image }
               - { name: link, label: Lien, type: string }
@@ -962,7 +950,6 @@ content:
           - name: features
             label: "Section « Pourquoi MYRHAL ? »"
             type: object
-            collapsible: { collapsed: true }
             fields:
               - { name: title, label: Titre, type: string }
               - name: cards
@@ -976,7 +963,6 @@ content:
           - name: game
             label: "Section « Le jeu »"
             type: object
-            collapsible: { collapsed: true }
             fields:
               - { name: title, label: Titre, type: string }
               - { name: menu, label: Nom dans le menu, description: "Vide = absent du menu.", type: string }
@@ -993,7 +979,6 @@ content:
           - name: gallery
             label: "Section « Galerie »"
             type: object
-            collapsible: { collapsed: true }
             fields:
               - { name: title, label: Titre, type: string }
               - { name: menu, label: Nom dans le menu, type: string }
@@ -1018,14 +1003,12 @@ content:
           - name: secret
             label: Encadré « Message secret »
             type: object
-            collapsible: { collapsed: true }
             fields:
               - { name: enabled, label: Afficher, type: boolean }
               - { name: text, label: Texte, type: text }
           - name: play
             label: "Section « Jouer »"
             type: object
-            collapsible: { collapsed: true }
             fields:
               - { name: title, label: Titre, type: string }
               - { name: menu, label: Nom dans le menu, type: string }
@@ -1034,7 +1017,6 @@ content:
           - name: site
             label: "Section « Le site »"
             type: object
-            collapsible: { collapsed: true }
             fields:
               - { name: title, label: Titre, type: string }
               - { name: menu, label: Nom dans le menu, type: string }
@@ -1053,7 +1035,6 @@ content:
           - name: footer
             label: Bas de page
             type: object
-            collapsible: { collapsed: true }
             fields:
               - { name: disclaimer, label: Mention en petit, type: text }
               - { name: linkText, label: Texte du lien, type: string }
