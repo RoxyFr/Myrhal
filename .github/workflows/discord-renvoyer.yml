@@ -1,0 +1,38 @@
+name: Renvoyer une actu sur Discord
+
+# Lancé par le bouton « Renvoyer sur Discord » d'une actu dans Pages CMS.
+on:
+  workflow_dispatch:
+    inputs:
+      payload:
+        description: Données envoyées par Pages CMS
+        required: false
+        type: string
+
+permissions:
+  contents: read
+
+jobs:
+  envoyer:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - name: Envoyer sur Discord
+        env:
+          PAYLOAD: ${{ inputs.payload }}
+          DISCORD_BOT_TOKEN: ${{ secrets.DISCORD_BOT_TOKEN }}
+          ERROR_FILE: ${{ runner.temp }}/erreur.txt
+        run: node scripts/discord-news.mjs resend
+      - name: Prévenir l'équipe sur Discord
+        if: failure()
+        env:
+          DISCORD_BOT_TOKEN: ${{ secrets.DISCORD_BOT_TOKEN }}
+        run: |
+          ERR=$(cat "$RUNNER_TEMP/erreur.txt" 2>/dev/null || echo "Erreur inattendue, voir le détail.")
+          node scripts/discord-notify.mjs "❌ « Renvoyer sur Discord » a échoué" "$ERR"

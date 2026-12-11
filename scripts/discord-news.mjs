@@ -3,7 +3,7 @@
 //          et écrit la liste des actus nouvellement publiées dans $GITHUB_OUTPUT (clé "news").
 // send   : poste ces actus dans #annonces avec le bot MYRHAL (secret DISCORD_BOT_TOKEN),
 //          ou à défaut via un webhook (secret DISCORD_WEBHOOK_URL). Rien si aucun des deux.
-import { readFileSync, existsSync, appendFileSync } from 'node:fs';
+import { readFileSync, existsSync, appendFileSync, writeFileSync } from 'node:fs';
 import YAML from 'yaml';
 
 const SITE = 'https://roxyfr.github.io/Myrhal';
@@ -71,6 +71,55 @@ if (process.argv[2] === 'latest') {
   console.log(`Nouvelles actus publiées : ${news.length}`);
   for (const n of news) console.log(`- ${n.title}`);
   if (process.env.GITHUB_OUTPUT) appendFileSync(process.env.GITHUB_OUTPUT, `news=${JSON.stringify(news)}\n`);
+} else if (process.argv[2] === 'resend') {
+  // Bouton Pages CMS « Renvoyer sur Discord » : met à jour l'annonce déjà postée (sans re-mentionner)
+  // ou en poste une nouvelle. PAYLOAD = données de Pages CMS (chemin de l'actu + choix).
+  const fail = (msg) => {
+    console.error(`❌ ${msg}`);
+    if (process.env.ERROR_FILE) writeFileSync(process.env.ERROR_FILE, msg);
+    process.exit(1);
+  };
+  const find = (obj, key) => {
+    if (!obj || typeof obj !== 'object') return undefined;
+    if (key in obj && obj[key] !== null && obj[key] !== '') return obj[key];
+    for (const v of Object.values(obj)) {
+      const r = find(v, key);
+      if (r !== undefined) return r;
+    }
+    return undefined;
+  };
+  let payload = {};
+  try { payload = JSON.parse(process.env.PAYLOAD || '{}'); } catch { fail('Données de Pages CMS illisibles.'); }
+  const path = String(find(payload, 'path') ?? '');
+  const slug = path.match(/src\/content\/news\/(.+)\.md$/)?.[1];
+  if (!slug || !existsSync(path)) fail("Actu introuvable : lance le bouton depuis une actu enregistrée.");
+  const m = readFileSync(path, 'utf8').match(/^---\r?\n([\s\S]*?)\r?\n---\r?\n?([\s\S]*)$/);
+  const d = YAML.parse(m[1]);
+  if (d.draft) fail("Cette actu est en brouillon : décoche « Brouillon » avant de l'envoyer sur Discord.");
+  const pub = new Date(`${String(d.date instanceof Date ? d.date.toISOString() : d.date).slice(0, 10)}T00:00:00Z`);
+  if (pub > new Date()) fail("Cette actu est programmée pour plus tard : elle partira toute seule sur Discord le jour venu.");
+  const token = process.env.DISCORD_BOT_TOKEN;
+  if (!token) fail('Secret DISCORD_BOT_TOKEN manquant.');
+  const test = String(find(payload, 'salon') ?? 'annonces') === 'test';
+  const update = String(find(payload, 'mode') ?? 'modifier') === 'modifier';
+  const channel = test ? '1575269117383147613' : '1575269789524557896'; // #développement-privé / #annonces
+  const role = test ? '' : '1575268097156186192';
+  const n = { title: d.title, excerpt: d.excerpt, body: m[2].trim(), url: `${SITE}/actualites/${slug}/`, image: d.image ? `${SITE}${d.image}` : null };
+  const api = (p, opts = {}) => fetch(`https://discord.com/api/v10${p}`, { ...opts, headers: { 'Content-Type': 'application/json', Authorization: `Bot ${token}` } });
+  const me = await api('/users/@me').then((r) => (r.ok ? r.json() : null)).catch(() => null);
+  const logo = me?.avatar ? `https://cdn.discordapp.com/avatars/${me.id}/${me.avatar}.png?size=256` : `${SITE}/brand/logo-transparent.png`;
+  const msg = announcement(n, logo, role);
+  let old = null;
+  if (update) {
+    // Cherche l'ancienne annonce du bot (bouton « Lire sur le site » vers cette actu) parmi les 100 derniers messages.
+    const list = await api(`/channels/${channel}/messages?limit=100`).then((r) => (r.ok ? r.json() : []));
+    old = list.find((x) => x.author?.id === me?.id && JSON.stringify(x.components ?? []).includes(n.url));
+  }
+  const res = old
+    ? await api(`/channels/${channel}/messages/${old.id}`, { method: 'PATCH', body: JSON.stringify({ ...msg, allowed_mentions: { parse: [] } }) })
+    : await api(`/channels/${channel}/messages`, { method: 'POST', body: JSON.stringify(msg) });
+  if (!res.ok) fail(`Discord a refusé l'envoi (${res.status}) : ${(await res.text()).slice(0, 200)}`);
+  console.log(`✅ ${old ? 'Annonce mise à jour' : update ? 'Ancienne annonce introuvable : nouvelle annonce postée' : 'Nouvelle annonce postée'} dans ${test ? '#développement-privé' : '#annonces'} : ${d.title}`);
 } else if (process.argv[2] === 'send') {
   // Priorité au bot MYRHAL (token du bot) ; sinon webhook ; sinon rien.
   const token = process.env.DISCORD_BOT_TOKEN;

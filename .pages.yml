@@ -1,912 +1,1060 @@
 # Pages CMS (app.pagescms.org) : formulaires pour gérer le contenu du site.
+# Menu de gauche rangé en 5 groupes : Actualités, Réglages, Pages du site, Images, Page GitHub.
 media:
   input: public/images
   output: /images
+
+settings:
+  content:
+    merge: true # garde les valeurs gérées automatiquement (ex. launcher.enabled) quand on enregistre
+
 actions:
   - name: deployer
-    label: Déployer le site
+    label: "🔄 Remettre le site en ligne"
     workflow: deploy.yml
     ref: main
+
+# Morceaux de formulaire réutilisés plusieurs fois.
+components:
+  badge:
+    type: object
+    list:
+      collapsible: { collapsed: true, summary: "{left} · {right}" }
+    fields:
+      - { name: left, label: "Texte à gauche (fond gris)", type: string }
+      - { name: right, label: "Texte à droite (en couleur)", type: string }
+      - name: color
+        label: Couleur
+        type: select
+        options:
+          values:
+            - { name: "c9a45c", label: Doré }
+            - { name: "5b8a3c", label: Vert }
+            - { name: "3f9b4f", label: Vert clair }
+            - { name: "3f6fb5", label: Bleu }
+            - { name: "5865F2", label: Violet (Discord) }
+            - { name: "c2386f", label: Rose }
+            - { name: "FF0000", label: Rouge (YouTube) }
+            - { name: "b5523f", label: Rouge brique }
+            - { name: "8a5a2b", label: Marron }
+            - { name: "555555", label: Gris }
+            - { name: "111111", label: Noir }
+      - name: icon
+        label: Icône
+        type: select
+        options:
+          values:
+            - { name: aucune, label: Aucune }
+            - { name: windows, label: Windows }
+            - { name: linux, label: Linux }
+            - { name: apple, label: Apple (macOS) }
+            - { name: discord, label: Discord }
+            - { name: youtube, label: YouTube }
+            - { name: tiktok, label: TikTok }
+            - { name: github, label: GitHub }
+            - { name: instagram, label: Instagram }
+            - { name: x, label: X (Twitter) }
+      - { name: link, label: "Lien au clic (facultatif)", type: string }
+  icone:
+    type: select
+    label: Icône
+    options:
+      values:
+        - { name: shield, label: Bouclier }
+        - { name: sword, label: Épée }
+        - { name: dagger, label: Dague }
+        - { name: bow, label: Arc }
+        - { name: spark, label: Étincelle (magie) }
+        - { name: flame, label: Flamme }
+        - { name: anvil, label: Enclume }
+        - { name: scroll, label: Parchemin }
+        - { name: skull, label: Crâne }
+        - { name: coin, label: Pièce }
+        - { name: compass, label: Boussole }
+        - { name: leaf, label: Feuille }
+        - { name: paw, label: Patte }
+  imageDuSite:
+    type: select
+    label: Image
+    description: "Une des images rangées dans « Images › Images du site »."
+    options:
+      values:
+        - { name: heroWorld, label: Présentation du monde }
+        - { name: universe, label: Paysage de MYRHAL }
+        - { name: city, label: Ville }
+        - { name: boss, label: Capitaine des bandits }
+        - { name: boss2, label: Sorcier de braise }
+        - { name: boss3, label: Doyen des géants }
+        - { name: boss4, label: Roi déchu }
+        - { name: boss5, label: Liche }
+        - { name: monster1, label: Bandits }
+        - { name: monster2, label: Géants des cavernes }
+        - { name: monster3, label: Faune sauvage }
+        - { name: dungeon, label: Forteresse ensevelie }
+        - { name: dungeon2, label: Cavernes des géants }
+        - { name: dungeon3, label: Château des Ossements }
+        - { name: legendaryGear, label: Équipement légendaire }
+        - { name: classArt, label: Classe }
+        - { name: npc, label: PNJ }
+        - { name: event, label: Événement }
+        - { name: guild, label: Guilde ou faction }
+        - { name: quest, label: Quête }
+        - { name: lore, label: Histoire de MYRHAL }
+        - { name: progression, label: Panneau du Destin }
+        - { name: exploration, label: Exploration }
+        - { name: launcherPreview, label: Launcher }
+  photo:
+    type: image
+    options: { path: site, extensions: [webp, jpg, jpeg, png], rename: true }
+  identifiant:
+    type: string
+    label: "Identifiant technique"
+    description: "Sert pour les liens directs (#…). Minuscules et tirets, sans espace ni accent. Ne le change pas sans raison."
+
 content:
-  - name: news
-    label: Actualités
-    type: collection
-    path: src/content/news
-    filename: "{primary}.md"
-    view:
-      fields: [title, date, category, draft]
-      primary: title
-      default: { sort: date, order: desc }
-    fields:
-      - { name: title, label: Titre, type: string, required: true }
-      - name: date
-        label: Date de publication
-        description: "Date future = publication programmée : l'actu apparaît toute seule ce jour-là vers 6 h (et part sur Discord)."
-        type: date
-        required: true
-        options: { format: yyyy-MM-dd }
-      - name: category
-        label: Catégorie
-        type: select
-        required: true
-        default: annonce
-        options:
-          values:
-            - { name: annonce, label: Annonce }
-            - { name: mise-a-jour, label: Mise à jour }
-            - { name: evenement, label: Événement }
-            - { name: communaute, label: Communauté }
-            - { name: recrutement, label: Recrutement }
-            - { name: developpement, label: Développement }
-      - { name: excerpt, label: "Résumé (1 à 2 phrases)", type: text, required: true }
-      - { name: image, label: "Image (facultative)", type: image, options: { path: news, extensions: [webp, jpg, jpeg, png], rename: true } }
-      - name: imageScene
-        label: "Illustration auto (si pas d'image)"
-        type: select
-        default: world
-        options:
-          values:
-            - { name: world, label: Monde }
-            - { name: landscape, label: Paysage }
-            - { name: city, label: Ville }
-            - { name: dungeon, label: Donjon }
-            - { name: boss, label: Boss }
-            - { name: monster, label: Monstre }
-            - { name: equipment, label: Équipement }
-            - { name: event, label: Événement }
-            - { name: quest, label: Quête }
-            - { name: guild, label: Guilde }
-            - { name: npc, label: Personnage }
-      - { name: pinned, label: Mettre en avant, type: boolean, default: false }
-      - name: draft
-        label: "Brouillon (caché du site)"
-        description: "Aperçu avant publication : roxyfr.github.io/Myrhal/apercu/NOM-DU-FICHIER/ (nom du fichier sans .md), environ 2 min après l'enregistrement."
-        type: boolean
-        default: false
-      - { name: body, label: Texte, type: rich-text, options: { format: markdown, media: false } }
-      - name: titres
-        label: "Titres proposés par l'IA (pas affiché sur le site)"
-        description: "Rempli par le bouton « Améliorer le titre (IA) » : recopie celui qui te plaît dans Titre."
-        type: text
-      - name: social
-        label: "Textes pour les réseaux (pas affiché sur le site)"
-        description: "Rempli par le bouton « Textes pour les réseaux (IA) » : à copier sur Discord, TikTok ou YouTube."
-        type: text
-    actions:
-      - name: ia-nouvelle
-        label: Nouvelle actu avec l'IA
-        workflow: ai-news.yml
-        ref: main
-        scope: collection
+  # ───────────────────────────── 1. ACTUALITÉS ─────────────────────────────
+  - name: groupe-actus
+    label: "📰 Actualités"
+    type: group
+    items:
+      - name: news
+        label: "Toutes les actus"
+        description: "Chaque actu publiée part toute seule sur Discord (#annonces). Boutons IA et « Renvoyer sur Discord » en haut d'une actu ouverte."
+        type: collection
+        path: src/content/news
+        filename: "{primary}.md"
+        view:
+          fields: [title, date, category, draft]
+          primary: title
+          default: { sort: date, order: desc }
         fields:
-          - name: idee
-            label: "Ton idée (ce que l'actu doit dire, le ton, la longueur…)"
-            type: textarea
-            required: true
-          - name: provider
-            label: IA à utiliser
-            type: select
-            required: true
-            default: groq
-            options:
-              - { label: "Groq (gratuit)", value: groq }
-              - { label: "Google Gemini", value: gemini }
-      - name: ia-modifier
-        label: Modifier avec l'IA
-        workflow: ai-news.yml
-        ref: main
-        scope: entry
-        fields:
-          - name: modifs
-            label: "Modifications à faire (ex. plus court, ajoute un lien Discord…)"
-            type: textarea
-            required: true
-          - name: provider
-            label: IA à utiliser
-            type: select
-            required: true
-            default: groq
-            options:
-              - { label: "Groq (gratuit)", value: groq }
-              - { label: "Google Gemini", value: gemini }
-      - name: ia-orthographe
-        label: Corriger l'orthographe (IA)
-        workflow: ai-news.yml
-        ref: main
-        scope: entry
-        fields:
-          - name: provider
-            label: IA à utiliser
-            type: select
-            required: true
-            default: groq
-            options:
-              - { label: "Groq (gratuit)", value: groq }
-              - { label: "Google Gemini", value: gemini }
-      - name: ia-titres
-        label: Améliorer le titre (IA)
-        workflow: ai-news.yml
-        ref: main
-        scope: entry
-        fields:
-          - name: provider
-            label: IA à utiliser
-            type: select
-            required: true
-            default: groq
-            options:
-              - { label: "Groq (gratuit)", value: groq }
-              - { label: "Google Gemini", value: gemini }
-      - name: ia-resume
-        label: Résumé court (IA)
-        workflow: ai-news.yml
-        ref: main
-        scope: entry
-        fields:
-          - name: provider
-            label: IA à utiliser
-            type: select
-            required: true
-            default: groq
-            options:
-              - { label: "Groq (gratuit)", value: groq }
-              - { label: "Google Gemini", value: gemini }
-      - name: ia-reseaux
-        label: Textes pour les réseaux (IA)
-        workflow: ai-news.yml
-        ref: main
-        scope: entry
-        fields:
-          - name: provider
-            label: IA à utiliser
-            type: select
-            required: true
-            default: groq
-            options:
-              - { label: "Groq (gratuit)", value: groq }
-              - { label: "Google Gemini", value: gemini }
-
-  - name: idees
-    label: "Idées d'actus (IA)"
-    type: file
-    path: src/data/cms/idees.json
-    format: json
-    fields:
-      - { name: generated, label: "Proposées le", type: date, options: { format: yyyy-MM-dd } }
-      - name: ideas
-        label: "Idées (recopie celle qui te plaît dans « Nouvelle actu avec l'IA »)"
-        type: object
-        list: true
-        fields:
-          - { name: title, label: Titre, type: string }
-          - { name: pitch, label: "Ce que l'actu raconterait", type: text }
-    actions:
-      - name: ia-idees
-        label: "Trouver des idées d'actus (IA)"
-        workflow: ai-news.yml
-        ref: main
-        fields:
-          - name: theme
-            label: "Thème (facultatif, ex. donjons, communauté…)"
-            type: text
-          - name: provider
-            label: IA à utiliser
-            type: select
-            required: true
-            default: groq
-            options:
-              - { label: "Groq (gratuit)", value: groq }
-              - { label: "Google Gemini", value: gemini }
-
-  - name: site
-    label: "Réglages : statut, annonce, maintenance, launcher, compte à rebours, stats, liens, menus"
-    type: file
-    path: src/data/cms/site.json
-    format: json
-    fields:
-      - name: status
-        label: Statut du serveur
-        type: select
-        options:
-          values:
-            - { name: development, label: En développement }
-            - { name: beta, label: Bêta fermée }
-            - { name: open, label: Serveur ouvert }
-            - { name: maintenance, label: Maintenance }
-      - name: announcement
-        label: Bandeau d'annonce (haut du site)
-        type: object
-        fields:
-          - { name: enabled, label: Afficher le bandeau, type: boolean }
-          - { name: id, label: "Identifiant (change-le à chaque nouvelle annonce)", type: string }
-          - { name: text, label: Texte, type: text }
-          - { name: linkLabel, label: Texte du bouton, type: string }
-          - { name: linkHref, label: "Lien du bouton (https://… ou /actualites/…)", type: string }
-          - name: tone
-            label: Style
-            type: select
-            options: { values: [ { name: info, label: Information }, { name: important, label: Important } ] }
-      - name: maintenance
-        label: Mode maintenance du site
-        type: object
-        fields:
-          - { name: enabled, label: "Activer (tout le site affiche l'écran de maintenance)", type: boolean }
-          - { name: message, label: Message, type: text }
-      - name: launcher
-        label: Accès au launcher
-        type: object
-        fields:
-          - name: mode
-            label: Accès au launcher
-            description: "Ouvert à tous : téléchargement normal. Bêta-testeurs uniquement : plus de téléchargement sur le site ni le README (les versions GitHub restent pour les mises à jour), le launcher demandera le mot de passe bêta. Bloqué : plus aucun téléchargement (versions GitHub masquées) et les launchers installés (0.8.2 et plus) refusent de s'ouvrir."
-            type: select
-            default: open
-            options:
-              values:
-                - { value: open, label: "Ouvert à tous" }
-                - { value: beta, label: "Bêta-testeurs uniquement" }
-                - { value: closed, label: "Bloqué pour tout le monde" }
-          - { name: offMessage, label: "Message quand c'est bloqué", type: text }
-          - { name: betaMessage, label: "Message quand c'est réservé aux bêta-testeurs", type: text }
-      - name: countdown
-        label: Compte à rebours (accueil)
-        type: object
-        fields:
-          - { name: enabled, label: Afficher le compte à rebours, type: boolean }
-          - { name: title, label: "Titre (ex. Ouverture du serveur)", type: string }
-          - { name: date, label: "Date et heure (heure de Paris)", type: date, options: { time: true, format: "yyyy-MM-dd'T'HH:mm" } }
-          - { name: endText, label: "Texte une fois la date passée (vide = le compte à rebours disparaît)", type: string }
-      - name: stats
-        label: Statistiques de visite
-        type: object
-        fields:
-          - name: goatcounter
-            label: "Code GoatCounter (vide = désactivé)"
-            description: "Le mot choisi à l'inscription sur goatcounter.com (ex. myrhal pour myrhal.goatcounter.com). Sans cookies."
-            type: string
-      - name: links
-        label: "Liens (laisser vide = « bientôt »)"
-        type: object
-        fields:
-          - { name: discord, label: Discord, type: string }
-          - { name: discordInviteCode, label: "Code d'invitation Discord (compteur de membres)", type: string }
-          - { name: youtube, label: YouTube, type: string }
-          - { name: tiktok, label: TikTok, type: string }
-          - { name: github, label: GitHub, type: string }
-      - { name: title, label: "Titre du site (onglet et Google)", type: string }
-      - { name: description, label: "Description (Google et aperçus Discord)", type: text }
-      - name: mainNav
-        label: Menu principal
-        type: object
-        list: true
-        fields:
-          - { name: label, label: Texte, type: string }
-          - { name: href, label: "Lien (/page/ ou https://…)", type: string }
-      - name: footerNav
-        label: Pied de page
-        type: object
-        list: true
-        fields:
-          - { name: title, label: Titre de la colonne, type: string }
-          - name: items
-            label: Liens
-            type: object
-            list: true
-            fields:
-              - { name: label, label: Texte, type: string }
-              - { name: href, label: "Lien (/page/ ou https://…)", type: string }
-
-  - name: github
-    label: "Page GitHub (README) : n'affecte pas le site"
-    description: "Tout le contenu de la page GitHub du projet. Enregistre : la page GitHub se met à jour en 1 minute environ. Une section sans titre est masquée."
-    type: file
-    path: src/data/cms/github.json
-    format: json
-    fields:
-      - name: header
-        label: En-tête
-        type: object
-        fields:
-          - { name: logo, label: Logo, type: image }
-          - { name: title, label: Titre, type: string }
-          - { name: headline, label: Phrase en gras, type: string }
-          - { name: tagline, label: Phrase d'accroche, type: string }
-          - { name: info, label: Ligne d'infos, type: string, description: "Mise en forme possible : **gras**, [texte](lien)." }
-      - name: badges
-        label: Badges (1re ligne)
-        description: Ex. Statut, Minecraft, Launcher.
-        type: object
-        list: true
-        fields:
-          - { name: left, label: Texte gauche (gris), type: string }
-          - { name: right, label: Texte droite (en couleur), type: string }
-          - name: color
-            label: Couleur
-            type: select
-            options:
-              values:
-                - { name: "c9a45c", label: Doré }
-                - { name: "5b8a3c", label: Vert }
-                - { name: "3f9b4f", label: Vert clair }
-                - { name: "3f6fb5", label: Bleu }
-                - { name: "5865F2", label: Violet (Discord) }
-                - { name: "c2386f", label: Rose }
-                - { name: "FF0000", label: Rouge (YouTube) }
-                - { name: "b5523f", label: Rouge brique }
-                - { name: "8a5a2b", label: Marron }
-                - { name: "555555", label: Gris }
-                - { name: "111111", label: Noir }
-          - name: icon
-            label: Icône
-            type: select
-            options:
-              values:
-                - { name: aucune, label: Aucune }
-                - { name: windows, label: Windows }
-                - { name: linux, label: Linux }
-                - { name: apple, label: Apple (macOS) }
-                - { name: discord, label: Discord }
-                - { name: youtube, label: YouTube }
-                - { name: tiktok, label: TikTok }
-                - { name: github, label: GitHub }
-                - { name: instagram, label: Instagram }
-                - { name: x, label: X (Twitter) }
-          - { name: link, label: Lien (facultatif), type: string }
-      - name: downloads
-        label: Boutons de téléchargement (2e ligne)
-        description: Pense à changer les liens à chaque version du launcher.
-        type: object
-        list: true
-        fields:
-          - { name: left, label: Texte gauche (gris), type: string }
-          - { name: right, label: Texte droite (en couleur), type: string }
-          - name: color
-            label: Couleur
-            type: select
-            options:
-              values:
-                - { name: "c9a45c", label: Doré }
-                - { name: "5b8a3c", label: Vert }
-                - { name: "3f9b4f", label: Vert clair }
-                - { name: "3f6fb5", label: Bleu }
-                - { name: "5865F2", label: Violet (Discord) }
-                - { name: "c2386f", label: Rose }
-                - { name: "FF0000", label: Rouge (YouTube) }
-                - { name: "b5523f", label: Rouge brique }
-                - { name: "8a5a2b", label: Marron }
-                - { name: "555555", label: Gris }
-                - { name: "111111", label: Noir }
-          - name: icon
-            label: Icône
-            type: select
-            options:
-              values:
-                - { name: aucune, label: Aucune }
-                - { name: windows, label: Windows }
-                - { name: linux, label: Linux }
-                - { name: apple, label: Apple (macOS) }
-                - { name: discord, label: Discord }
-                - { name: youtube, label: YouTube }
-                - { name: tiktok, label: TikTok }
-                - { name: github, label: GitHub }
-                - { name: instagram, label: Instagram }
-                - { name: x, label: X (Twitter) }
-          - { name: link, label: Lien (facultatif), type: string }
-      - name: socials
-        label: Boutons réseaux (3e ligne)
-        description: Discord, YouTube, TikTok…
-        type: object
-        list: true
-        fields:
-          - { name: left, label: Texte gauche (gris), type: string }
-          - { name: right, label: Texte droite (en couleur), type: string }
-          - name: color
-            label: Couleur
-            type: select
-            options:
-              values:
-                - { name: "c9a45c", label: Doré }
-                - { name: "5b8a3c", label: Vert }
-                - { name: "3f9b4f", label: Vert clair }
-                - { name: "3f6fb5", label: Bleu }
-                - { name: "5865F2", label: Violet (Discord) }
-                - { name: "c2386f", label: Rose }
-                - { name: "FF0000", label: Rouge (YouTube) }
-                - { name: "b5523f", label: Rouge brique }
-                - { name: "8a5a2b", label: Marron }
-                - { name: "555555", label: Gris }
-                - { name: "111111", label: Noir }
-          - name: icon
-            label: Icône
-            type: select
-            options:
-              values:
-                - { name: aucune, label: Aucune }
-                - { name: windows, label: Windows }
-                - { name: linux, label: Linux }
-                - { name: apple, label: Apple (macOS) }
-                - { name: discord, label: Discord }
-                - { name: youtube, label: YouTube }
-                - { name: tiktok, label: TikTok }
-                - { name: github, label: GitHub }
-                - { name: instagram, label: Instagram }
-                - { name: x, label: X (Twitter) }
-          - { name: link, label: Lien (facultatif), type: string }
-      - name: preview
-        label: Aperçu du site
-        type: object
-        fields:
-          - { name: image, label: Capture du site, type: image }
-          - { name: link, label: Lien, type: string }
-          - { name: button, label: Texte du bouton, type: string }
-      - name: features
-        label: "Section « Pourquoi MYRHAL ? »"
-        type: object
-        fields:
-          - { name: title, label: Titre, type: string }
-          - name: cards
-            label: Cartes
-            type: object
-            list: true
-            fields:
-              - { name: title, label: Titre, type: string }
-              - { name: text, label: Texte, type: text }
-      - name: game
-        label: "Section « Le jeu »"
-        type: object
-        fields:
-          - { name: title, label: Titre, type: string }
-          - { name: menu, label: Nom dans le menu, type: string, description: Laisser vide pour ne pas l'afficher dans le menu. }
-          - { name: intro, label: Introduction, type: text }
-          - name: rows
-            label: Lignes du tableau
-            type: object
-            list: true
-            fields:
-              - { name: name, label: Système, type: string }
-              - { name: text, label: Description, type: text }
-              - { name: done, label: "Disponible (✅) — sinon 🚧", type: boolean }
-      - name: gallery
-        label: "Section « Galerie »"
-        type: object
-        fields:
-          - { name: title, label: Titre, type: string }
-          - { name: menu, label: Nom dans le menu, type: string }
-          - { name: intro, label: Introduction, type: text }
-          - { name: link, label: Lien au clic sur une image, type: string }
-          - name: big
-            label: Grandes images (2 par ligne)
-            type: object
-            list: true
-            fields:
-              - { name: image, label: Image, type: image }
-              - { name: caption, label: Légende, type: string }
-          - name: small
-            label: Petites images (3 par ligne)
-            type: object
-            list: true
-            fields:
-              - { name: image, label: Image, type: image }
-              - { name: caption, label: Légende, type: string }
-      - name: secret
-        label: Encadré « Message secret »
-        type: object
-        fields:
-          - { name: enabled, label: Afficher, type: boolean }
-          - { name: text, label: Texte, type: text, description: "Mise en forme possible : **gras**, [texte](lien)." }
-      - name: play
-        label: "Section « Jouer »"
-        type: object
-        fields:
-          - { name: title, label: Titre, type: string }
-          - { name: menu, label: Nom dans le menu, type: string }
-          - name: steps
-            label: Étapes
-            description: "Mise en forme possible : **gras**, [texte](lien)."
-            type: text
-            list: true
-          - { name: note, label: Encadré bleu (note), type: text, description: "Mise en forme possible : **gras**, [texte](lien). Laisser vide pour masquer." }
-      - name: site
-        label: "Section « Le site »"
-        type: object
-        fields:
-          - { name: title, label: Titre, type: string }
-          - { name: menu, label: Nom dans le menu, type: string }
-          - name: rows
-            label: Lignes du tableau
-            type: object
-            list: true
-            fields:
-              - { name: page, label: Page, type: string }
-              - { name: text, label: Contenu, type: string }
-      - name: rights
-        label: Encadré violet « Droits »
-        description: "Mise en forme possible : **gras**, [texte](lien). Une ligne commençant par « - » fait une puce. Laisser vide pour masquer."
-        type: text
-      - name: footer
-        label: Bas de page
-        type: object
-        fields:
-          - { name: disclaimer, label: Mention en petit, type: text }
-          - { name: linkText, label: Texte du lien, type: string }
-          - { name: link, label: Lien, type: string }
-  - name: galerie
-    label: Galerie
-    type: file
-    path: src/data/cms/galerie.json
-    format: json
-    fields:
-      - name: items
-        label: Images
-        type: object
-        list: true
-        fields:
-          - { name: src, label: Image, type: image, options: { path: gallery, extensions: [webp, jpg, jpeg, png], rename: true } }
           - { name: title, label: Titre, type: string, required: true }
+          - name: excerpt
+            label: Résumé
+            description: "1 à 2 phrases. Affiché dans la liste des actus, sur Google et dans les aperçus de lien."
+            type: text
+            required: true
+          - name: body
+            label: Texte de l'actu
+            type: rich-text
+            options: { format: markdown, media: false }
+          - name: image
+            label: "Image (facultative)"
+            description: "Allégée automatiquement à l'envoi. Sans image, une illustration est choisie (voir plus bas)."
+            type: image
+            options: { path: news, extensions: [webp, jpg, jpeg, png], rename: true }
           - name: category
             label: Catégorie
             type: select
-            options:
-              values:
-                - { name: paysages, label: Paysages }
-                - { name: villes, label: Villes }
-                - { name: donjons, label: Donjons }
-                - { name: creatures, label: Créatures et boss }
-                - { name: equipements, label: Équipements }
-                - { name: evenements, label: Événements }
-          - { name: scene, label: "Illustration si pas d'image", type: select, options: { values: [world, landscape, city, dungeon, boss, monster, equipment, class, npc, event, avatar, guild, quest] } }
-          - { name: ratio, label: "Proportions (ex. 16 / 10, 4 / 5)", type: string, default: "16 / 10" }
-
-  - name: faq
-    label: FAQ
-    type: file
-    path: src/data/cms/faq.json
-    format: json
-    fields:
-      - name: categories
-        label: Catégories
-        type: object
-        list: true
-        fields:
-          - { name: id, label: "Identifiant (sans espace)", type: string }
-          - { name: title, label: Titre, type: string }
-          - name: items
-            label: Questions
-            type: object
-            list: true
-            fields:
-              - { name: q, label: Question, type: string }
-              - { name: a, label: "Réponse (HTML simple accepté : <a>, <strong>)", type: text }
-    actions:
-      - name: ia-faq
-        label: Ajouter une question avec l'IA
-        workflow: ai-news.yml
-        ref: main
-        fields:
-          - name: idee
-            label: "Ton idée (la question et ce que la réponse doit dire)"
-            type: textarea
             required: true
-          - name: provider
-            label: IA à utiliser
-            type: select
+            default: annonce
+            options:
+              values:
+                - { name: annonce, label: Annonce }
+                - { name: mise-a-jour, label: Mise à jour }
+                - { name: evenement, label: Événement }
+                - { name: communaute, label: Communauté }
+                - { name: recrutement, label: Recrutement }
+                - { name: developpement, label: Développement }
+          - name: date
+            label: Date de publication
+            description: "Une date future programme l'actu : elle apparaît toute seule ce jour-là vers 6 h (et part sur Discord)."
+            type: date
             required: true
-            default: groq
-            options:
-              - { label: "Groq (gratuit)", value: groq }
-              - { label: "Google Gemini", value: gemini }
-
-  - name: projet
-    label: "Systèmes de jeu et feuille de route"
-    type: file
-    path: src/data/cms/projet.json
-    format: json
-    fields:
-      - name: systems
-        label: Systèmes de jeu (cartes)
-        type: object
-        list: true
-        fields:
-          - { name: id, label: "Identifiant (sans espace)", type: string }
-          - { name: name, label: Nom, type: string }
-          - { name: icon, label: Icône, type: select, options: { values: [shield, spark, sword, anvil, scroll, skull, coin, compass, dagger, bow, flame, leaf, paw] } }
-          - name: status
-            label: Statut
+            options: { format: yyyy-MM-dd }
+          - name: draft
+            label: "Brouillon (cachée du site)"
+            description: "Pour relire avant de publier : roxyfr.github.io/Myrhal/apercu/NOM-DU-FICHIER/ (nom du fichier sans .md), environ 2 min après l'enregistrement."
+            type: boolean
+            default: false
+          - name: pinned
+            label: Épingler en haut de la liste
+            type: boolean
+            default: false
+          - name: imageScene
+            label: "Illustration si pas d'image"
             type: select
+            default: world
             options:
               values:
-                - { name: conception, label: En conception }
-                - { name: developpement, label: En développement }
-                - { name: beta, label: Bêta fermée }
-                - { name: disponible, label: Disponible }
-          - { name: text, label: Texte, type: text }
-          - { name: provisoire, label: "Marquer « Texte provisoire »", type: boolean }
-      - name: roadmap
-        label: Feuille de route
-        type: object
-        list: true
-        fields:
-          - { name: step, label: Étape, type: string }
-          - name: state
-            label: État
-            type: select
-            options: { values: [ { name: termine, label: Terminé }, { name: en-cours, label: En cours }, { name: a-venir, label: À venir } ] }
-          - { name: text, label: Texte, type: text }
-
-  - name: equipe
-    label: Équipe et recrutement
-    type: file
-    path: src/data/cms/equipe.json
-    format: json
-    fields:
-      - name: members
-        label: Membres
-        type: object
-        list: true
-        fields:
-          - { name: name, label: Pseudo, type: string, required: true }
-          - name: role
-            label: Rôle
-            type: select
-            options:
-              values:
-                - { name: fondateur, label: Fondateur }
-                - { name: co-fondateur, label: Co-Fondateur }
-                - { name: administrateur, label: Administrateur }
-                - { name: responsable, label: Responsable }
-                - { name: moderateur, label: Modérateur }
-                - { name: helper, label: Helper }
-                - { name: developpeur, label: Développeur }
-                - { name: assistant-ia, label: Assistant IA }
-          - { name: description, label: Description, type: text }
-          - { name: avatar, label: "Avatar (vide = tête Minecraft)", type: image, options: { path: staff, extensions: [webp, jpg, jpeg, png], rename: true } }
-          - { name: minecraftName, label: Pseudo Minecraft, type: string }
-          - { name: placeholder, label: "Emplacement temporaire", type: boolean }
-      - name: recruitment
-        label: Recrutement
-        type: object
-        fields:
-          - { name: open, label: Recrutement ouvert, type: boolean }
-          - name: positions
-            label: Postes
-            type: object
-            list: true
+                - { name: world, label: Monde }
+                - { name: landscape, label: Paysage }
+                - { name: city, label: Ville }
+                - { name: dungeon, label: Donjon }
+                - { name: boss, label: Boss }
+                - { name: monster, label: Monstre }
+                - { name: equipment, label: Équipement }
+                - { name: event, label: Événement }
+                - { name: quest, label: Quête }
+                - { name: guild, label: Guilde }
+                - { name: npc, label: Personnage }
+          - name: titres
+            label: "💡 Titres proposés par l'IA (pas affiché sur le site)"
+            description: "Rempli par « Améliorer le titre ». Recopie celui qui te plaît dans Titre."
+            type: text
+          - name: social
+            label: "💬 Textes pour les réseaux (pas affiché sur le site)"
+            description: "Rempli par « Textes pour les réseaux ». À copier sur Discord, TikTok ou YouTube."
+            type: text
+        actions:
+          - name: ia-nouvelle
+            label: "✨ Écrire une actu avec l'IA"
+            workflow: ai-news.yml
+            ref: main
+            scope: collection
             fields:
-              - { name: title, label: Poste, type: string }
-              - { name: text, label: Description, type: text }
-          - { name: profile, label: Profil recherché, type: text }
-          - { name: howTo, label: Comment postuler, type: text }
+              - name: idee
+                label: "Ton idée (ce que l'actu doit dire, le ton, la longueur…). L'actu est créée en brouillon."
+                type: textarea
+                required: true
+              - name: provider
+                label: IA à utiliser
+                type: select
+                required: true
+                default: groq
+                options:
+                  - { label: "Groq (gratuit, rapide)", value: groq }
+                  - { label: "Google Gemini (meilleure écriture)", value: gemini }
+          - name: ia-modifier
+            label: "✏️ Modifier avec l'IA"
+            workflow: ai-news.yml
+            ref: main
+            scope: entry
+            fields:
+              - name: modifs
+                label: "Ce qu'il faut changer (ex. plus court, ajoute un lien vers le Discord…)"
+                type: textarea
+                required: true
+              - name: provider
+                label: IA à utiliser
+                type: select
+                required: true
+                default: groq
+                options:
+                  - { label: "Groq (gratuit, rapide)", value: groq }
+                  - { label: "Google Gemini (meilleure écriture)", value: gemini }
+          - name: ia-orthographe
+            label: "🔤 Corriger l'orthographe"
+            workflow: ai-news.yml
+            ref: main
+            scope: entry
+            fields:
+              - name: provider
+                label: IA à utiliser
+                type: select
+                required: true
+                default: groq
+                options:
+                  - { label: "Groq (gratuit, rapide)", value: groq }
+                  - { label: "Google Gemini (meilleure écriture)", value: gemini }
+          - name: ia-titres
+            label: "💡 Proposer 3 titres"
+            workflow: ai-news.yml
+            ref: main
+            scope: entry
+            fields:
+              - name: provider
+                label: IA à utiliser
+                type: select
+                required: true
+                default: groq
+                options:
+                  - { label: "Groq (gratuit, rapide)", value: groq }
+                  - { label: "Google Gemini (meilleure écriture)", value: gemini }
+          - name: ia-resume
+            label: "📝 Écrire le résumé"
+            workflow: ai-news.yml
+            ref: main
+            scope: entry
+            fields:
+              - name: provider
+                label: IA à utiliser
+                type: select
+                required: true
+                default: groq
+                options:
+                  - { label: "Groq (gratuit, rapide)", value: groq }
+                  - { label: "Google Gemini (meilleure écriture)", value: gemini }
+          - name: ia-reseaux
+            label: "💬 Textes pour les réseaux"
+            workflow: ai-news.yml
+            ref: main
+            scope: entry
+            fields:
+              - name: provider
+                label: IA à utiliser
+                type: select
+                required: true
+                default: groq
+                options:
+                  - { label: "Groq (gratuit, rapide)", value: groq }
+                  - { label: "Google Gemini (meilleure écriture)", value: gemini }
+          - name: discord-renvoyer
+            label: "📣 Renvoyer sur Discord"
+            workflow: discord-renvoyer.yml
+            ref: main
+            scope: entry
+            fields:
+              - name: mode
+                label: Que faire ?
+                type: select
+                required: true
+                default: modifier
+                options:
+                  - { label: "Mettre à jour l'annonce déjà postée (sans re-notifier)", value: modifier }
+                  - { label: "Poster une nouvelle annonce (notifie le rôle)", value: nouveau }
+              - name: salon
+                label: Où ?
+                type: select
+                required: true
+                default: annonces
+                options:
+                  - { label: "#annonces (public)", value: annonces }
+                  - { label: "#développement-privé (test)", value: test }
 
-  - name: reglement
-    label: Règlement
-    type: file
-    path: src/data/cms/reglement.json
-    format: json
-    fields:
-      - { name: intro, label: Introduction, type: text }
-      - { name: updated, label: Date de mise à jour, type: date, options: { format: yyyy-MM-dd } }
-      - name: sections
-        label: Sections
-        type: object
-        list: true
+      - name: idees
+        label: "Idées d'actus (IA)"
+        description: "Clique « Trouver des idées », puis recopie celle qui te plaît dans « Écrire une actu avec l'IA »."
+        type: file
+        path: src/data/cms/idees.json
+        format: json
         fields:
-          - { name: id, label: "Identifiant (sans espace)", type: string }
-          - { name: title, label: Titre, type: string }
-          - { name: note, label: Note, type: text }
-          - name: rules
-            label: Règles
+          - { name: generated, label: "Proposées le", type: date, readonly: true, options: { format: yyyy-MM-dd } }
+          - name: ideas
+            label: Idées
             type: object
-            list: true
+            list:
+              collapsible: { collapsed: false, summary: "{title}" }
             fields:
               - { name: title, label: Titre, type: string }
-              - { name: text, label: Texte, type: text }
-      - name: sanctions
-        label: Sanctions
-        type: object
-        fields:
-          - { name: text, label: Texte, type: text }
-          - { name: scale, label: Échelle des sanctions, type: string, list: true }
-          - { name: footer, label: Note de bas de page, type: text }
-    actions:
-      - name: ia-reglement
-        label: Ajouter une règle avec l'IA
-        workflow: ai-news.yml
-        ref: main
-        fields:
-          - name: idee
-            label: "Ton idée de règle"
-            type: textarea
-            required: true
-          - name: provider
-            label: IA à utiliser
-            type: select
-            required: true
-            default: groq
-            options:
-              - { label: "Groq (gratuit)", value: groq }
-              - { label: "Google Gemini", value: gemini }
+              - { name: pitch, label: "Ce que l'actu raconterait", type: text }
+        actions:
+          - name: ia-idees
+            label: "💡 Trouver des idées"
+            workflow: ai-news.yml
+            ref: main
+            fields:
+              - { name: theme, label: "Thème (facultatif, ex. donjons, communauté…)", type: text }
+              - name: provider
+                label: IA à utiliser
+                type: select
+                required: true
+                default: groq
+                options:
+                  - { label: "Groq (gratuit, rapide)", value: groq }
+                  - { label: "Google Gemini (meilleure écriture)", value: gemini }
 
-  - name: jeu
-    label: "Le jeu (armes, donjons, boss, montures…)"
-    type: file
-    path: src/data/cms/jeu.json
-    format: json
-    fields:
-      - name: weapons
-        label: Armes
-        type: object
-        list: true
+  # ───────────────────────────── 2. RÉGLAGES ─────────────────────────────
+  - name: groupe-reglages
+    label: "⚙️ Réglages"
+    type: group
+    items:
+      - name: site
+        label: "Réglages du site"
+        description: "Statut du serveur, bandeau, maintenance, accès au launcher, compte à rebours, stats, liens et menus."
+        type: file
+        path: src/data/cms/site.json
+        format: json
         fields:
-          - { name: id, label: "Identifiant (sans espace)", type: string }
-          - { name: name, label: Nom, type: string }
-          - { name: icon, label: Icône, type: select, options: { values: [shield, spark, sword, anvil, scroll, skull, coin, compass, dagger, bow, flame, leaf, paw] } }
-          - { name: role, label: Rôle, type: string }
-          - { name: special, label: Attaque spéciale, type: string }
-          - name: spells
-            label: Sorts (5)
-            type: object
-            list: true
-            fields:
-              - { name: name, label: Nom, type: string }
-              - { name: text, label: Effet, type: text }
-          - name: variant
-            label: "Deuxième version (sorts 3 à 5)"
+          - name: status
+            label: Statut du serveur
+            description: "Affiché sur l'accueil et dans le bas de page."
+            type: select
+            options:
+              values:
+                - { name: development, label: En développement }
+                - { name: beta, label: Bêta fermée }
+                - { name: open, label: Serveur ouvert }
+                - { name: maintenance, label: Maintenance }
+          - name: launcher
+            label: "🎮 Accès au launcher"
             type: object
             fields:
+              - name: mode
+                label: Qui peut utiliser le launcher ?
+                description: "Ouvert à tous : téléchargement normal. Bêta-testeurs : plus de téléchargement sur le site ni le README (les mises à jour continuent), le launcher demande le mot de passe bêta. Bloqué : plus aucun téléchargement et les launchers installés (0.8.2 et plus) refusent de s'ouvrir."
+                type: select
+                default: open
+                options:
+                  values:
+                    - { name: open, label: "Ouvert à tous" }
+                    - { name: beta, label: "Bêta-testeurs uniquement" }
+                    - { name: closed, label: "Bloqué pour tout le monde" }
+              - { name: betaMessage, label: "Message affiché en mode bêta-testeurs", type: text }
+              - { name: offMessage, label: "Message affiché quand c'est bloqué", type: text }
+          - name: announcement
+            label: "📢 Bandeau en haut du site"
+            type: object
+            collapsible: { collapsed: true }
+            fields:
+              - { name: enabled, label: Afficher le bandeau, type: boolean }
+              - { name: text, label: Texte, type: text }
+              - { name: linkLabel, label: "Texte du bouton (facultatif)", type: string }
+              - { name: linkHref, label: "Lien du bouton", description: "https://… ou /actualites/…", type: string }
+              - name: tone
+                label: Style
+                type: select
+                options:
+                  values:
+                    - { name: info, label: "Information (doré)" }
+                    - { name: important, label: "Important (rouge)" }
+              - name: id
+                label: "Numéro de l'annonce"
+                description: "Change-le (ex. annonce-2, annonce-3…) à chaque nouveau bandeau : il réapparaît alors chez ceux qui avaient fermé l'ancien."
+                type: string
+          - name: maintenance
+            label: "🛠️ Mode maintenance"
+            type: object
+            collapsible: { collapsed: true }
+            fields:
+              - { name: enabled, label: "Activer (tout le site affiche l'écran de maintenance)", type: boolean }
+              - { name: message, label: Message, type: text }
+          - name: countdown
+            label: "⏳ Compte à rebours (accueil)"
+            type: object
+            collapsible: { collapsed: true }
+            fields:
+              - { name: enabled, label: Afficher le compte à rebours, type: boolean }
+              - { name: title, label: Titre, description: "Ex. Ouverture du serveur", type: string }
+              - { name: date, label: "Date et heure (heure de Paris)", type: date, options: { time: true, format: "yyyy-MM-dd'T'HH:mm" } }
+              - { name: endText, label: "Texte une fois la date passée", description: "Vide = le compte à rebours disparaît.", type: string }
+          - name: stats
+            label: "📊 Statistiques de visite"
+            type: object
+            collapsible: { collapsed: true }
+            fields:
+              - name: goatcounter
+                label: "Code GoatCounter (vide = désactivé)"
+                description: "Le mot choisi à l'inscription sur goatcounter.com (ex. myrhal pour myrhal.goatcounter.com). Sans cookies. Le rapport du lundi arrive dans #développement-privé."
+                type: string
+          - name: links
+            label: "🔗 Liens des réseaux"
+            description: "Laisser vide = « bientôt » sur le site."
+            type: object
+            collapsible: { collapsed: true }
+            fields:
+              - { name: discord, label: "Invitation Discord", type: string }
+              - { name: discordInviteCode, label: "Code d'invitation Discord", description: "La fin du lien (après discord.gg/). Sert au compteur de membres.", type: string }
+              - { name: youtube, label: YouTube, type: string }
+              - { name: tiktok, label: TikTok, type: string }
+              - { name: github, label: GitHub, type: string }
+          - name: title
+            label: "Titre du site"
+            description: "Nom affiché dans l'onglet du navigateur et sur Google."
+            type: string
+          - name: description
+            label: "Description du site"
+            description: "Phrase affichée sur Google et dans les aperçus de lien (Discord…)."
+            type: text
+          - name: mainNav
+            label: "🧭 Menu du haut"
+            type: object
+            list:
+              collapsible: { collapsed: true, summary: "{label}" }
+            fields:
+              - { name: label, label: Texte, type: string }
+              - { name: href, label: Lien, description: "/page/ ou https://…", type: string }
+          - name: footerNav
+            label: "🧭 Bas de page (colonnes de liens)"
+            type: object
+            list:
+              collapsible: { collapsed: true, summary: "{title}" }
+            fields:
+              - { name: title, label: Titre de la colonne, type: string }
+              - name: items
+                label: Liens
+                type: object
+                list:
+                  collapsible: { collapsed: true, summary: "{label}" }
+                fields:
+                  - { name: label, label: Texte, type: string }
+                  - { name: href, label: Lien, description: "/page/ ou https://…", type: string }
+
+  # ───────────────────────────── 3. PAGES DU SITE ─────────────────────────────
+  - name: groupe-pages
+    label: "📄 Pages du site"
+    type: group
+    items:
+      - name: jeu
+        label: "Le jeu (armes, donjons, boss…)"
+        type: file
+        path: src/data/cms/jeu.json
+        format: json
+        fields:
+          - name: weapons
+            label: "⚔️ Armes"
+            type: object
+            list:
+              collapsible: { collapsed: true, summary: "{name}" }
+            fields:
               - { name: name, label: Nom, type: string }
+              - { name: icon, component: icone }
+              - { name: role, label: Rôle, type: string }
               - { name: special, label: Attaque spéciale, type: string }
               - name: spells
-                label: Sorts 3 à 5
+                label: Sorts (5)
                 type: object
-                list: true
+                list:
+                  collapsible: { collapsed: true, summary: "{name}" }
                 fields:
                   - { name: name, label: Nom, type: string }
                   - { name: text, label: Effet, type: text }
-      - name: armorFamilies
-        label: Armures
-        type: object
-        list: true
-        fields:
-          - { name: family, label: Famille, type: string }
-          - { name: sets, label: Ensembles, type: string, list: true }
-          - { name: text, label: Texte, type: text }
-      - name: progression
-        label: Progression
-        type: object
-        fields:
-          - { name: tiers, label: Tiers, type: string, list: true }
-          - { name: qualities, label: Qualités, type: string, list: true }
-          - { name: points, label: Points clés, type: text, list: true }
-      - name: dungeons
-        label: Donjons
-        type: object
-        list: true
-        fields:
-          - { name: id, label: "Identifiant (sans espace)", type: string }
-          - { name: name, label: Nom, type: string }
-          - { name: tiers, label: Tiers, type: string }
-          - { name: imageKey, label: "Image (voir « Images du site »)", type: select, options: { values: [heroWorld, universe, city, boss, boss2, boss3, boss4, boss5, monster1, monster2, monster3, dungeon, dungeon2, legendaryGear, classArt, npc, event, guild, quest, dungeon3, lore, progression, exploration, launcherPreview] } }
-          - { name: text, label: Texte, type: text }
-          - { name: bosses, label: Boss, type: string, list: true }
-          - { name: foes, label: Ennemis, type: string, list: true }
-      - { name: dungeonRules, label: Règles des donjons, type: text, list: true }
-      - name: bosses
-        label: Boss
-        type: object
-        list: true
-        fields:
-          - { name: name, label: Nom, type: string }
-          - { name: where, label: Lieu, type: string }
-          - { name: text, label: Texte, type: text }
-          - { name: imageKey, label: "Image (voir « Images du site »)", type: select, options: { values: [heroWorld, universe, city, boss, boss2, boss3, boss4, boss5, monster1, monster2, monster3, dungeon, dungeon2, legendaryGear, classArt, npc, event, guild, quest, dungeon3, lore, progression, exploration, launcherPreview] } }
-      - name: creatures
-        label: Créatures
-        type: object
-        list: true
-        fields:
-          - { name: name, label: Nom, type: string }
-          - { name: text, label: Texte, type: text }
-          - { name: imageKey, label: "Image (voir « Images du site »)", type: select, options: { values: [heroWorld, universe, city, boss, boss2, boss3, boss4, boss5, monster1, monster2, monster3, dungeon, dungeon2, legendaryGear, classArt, npc, event, guild, quest, dungeon3, lore, progression, exploration, launcherPreview] } }
-      - { name: mounts, label: Montures, type: string, list: true }
-      - name: professions
-        label: Métiers
-        type: object
-        fields:
-          - { name: artisans, label: Artisans, type: string, list: true }
-          - { name: gathering, label: Récolte, type: string, list: true }
-      - { name: economy, label: Économie, type: text, list: true }
-      - name: places
-        label: Lieux
-        type: object
-        list: true
-        fields:
-          - { name: group, label: Groupe, type: string }
-          - { name: items, label: Lieux, type: string, list: true }
+              - name: variant
+                label: "Deuxième version de l'arme (sorts 3 à 5 différents)"
+                type: object
+                collapsible: { collapsed: true }
+                fields:
+                  - { name: name, label: Nom, type: string }
+                  - { name: special, label: Attaque spéciale, type: string }
+                  - name: spells
+                    label: Sorts 3 à 5
+                    type: object
+                    list:
+                      collapsible: { collapsed: true, summary: "{name}" }
+                    fields:
+                      - { name: name, label: Nom, type: string }
+                      - { name: text, label: Effet, type: text }
+              - { name: id, component: identifiant }
+          - name: armorFamilies
+            label: "🛡️ Armures"
+            type: object
+            list:
+              collapsible: { collapsed: true, summary: "{family}" }
+            fields:
+              - { name: family, label: Famille, type: string }
+              - { name: sets, label: Ensembles, type: string, list: true }
+              - { name: text, label: Texte, type: text }
+          - name: progression
+            label: "📈 Progression"
+            type: object
+            collapsible: { collapsed: true }
+            fields:
+              - { name: tiers, label: Tiers, type: string, list: true }
+              - { name: qualities, label: Qualités, type: string, list: true }
+              - { name: points, label: Points clés, type: text, list: true }
+          - name: dungeons
+            label: "🏰 Donjons"
+            type: object
+            list:
+              collapsible: { collapsed: true, summary: "{name}" }
+            fields:
+              - { name: name, label: Nom, type: string }
+              - { name: tiers, label: Tiers, type: string }
+              - { name: imageKey, component: imageDuSite }
+              - { name: text, label: Texte, type: text }
+              - { name: bosses, label: Boss, type: string, list: true }
+              - { name: foes, label: Ennemis, type: string, list: true }
+              - { name: id, component: identifiant }
+          - { name: dungeonRules, label: "📜 Règles des donjons", type: text, list: true }
+          - name: bosses
+            label: "💀 Boss"
+            type: object
+            list:
+              collapsible: { collapsed: true, summary: "{name}" }
+            fields:
+              - { name: name, label: Nom, type: string }
+              - { name: where, label: Lieu, type: string }
+              - { name: text, label: Texte, type: text }
+              - { name: imageKey, component: imageDuSite }
+          - name: creatures
+            label: "🐺 Créatures"
+            type: object
+            list:
+              collapsible: { collapsed: true, summary: "{name}" }
+            fields:
+              - { name: name, label: Nom, type: string }
+              - { name: text, label: Texte, type: text }
+              - { name: imageKey, component: imageDuSite }
+          - { name: mounts, label: "🐎 Montures", type: string, list: true }
+          - name: professions
+            label: "⚒️ Métiers"
+            type: object
+            collapsible: { collapsed: true }
+            fields:
+              - { name: artisans, label: Artisans, type: string, list: true }
+              - { name: gathering, label: Récolte, type: string, list: true }
+          - { name: economy, label: "💰 Économie", type: text, list: true }
+          - name: places
+            label: "🗺️ Lieux"
+            type: object
+            list:
+              collapsible: { collapsed: true, summary: "{group}" }
+            fields:
+              - { name: group, label: Groupe, type: string }
+              - { name: items, label: Lieux, type: string, list: true }
 
-  - name: images
-    label: Images du site
-    type: file
-    path: src/data/cms/images.json
-    format: json
-    fields:
-      - { name: heroWorld, label: "Image de présentation du monde MYRHAL (heroWorld)", type: image, options: { path: site, extensions: [webp, jpg, jpeg, png], rename: true } }
-      - { name: universe, label: "Image d'un paysage de MYRHAL (universe)", type: image, options: { path: site, extensions: [webp, jpg, jpeg, png], rename: true } }
-      - { name: city, label: "Capture d'écran d'une ville (city)", type: image, options: { path: site, extensions: [webp, jpg, jpeg, png], rename: true } }
-      - { name: boss, label: "Illustration du Capitaine des bandits (boss)", type: image, options: { path: site, extensions: [webp, jpg, jpeg, png], rename: true } }
-      - { name: boss2, label: "Illustration du Sorcier de braise (boss2)", type: image, options: { path: site, extensions: [webp, jpg, jpeg, png], rename: true } }
-      - { name: boss3, label: "Illustration du Doyen des géants (boss3)", type: image, options: { path: site, extensions: [webp, jpg, jpeg, png], rename: true } }
-      - { name: boss4, label: "Illustration du Roi déchu (boss4)", type: image, options: { path: site, extensions: [webp, jpg, jpeg, png], rename: true } }
-      - { name: boss5, label: "Illustration de la Liche (boss5)", type: image, options: { path: site, extensions: [webp, jpg, jpeg, png], rename: true } }
-      - { name: monster1, label: "Image des bandits (monster1)", type: image, options: { path: site, extensions: [webp, jpg, jpeg, png], rename: true } }
-      - { name: monster2, label: "Image des géants des cavernes (monster2)", type: image, options: { path: site, extensions: [webp, jpg, jpeg, png], rename: true } }
-      - { name: monster3, label: "Image de la faune sauvage (monster3)", type: image, options: { path: site, extensions: [webp, jpg, jpeg, png], rename: true } }
-      - { name: dungeon, label: "Capture de la Forteresse ensevelie (dungeon)", type: image, options: { path: site, extensions: [webp, jpg, jpeg, png], rename: true } }
-      - { name: dungeon2, label: "Capture des Cavernes des géants (dungeon2)", type: image, options: { path: site, extensions: [webp, jpg, jpeg, png], rename: true } }
-      - { name: legendaryGear, label: "Image d'un équipement légendaire (legendaryGear)", type: image, options: { path: site, extensions: [webp, jpg, jpeg, png], rename: true } }
-      - { name: classArt, label: "Illustration d'une classe (classArt)", type: image, options: { path: site, extensions: [webp, jpg, jpeg, png], rename: true } }
-      - { name: npc, label: "Illustration d'un PNJ (npc)", type: image, options: { path: site, extensions: [webp, jpg, jpeg, png], rename: true } }
-      - { name: event, label: "Capture d'écran d'un événement (event)", type: image, options: { path: site, extensions: [webp, jpg, jpeg, png], rename: true } }
-      - { name: guild, label: "Capture d'écran d'une guilde ou d'une faction (guild)", type: image, options: { path: site, extensions: [webp, jpg, jpeg, png], rename: true } }
-      - { name: quest, label: "Capture d'écran d'une quête (quest)", type: image, options: { path: site, extensions: [webp, jpg, jpeg, png], rename: true } }
-      - { name: dungeon3, label: "Capture du Château des Ossements (dungeon3)", type: image, options: { path: site, extensions: [webp, jpg, jpeg, png], rename: true } }
-      - { name: lore, label: "Illustration de l'histoire de MYRHAL (lore)", type: image, options: { path: site, extensions: [webp, jpg, jpeg, png], rename: true } }
-      - { name: progression, label: "Le Panneau du Destin (progression)", type: image, options: { path: site, extensions: [webp, jpg, jpeg, png], rename: true } }
-      - { name: exploration, label: "Capture d'écran d'exploration (exploration)", type: image, options: { path: site, extensions: [webp, jpg, jpeg, png], rename: true } }
-      - { name: launcherPreview, label: "Capture d'écran du launcher MYRHAL (launcherPreview)", type: image, options: { path: site, extensions: [webp, jpg, jpeg, png], rename: true } }
+      - name: histoire
+        label: "Histoire, classes et races"
+        type: file
+        path: src/data/cms/histoire.json
+        format: json
+        fields:
+          - { name: revealed, label: "Dévoiler l'histoire", description: "Décoché = le texte d'attente s'affiche à la place des chapitres.", type: boolean }
+          - { name: teaser, label: "Texte d'attente", type: text }
+          - name: chapters
+            label: Chapitres
+            type: object
+            list:
+              collapsible: { collapsed: true, summary: "{title}" }
+            fields:
+              - { name: title, label: Titre, type: string }
+              - { name: text, label: Texte, type: text }
+          - name: classes
+            label: "Classes (section cachée si vide)"
+            type: object
+            list:
+              collapsible: { collapsed: true, summary: "{name}" }
+            fields:
+              - { name: name, label: Nom, type: string }
+              - { name: role, label: Rôle, type: string }
+              - { name: text, label: Texte, type: text }
+              - { name: image, label: Illustration, component: photo }
+          - name: races
+            label: "Races (section cachée si vide)"
+            type: object
+            list:
+              collapsible: { collapsed: true, summary: "{name}" }
+            fields:
+              - { name: name, label: Nom, type: string }
+              - { name: text, label: Texte, type: text }
+              - { name: image, label: Illustration, component: photo }
 
-  - name: aide
-    label: Centre d'aide
-    type: file
-    path: src/data/cms/aide.json
-    format: json
-    fields:
-      - name: ticketReasons
-        label: Motifs de ticket
-        type: object
-        list: true
+      - name: projet
+        label: "Systèmes de jeu et feuille de route"
+        type: file
+        path: src/data/cms/projet.json
+        format: json
         fields:
-          - { name: title, label: Motif, type: string }
-          - { name: icon, label: Icône, type: select, options: { values: [help, sword, flag, scroll, shield, anvil, spark, skull, coin, compass, users, bell, map, image] } }
-      - { name: ticketTips, label: Conseils, type: text, list: true }
-      - name: guides
-        label: Guides
-        type: object
-        list: true
-        fields:
-          - { name: title, label: Titre, type: string }
-          - { name: text, label: Texte, type: text }
-          - { name: href, label: "Lien (/page/ ou https://…)", type: string }
-          - { name: ready, label: "Disponible (sinon « bientôt »)", type: boolean }
+          - name: systems
+            label: Systèmes de jeu (cartes)
+            type: object
+            list:
+              collapsible: { collapsed: true, summary: "{name}" }
+            fields:
+              - { name: name, label: Nom, type: string }
+              - { name: icon, component: icone }
+              - name: status
+                label: Avancement
+                type: select
+                options:
+                  values:
+                    - { name: conception, label: En conception }
+                    - { name: developpement, label: En développement }
+                    - { name: beta, label: Bêta fermée }
+                    - { name: disponible, label: Disponible }
+              - { name: text, label: Texte, type: text }
+              - { name: provisoire, label: "Afficher l'étiquette « Texte provisoire »", type: boolean }
+              - { name: id, component: identifiant }
+          - name: roadmap
+            label: Feuille de route
+            type: object
+            list:
+              collapsible: { collapsed: true, summary: "{step}" }
+            fields:
+              - { name: step, label: Étape, type: string }
+              - name: state
+                label: État
+                type: select
+                options:
+                  values:
+                    - { name: termine, label: Terminé }
+                    - { name: en-cours, label: En cours }
+                    - { name: a-venir, label: À venir }
+              - { name: text, label: Texte, type: text }
 
-  - name: histoire
-    label: "Histoire, classes et races"
-    type: file
-    path: src/data/cms/histoire.json
-    format: json
-    fields:
-      - { name: revealed, label: "Afficher l'histoire (sinon texte d'attente)", type: boolean }
-      - { name: teaser, label: "Texte d'attente", type: text }
-      - name: chapters
-        label: Chapitres
-        type: object
-        list: true
+      - name: faq
+        label: FAQ
+        type: file
+        path: src/data/cms/faq.json
+        format: json
         fields:
-          - { name: title, label: Titre, type: string }
-          - { name: text, label: Texte, type: text }
-      - name: classes
-        label: "Classes (section cachée si vide)"
-        type: object
-        list: true
+          - name: categories
+            label: Catégories
+            type: object
+            list:
+              collapsible: { collapsed: true, summary: "{title}" }
+            fields:
+              - { name: title, label: Titre, type: string }
+              - name: items
+                label: Questions
+                type: object
+                list:
+                  collapsible: { collapsed: true, summary: "{q}" }
+                fields:
+                  - { name: q, label: Question, type: string }
+                  - { name: a, label: Réponse, description: "Liens et gras possibles : <a href=\"…\">texte</a>, <strong>texte</strong>.", type: text }
+              - { name: id, component: identifiant }
+        actions:
+          - name: ia-faq
+            label: "✨ Ajouter une question avec l'IA"
+            workflow: ai-news.yml
+            ref: main
+            fields:
+              - { name: idee, label: "Ton idée (la question et ce que la réponse doit dire)", type: textarea, required: true }
+              - name: provider
+                label: IA à utiliser
+                type: select
+                required: true
+                default: groq
+                options:
+                  - { label: "Groq (gratuit, rapide)", value: groq }
+                  - { label: "Google Gemini (meilleure écriture)", value: gemini }
+
+      - name: reglement
+        label: Règlement
+        type: file
+        path: src/data/cms/reglement.json
+        format: json
         fields:
-          - { name: name, label: Nom, type: string }
-          - { name: role, label: Rôle, type: string }
-          - { name: text, label: Texte, type: text }
-          - { name: image, label: Illustration, type: image, options: { path: site, extensions: [webp, jpg, jpeg, png], rename: true } }
-      - name: races
-        label: "Races (section cachée si vide)"
-        type: object
-        list: true
+          - { name: intro, label: Introduction, type: text }
+          - { name: updated, label: Date de mise à jour, type: date, options: { format: yyyy-MM-dd } }
+          - name: sections
+            label: Sections
+            type: object
+            list:
+              collapsible: { collapsed: true, summary: "{title}" }
+            fields:
+              - { name: title, label: Titre, type: string }
+              - { name: note, label: "Note (facultative)", type: text }
+              - name: rules
+                label: Règles
+                type: object
+                list:
+                  collapsible: { collapsed: true, summary: "{title}" }
+                fields:
+                  - { name: title, label: Titre, type: string }
+                  - { name: text, label: Texte, type: text }
+              - { name: id, component: identifiant }
+          - name: sanctions
+            label: Sanctions
+            type: object
+            collapsible: { collapsed: true }
+            fields:
+              - { name: text, label: Texte, type: text }
+              - { name: scale, label: "Échelle des sanctions (de la plus légère à la plus lourde)", type: string, list: true }
+              - { name: footer, label: Note de bas de page, type: text }
+        actions:
+          - name: ia-reglement
+            label: "✨ Ajouter une règle avec l'IA"
+            workflow: ai-news.yml
+            ref: main
+            fields:
+              - { name: idee, label: "Ton idée de règle", type: textarea, required: true }
+              - name: provider
+                label: IA à utiliser
+                type: select
+                required: true
+                default: groq
+                options:
+                  - { label: "Groq (gratuit, rapide)", value: groq }
+                  - { label: "Google Gemini (meilleure écriture)", value: gemini }
+
+      - name: equipe
+        label: Équipe et recrutement
+        type: file
+        path: src/data/cms/equipe.json
+        format: json
         fields:
-          - { name: name, label: Nom, type: string }
-          - { name: text, label: Texte, type: text }
-          - { name: image, label: Illustration, type: image, options: { path: site, extensions: [webp, jpg, jpeg, png], rename: true } }
+          - name: members
+            label: Membres de l'équipe
+            type: object
+            list:
+              collapsible: { collapsed: true, summary: "{name}" }
+            fields:
+              - { name: name, label: Pseudo, type: string, required: true }
+              - name: role
+                label: Rôle
+                type: select
+                options:
+                  values:
+                    - { name: fondateur, label: Fondateur }
+                    - { name: co-fondateur, label: Co-Fondateur }
+                    - { name: administrateur, label: Administrateur }
+                    - { name: responsable, label: Responsable }
+                    - { name: moderateur, label: Modérateur }
+                    - { name: helper, label: Helper }
+                    - { name: developpeur, label: Développeur }
+                    - { name: assistant-ia, label: Assistant IA }
+              - { name: description, label: Description, type: text }
+              - { name: minecraftName, label: Pseudo Minecraft, description: "Sert à afficher sa tête Minecraft si pas d'avatar.", type: string }
+              - { name: avatar, label: "Avatar (facultatif)", type: image, options: { path: staff, extensions: [webp, jpg, jpeg, png], rename: true } }
+              - { name: placeholder, label: "Place libre (carte « à pourvoir »)", type: boolean }
+          - name: recruitment
+            label: Recrutement
+            type: object
+            collapsible: { collapsed: true }
+            fields:
+              - { name: open, label: Recrutement ouvert, type: boolean }
+              - name: positions
+                label: Postes recherchés
+                type: object
+                list:
+                  collapsible: { collapsed: true, summary: "{title}" }
+                fields:
+                  - { name: title, label: Poste, type: string }
+                  - { name: text, label: Description, type: text }
+              - { name: profile, label: Profil recherché, type: text }
+              - { name: howTo, label: Comment postuler, type: text }
+
+      - name: aide
+        label: Centre d'aide
+        type: file
+        path: src/data/cms/aide.json
+        format: json
+        fields:
+          - name: ticketReasons
+            label: Motifs de ticket
+            type: object
+            list:
+              collapsible: { collapsed: true, summary: "{title}" }
+            fields:
+              - { name: title, label: Motif, type: string }
+              - name: icon
+                label: Icône
+                type: select
+                options:
+                  values:
+                    - { name: help, label: Point d'interrogation }
+                    - { name: sword, label: Épée }
+                    - { name: flag, label: Drapeau }
+                    - { name: scroll, label: Parchemin }
+                    - { name: shield, label: Bouclier }
+                    - { name: anvil, label: Enclume }
+                    - { name: spark, label: Étincelle }
+                    - { name: skull, label: Crâne }
+                    - { name: coin, label: Pièce }
+                    - { name: compass, label: Boussole }
+                    - { name: users, label: Joueurs }
+                    - { name: bell, label: Cloche }
+                    - { name: map, label: Carte }
+                    - { name: image, label: Image }
+          - { name: ticketTips, label: Conseils pour un bon ticket, type: text, list: true }
+          - name: guides
+            label: Guides
+            type: object
+            list:
+              collapsible: { collapsed: true, summary: "{title}" }
+            fields:
+              - { name: title, label: Titre, type: string }
+              - { name: text, label: Texte, type: text }
+              - { name: href, label: Lien, description: "/page/ ou https://…", type: string }
+              - { name: ready, label: "Disponible (sinon « bientôt »)", type: boolean }
+
+      - name: galerie
+        label: Galerie
+        type: file
+        path: src/data/cms/galerie.json
+        format: json
+        fields:
+          - name: items
+            label: Images de la galerie
+            type: object
+            list:
+              collapsible: { collapsed: true, summary: "{title}" }
+            fields:
+              - { name: title, label: Titre, type: string, required: true }
+              - { name: src, label: Image, type: image, options: { path: gallery, extensions: [webp, jpg, jpeg, png], rename: true } }
+              - name: category
+                label: Catégorie
+                type: select
+                options:
+                  values:
+                    - { name: paysages, label: Paysages }
+                    - { name: villes, label: Villes }
+                    - { name: donjons, label: Donjons }
+                    - { name: creatures, label: Créatures et boss }
+                    - { name: equipements, label: Équipements }
+                    - { name: evenements, label: Événements }
+              - name: scene
+                label: "Illustration si pas d'image"
+                type: select
+                options:
+                  values:
+                    - { name: world, label: Monde }
+                    - { name: landscape, label: Paysage }
+                    - { name: city, label: Ville }
+                    - { name: dungeon, label: Donjon }
+                    - { name: boss, label: Boss }
+                    - { name: monster, label: Monstre }
+                    - { name: equipment, label: Équipement }
+                    - { name: class, label: Classe }
+                    - { name: npc, label: Personnage }
+                    - { name: event, label: Événement }
+                    - { name: avatar, label: Avatar }
+                    - { name: guild, label: Guilde }
+                    - { name: quest, label: Quête }
+              - name: ratio
+                label: "Proportions de l'image"
+                description: "Largeur / hauteur. Ex. 16 / 10 (paysage), 16 / 9 (large), 1 / 1 (carré), 4 / 5 (portrait)."
+                type: string
+                default: "16 / 10"
+
+  # ───────────────────────────── 4. IMAGES ─────────────────────────────
+  - name: groupe-images
+    label: "🖼️ Images"
+    type: group
+    items:
+      - name: images
+        label: Images du site
+        description: "Remplace une image : elle change partout où elle est utilisée. Les grosses images sont allégées automatiquement."
+        type: file
+        path: src/data/cms/images.json
+        format: json
+        fields:
+          - { name: heroWorld, label: "Présentation du monde (accueil)", component: photo }
+          - { name: universe, label: "Paysage de MYRHAL", component: photo }
+          - { name: exploration, label: "Exploration", component: photo }
+          - { name: lore, label: "Histoire de MYRHAL", component: photo }
+          - { name: city, label: "Ville", component: photo }
+          - { name: event, label: "Événement", component: photo }
+          - { name: guild, label: "Guilde ou faction", component: photo }
+          - { name: quest, label: "Quête", component: photo }
+          - { name: npc, label: "PNJ", component: photo }
+          - { name: classArt, label: "Classe", component: photo }
+          - { name: legendaryGear, label: "Équipement légendaire", component: photo }
+          - { name: progression, label: "Panneau du Destin (progression)", component: photo }
+          - { name: dungeon, label: "Donjon : Forteresse ensevelie", component: photo }
+          - { name: dungeon2, label: "Donjon : Cavernes des géants", component: photo }
+          - { name: dungeon3, label: "Donjon : Château des Ossements", component: photo }
+          - { name: boss, label: "Boss : Capitaine des bandits", component: photo }
+          - { name: boss2, label: "Boss : Sorcier de braise", component: photo }
+          - { name: boss3, label: "Boss : Doyen des géants", component: photo }
+          - { name: boss4, label: "Boss : Roi déchu", component: photo }
+          - { name: boss5, label: "Boss : Liche", component: photo }
+          - { name: monster1, label: "Monstres : bandits", component: photo }
+          - { name: monster2, label: "Monstres : géants des cavernes", component: photo }
+          - { name: monster3, label: "Monstres : faune sauvage", component: photo }
+          - { name: launcherPreview, label: "Capture du launcher", component: photo }
+
+  # ───────────────────────────── 5. PAGE GITHUB ─────────────────────────────
+  - name: groupe-github
+    label: "🐙 Page GitHub (README)"
+    type: group
+    items:
+      - name: github
+        label: "Page GitHub du projet"
+        description: "N'affecte pas le site. Enregistre : la page GitHub se met à jour en 1 minute environ. Une section sans titre est masquée. Mise en forme possible dans les textes : **gras**, [texte](lien)."
+        type: file
+        path: src/data/cms/github.json
+        format: json
+        fields:
+          - name: header
+            label: En-tête
+            type: object
+            collapsible: { collapsed: true }
+            fields:
+              - { name: logo, label: Logo, type: image }
+              - { name: title, label: Titre, type: string }
+              - { name: headline, label: Phrase en gras, type: string }
+              - { name: tagline, label: Phrase d'accroche, type: string }
+              - { name: info, label: Ligne d'infos, type: string }
+          - { name: badges, label: "Badges (1re ligne : statut, Minecraft, launcher…)", component: badge }
+          - { name: downloads, label: "Boutons de téléchargement (2e ligne)", description: "Mis à jour automatiquement à chaque version du launcher.", component: badge }
+          - { name: socials, label: "Boutons réseaux (3e ligne)", component: badge }
+          - name: preview
+            label: Aperçu du site
+            type: object
+            collapsible: { collapsed: true }
+            fields:
+              - { name: image, label: Capture du site, type: image }
+              - { name: link, label: Lien, type: string }
+              - { name: button, label: Texte du bouton, type: string }
+          - name: features
+            label: "Section « Pourquoi MYRHAL ? »"
+            type: object
+            collapsible: { collapsed: true }
+            fields:
+              - { name: title, label: Titre, type: string }
+              - name: cards
+                label: Cartes
+                type: object
+                list:
+                  collapsible: { collapsed: true, summary: "{title}" }
+                fields:
+                  - { name: title, label: Titre, type: string }
+                  - { name: text, label: Texte, type: text }
+          - name: game
+            label: "Section « Le jeu »"
+            type: object
+            collapsible: { collapsed: true }
+            fields:
+              - { name: title, label: Titre, type: string }
+              - { name: menu, label: Nom dans le menu, description: "Vide = absent du menu.", type: string }
+              - { name: intro, label: Introduction, type: text }
+              - name: rows
+                label: Lignes du tableau
+                type: object
+                list:
+                  collapsible: { collapsed: true, summary: "{name}" }
+                fields:
+                  - { name: name, label: Système, type: string }
+                  - { name: text, label: Description, type: text }
+                  - { name: done, label: "Disponible (✅) — sinon 🚧", type: boolean }
+          - name: gallery
+            label: "Section « Galerie »"
+            type: object
+            collapsible: { collapsed: true }
+            fields:
+              - { name: title, label: Titre, type: string }
+              - { name: menu, label: Nom dans le menu, type: string }
+              - { name: intro, label: Introduction, type: text }
+              - { name: link, label: Lien au clic sur une image, type: string }
+              - name: big
+                label: Grandes images (2 par ligne)
+                type: object
+                list:
+                  collapsible: { collapsed: true, summary: "{caption}" }
+                fields:
+                  - { name: image, label: Image, type: image }
+                  - { name: caption, label: Légende, type: string }
+              - name: small
+                label: Petites images (3 par ligne)
+                type: object
+                list:
+                  collapsible: { collapsed: true, summary: "{caption}" }
+                fields:
+                  - { name: image, label: Image, type: image }
+                  - { name: caption, label: Légende, type: string }
+          - name: secret
+            label: Encadré « Message secret »
+            type: object
+            collapsible: { collapsed: true }
+            fields:
+              - { name: enabled, label: Afficher, type: boolean }
+              - { name: text, label: Texte, type: text }
+          - name: play
+            label: "Section « Jouer »"
+            type: object
+            collapsible: { collapsed: true }
+            fields:
+              - { name: title, label: Titre, type: string }
+              - { name: menu, label: Nom dans le menu, type: string }
+              - { name: steps, label: Étapes, type: text, list: true }
+              - { name: note, label: "Encadré bleu (note)", description: "Vide = masqué.", type: text }
+          - name: site
+            label: "Section « Le site »"
+            type: object
+            collapsible: { collapsed: true }
+            fields:
+              - { name: title, label: Titre, type: string }
+              - { name: menu, label: Nom dans le menu, type: string }
+              - name: rows
+                label: Lignes du tableau
+                type: object
+                list:
+                  collapsible: { collapsed: true, summary: "{page}" }
+                fields:
+                  - { name: page, label: Page, type: string }
+                  - { name: text, label: Contenu, type: string }
+          - name: rights
+            label: Encadré violet « Droits »
+            description: "Une ligne commençant par « - » fait une puce. Vide = masqué."
+            type: text
+          - name: footer
+            label: Bas de page
+            type: object
+            collapsible: { collapsed: true }
+            fields:
+              - { name: disclaimer, label: Mention en petit, type: text }
+              - { name: linkText, label: Texte du lien, type: string }
+              - { name: link, label: Lien, type: string }
