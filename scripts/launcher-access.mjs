@@ -44,8 +44,12 @@ if (!enabled) {
   if (!pub.length) console.log('Aucune version publiée : rien à masquer.');
 } else {
   const hidden = releases.filter((r) => r.draft && (r.body ?? '').includes(MARK)).sort(cmp);
+  // « Dernière version » seulement si la plus récente des versions masquées dépasse celles déjà publiées
+  // (ex. ne jamais repasser v0.1.0 ou « modpack » devant une v0.8.2 publiée entre-temps).
+  const newestPublished = releases.filter((r) => !r.draft).sort(cmp).at(-1);
+  const isVersion = (r) => /^v?\d+\.\d+/.test(r.tag_name);
   for (const [i, r] of hidden.entries()) {
-    const last = i === hidden.length - 1;
+    const last = i === hidden.length - 1 && isVersion(r) && (!newestPublished || cmp(r, newestPublished) > 0);
     await api(`/releases/${r.id}`, {
       method: 'PATCH',
       body: JSON.stringify({ draft: false, body: (r.body ?? '').replace(`\n\n${MARK}`, '').replace(MARK, ''), make_latest: last ? 'true' : 'false' }),
