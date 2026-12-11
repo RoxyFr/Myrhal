@@ -1,21 +1,17 @@
 ---
-title: Les donjons de tier IV et leurs boss
+title: Un nouveau donjon de tier IV
 date: 2026-12-11
-category: developpement
-excerpt: Générés aléatoirement et jouables seul ou en groupe, les donjons mènent jusqu'au tier IV. Tour d'horizon des défis et des boss qui vous attendent.
+category: mise-a-jour
+excerpt: "Un nouveau donjon de tier IV est ajouté au jeu, gardé par un nouveau boss : Brr Brr Patapim. Préparez votre équipement pour ce défi."
 pinned: false
 draft: true
 ---
 
 Dans MYRHAL, les donjons sont **générés aléatoirement** et s'adaptent selon que vous partiez seul ou en groupe. Au palier maximal actuel, le **tier IV**, les créatures et les boss mettent votre équipement et votre maîtrise des sorts à rude épreuve.
 
-## Trois donjons face aux boss
+## Un nouveau donjon et son boss
 
-Trois environnements distincts accueillent les aventuriers en quête de défis de haut niveau :
-
-- **La Forteresse ensevelie** (tiers I à IV) : une forteresse engloutie où se terrent des bandits armés de dagues et de bâtons de feu, menés par le **Capitaine des bandits** et le **Sorcier de braise**.
-- **Les Cavernes des géants** (tiers III et IV) : d'immenses cavités souterraines, campements et ossuaires protégés par des géants d'élite et le redoutable **Doyen des géants**.
-- **Le Château des Ossements** (tiers I à IV) : galeries, corps de garde et chapelle hantés par des squelettes, des chauves-souris et deux maîtres des lieux, **le Roi déchu** et **la Liche**.
+Un **nouveau donjon de tier IV** a été ajouté pour défier les aventuriers les plus aguerris. Au cœur de ce donjon vous attend un nouveau boss redoutable : **Brr Brr Patapim**.
 
 ## Les règles de l'exploration
 
