@@ -1,12 +1,15 @@
 ---
 title: Un nouveau donjon de tier IV
-date: 2026-12-11
+excerpt: >-
+  Un nouveau donjon de tier IV est ajouté au jeu, gardé par un nouveau boss :
+  Brr Brr Patapim. Préparez votre équipement pour ce défi.
+image: /images/news/images.webp
 category: mise-a-jour
-excerpt: "Un nouveau donjon de tier IV est ajouté au jeu, gardé par un nouveau boss : Brr Brr Patapim. Préparez votre équipement pour ce défi."
+date: 2026-12-11
+draft: false
 pinned: false
-draft: true
+imageScene: world
 ---
-
 Dans MYRHAL, les donjons sont **générés aléatoirement** et s'adaptent selon que vous partiez seul ou en groupe. Au palier maximal actuel, le **tier IV**, les créatures et les boss mettent votre équipement et votre maîtrise des sorts à rude épreuve.
 
 ## Un nouveau donjon et son boss
