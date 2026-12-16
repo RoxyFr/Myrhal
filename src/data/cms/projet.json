@@ -73,12 +73,12 @@
     },
     {
       "step": "Bêta fermée",
-      "state": "en-cours",
+      "state": "termine",
       "text": "Des bêta-testeurs sélectionnés testent le mod avant l’ouverture, depuis le launcher."
     },
     {
       "step": "Ouverture publique du serveur",
-      "state": "a-venir",
+      "state": "termine",
       "text": "La date et les modalités d’accès seront annoncées sur Discord. On rejoindra le serveur uniquement depuis le launcher."
     }
   ]
