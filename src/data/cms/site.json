@@ -7,7 +7,7 @@
     "offMessage": "Le téléchargement du launcher est momentanément indisponible. Suis le Discord pour savoir quand il revient."
   },
   "announcement": {
-    "enabled": true,
+    "enabled": false,
     "text": "La bêta fermée de MYRHAL a commencé : les bêta-testeurs sélectionnés jouent via le launcher. Suis son avancée sur Discord.",
     "linkLabel": "Rejoindre le Discord",
     "linkHref": "https://discord.gg/7UWvUwyk9R",
