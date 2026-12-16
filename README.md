@@ -17,7 +17,9 @@
 </p>
 
 <p align="center">
-  <img src="https://img.shields.io/badge/Launcher-B%C3%AAta--testeurs_uniquement-c9a45c?style=for-the-badge" alt="Launcher Bêta-testeurs uniquement">
+  <a href="https://github.com/RoxyFr/myrhal-launcher/releases/download/v0.8.2/MYRHAL-Launcher-Setup-0.8.2.exe"><img src="https://img.shields.io/badge/T%C3%A9l%C3%A9charger-Windows-3f6fb5?style=for-the-badge&logo=windows&logoColor=white" alt="Télécharger Windows"></a>
+  <a href="https://github.com/RoxyFr/myrhal-launcher/releases/download/v0.8.2/MYRHAL-Launcher-0.8.2.AppImage"><img src="https://img.shields.io/badge/T%C3%A9l%C3%A9charger-Linux-c2386f?style=for-the-badge&logo=linux&logoColor=white" alt="Télécharger Linux"></a>
+  <a href="https://github.com/RoxyFr/myrhal-launcher/releases/download/v0.8.2/MYRHAL-Launcher-0.8.2-mac.dmg"><img src="https://img.shields.io/badge/T%C3%A9l%C3%A9charger-macOS-555555?style=for-the-badge&logo=apple&logoColor=white" alt="Télécharger macOS"></a>
 </p>
 
 <p align="center">
@@ -96,7 +98,7 @@ Vraies captures du jeu. Clique sur une image pour ouvrir la galerie du site.
 
 ## 📥 Jouer
 
-1. Le launcher est réservé aux bêta-testeurs pendant la bêta fermée.
+1. Télécharge le **launcher MYRHAL 0.8.2** pour [Windows](https://github.com/RoxyFr/myrhal-launcher/releases/download/v0.8.2/MYRHAL-Launcher-Setup-0.8.2.exe), [Linux](https://github.com/RoxyFr/myrhal-launcher/releases/download/v0.8.2/MYRHAL-Launcher-0.8.2.AppImage) ou [macOS](https://github.com/RoxyFr/myrhal-launcher/releases/download/v0.8.2/MYRHAL-Launcher-0.8.2-mac.dmg).
 2. Il installe Minecraft 26.3, Fabric et le mod automatiquement : rien à configurer.
 3. Il faut un compte Minecraft officiel.
 
