@@ -13,13 +13,13 @@
 <p align="center">
   <img src="https://img.shields.io/badge/Statut-B%C3%AAta_ferm%C3%A9e-c9a45c?style=for-the-badge" alt="Statut Bêta fermée">
   <img src="https://img.shields.io/badge/Minecraft-26.3_Fabric-5b8a3c?style=for-the-badge" alt="Minecraft 26.3 Fabric">
-  <img src="https://img.shields.io/badge/Launcher-0.8.2-8a5a2b?style=for-the-badge" alt="Launcher 0.8.2">
+  <img src="https://img.shields.io/badge/Launcher-0.8.3-8a5a2b?style=for-the-badge" alt="Launcher 0.8.3">
 </p>
 
 <p align="center">
-  <a href="https://github.com/RoxyFr/myrhal-launcher/releases/download/v0.8.2/MYRHAL-Launcher-Setup-0.8.2.exe"><img src="https://img.shields.io/badge/T%C3%A9l%C3%A9charger-Windows-3f6fb5?style=for-the-badge&logo=windows&logoColor=white" alt="Télécharger Windows"></a>
-  <a href="https://github.com/RoxyFr/myrhal-launcher/releases/download/v0.8.2/MYRHAL-Launcher-0.8.2.AppImage"><img src="https://img.shields.io/badge/T%C3%A9l%C3%A9charger-Linux-c2386f?style=for-the-badge&logo=linux&logoColor=white" alt="Télécharger Linux"></a>
-  <a href="https://github.com/RoxyFr/myrhal-launcher/releases/download/v0.8.2/MYRHAL-Launcher-0.8.2-mac.dmg"><img src="https://img.shields.io/badge/T%C3%A9l%C3%A9charger-macOS-555555?style=for-the-badge&logo=apple&logoColor=white" alt="Télécharger macOS"></a>
+  <a href="https://github.com/RoxyFr/myrhal-launcher/releases/download/v0.8.3/MYRHAL-Launcher-Setup-0.8.3.exe"><img src="https://img.shields.io/badge/T%C3%A9l%C3%A9charger-Windows-3f6fb5?style=for-the-badge&logo=windows&logoColor=white" alt="Télécharger Windows"></a>
+  <a href="https://github.com/RoxyFr/myrhal-launcher/releases/download/v0.8.3/MYRHAL-Launcher-0.8.3.AppImage"><img src="https://img.shields.io/badge/T%C3%A9l%C3%A9charger-Linux-c2386f?style=for-the-badge&logo=linux&logoColor=white" alt="Télécharger Linux"></a>
+  <a href="https://github.com/RoxyFr/myrhal-launcher/releases/download/v0.8.3/MYRHAL-Launcher-0.8.3-mac.dmg"><img src="https://img.shields.io/badge/T%C3%A9l%C3%A9charger-macOS-555555?style=for-the-badge&logo=apple&logoColor=white" alt="Télécharger macOS"></a>
 </p>
 
 <p align="center">
@@ -98,7 +98,7 @@ Vraies captures du jeu. Clique sur une image pour ouvrir la galerie du site.
 
 ## 📥 Jouer
 
-1. Télécharge le **launcher MYRHAL 0.8.2** pour [Windows](https://github.com/RoxyFr/myrhal-launcher/releases/download/v0.8.2/MYRHAL-Launcher-Setup-0.8.2.exe), [Linux](https://github.com/RoxyFr/myrhal-launcher/releases/download/v0.8.2/MYRHAL-Launcher-0.8.2.AppImage) ou [macOS](https://github.com/RoxyFr/myrhal-launcher/releases/download/v0.8.2/MYRHAL-Launcher-0.8.2-mac.dmg).
+1. Télécharge le **launcher MYRHAL 0.8.3** pour [Windows](https://github.com/RoxyFr/myrhal-launcher/releases/download/v0.8.3/MYRHAL-Launcher-Setup-0.8.3.exe), [Linux](https://github.com/RoxyFr/myrhal-launcher/releases/download/v0.8.3/MYRHAL-Launcher-0.8.3.AppImage) ou [macOS](https://github.com/RoxyFr/myrhal-launcher/releases/download/v0.8.3/MYRHAL-Launcher-0.8.3-mac.dmg).
 2. Il installe Minecraft 26.3, Fabric et le mod automatiquement : rien à configurer.
 3. Il faut un compte Minecraft officiel.
 
