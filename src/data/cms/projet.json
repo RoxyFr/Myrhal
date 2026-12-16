@@ -1,68 +1,68 @@
 {
   "systems": [
     {
-      "id": "armes",
       "name": "Armes et sorts",
       "icon": "sword",
-      "status": "beta",
+      "status": "disponible",
       "text": "Sept familles d’armes, de l’épée au bâton totémique, chacune en deux versions avec leur attaque spéciale et leurs sorts.",
-      "provisoire": false
+      "provisoire": false,
+      "id": "armes"
     },
     {
-      "id": "armures",
       "name": "Armures",
       "icon": "shield",
-      "status": "beta",
+      "status": "disponible",
       "text": "Six spécialisations en tissu, cuir ou plaques, de l’Arcaniste au Gardien, et quatre tenues de récolte.",
-      "provisoire": false
+      "provisoire": false,
+      "id": "armures"
     },
     {
-      "id": "progression",
       "name": "Progression",
       "icon": "spark",
-      "status": "beta",
+      "status": "disponible",
       "text": "Le Panneau du Destin : armes, armures et métiers progressent avec la pratique, de Novice à Spécialiste, avec un journal de progression et ses récompenses.",
-      "provisoire": false
+      "provisoire": false,
+      "id": "progression"
     },
     {
-      "id": "artisanat",
       "name": "Artisanat et récolte",
       "icon": "anvil",
-      "status": "beta",
+      "status": "disponible",
       "text": "Bois, minerais, coton et pêche, transformés par dix artisans, du forgeron à la cuisinière.",
-      "provisoire": false
+      "provisoire": false,
+      "id": "artisanat"
     },
     {
-      "id": "donjons",
       "name": "Donjons et boss",
       "icon": "skull",
-      "status": "beta",
+      "status": "disponible",
       "text": "Des donjons générés aléatoirement, en solo ou en groupe, gardés par des boss.",
-      "provisoire": false
+      "provisoire": false,
+      "id": "donjons"
     },
     {
-      "id": "economie",
       "name": "Économie",
       "icon": "coin",
-      "status": "beta",
+      "status": "disponible",
       "text": "Monnaie en pièces d’or, marché entre joueurs, banque et coffres aléatoires.",
-      "provisoire": false
+      "provisoire": false,
+      "id": "economie"
     },
     {
-      "id": "montures",
       "name": "Montures et faune",
       "icon": "paw",
-      "status": "beta",
+      "status": "disponible",
       "text": "Cerfs, sangliers, ours, loups et chauves-souris de selle, et toute une faune sauvage.",
-      "provisoire": false
+      "provisoire": false,
+      "id": "montures"
     },
     {
-      "id": "exploration",
       "name": "Exploration et quêtes",
       "icon": "compass",
-      "status": "beta",
+      "status": "disponible",
       "text": "Châteaux, temples et villages à parcourir. Les quêtes sont encore en conception.",
-      "provisoire": false
+      "provisoire": false,
+      "id": "exploration"
     }
   ],
   "roadmap": [
