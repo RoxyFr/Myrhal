@@ -1,12 +1,15 @@
 ---
 title: Le développement du mod est en cours
-date: 2026-11-25
+excerpt: >-
+  MYRHAL repose sur un mod personnalisé. Armes et sorts, équipement, métiers,
+  donjons, boss et économie sont en cours de développement.
+image: /images/2026-12-03-03-51-36.png
 category: developpement
-excerpt: MYRHAL repose sur un mod personnalisé. Armes et sorts, équipement, métiers, donjons, boss et économie sont en cours de développement.
-image: /images/news/developpement.webp
+date: 2026-11-25
+draft: false
+pinned: false
 imageScene: equipment
 ---
-
 MYRHAL reposera sur un **mod personnalisé** développé spécialement pour le projet. Plusieurs systèmes sont en cours de conception :
 
 - armes et sorts (pas de classe imposée : ton arme définit ton style) ;
