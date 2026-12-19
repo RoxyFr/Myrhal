@@ -3,6 +3,7 @@ title: Ouverture officielle du serveur MYRHAL
 excerpt: >-
   Le serveur MYRHAL est désormais officiellement ouvert à tous. Téléchargez le
   launcher officiel et lancez-vous dans l'aventure.
+image: /images/news/developpement.webp
 category: annonce
 date: 2026-12-16
 draft: false
