@@ -7,7 +7,7 @@ category: annonce
 date: 2026-12-16
 draft: false
 pinned: true
-imageScene: world
+imageScene: npc
 ---
 Le grand jour est arrivé : le serveur **MYRHAL** ouvre officiellement ses portes !
 
