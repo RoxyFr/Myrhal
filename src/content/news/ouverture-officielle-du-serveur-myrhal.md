@@ -5,7 +5,7 @@ excerpt: >-
   launcher officiel et lancez-vous dans l'aventure.
 category: annonce
 date: 2026-12-16
-draft: true
+draft: false
 pinned: true
 imageScene: world
 ---
