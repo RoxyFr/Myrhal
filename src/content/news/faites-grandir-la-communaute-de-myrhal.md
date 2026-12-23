@@ -2,7 +2,7 @@
 title: Faites grandir la communauté de MYRHAL
 date: 2026-12-23
 category: communaute
-excerpt: En cette période de vacances, partagez le projet autour de vous pour accueillir de nouveaux aventuriers. De prochaines mises à jour arrivent bientôt.
+excerpt: En cette période de vacances, partagez le projet autour de vous et votez pour accueillir de nouveaux aventuriers. De prochaines mises à jour arrivent bientôt.
 pinned: false
 draft: true
 ---
@@ -15,6 +15,7 @@ Que ce soit pour explorer les donjons en groupe, monter vos métiers ou progress
 
 - **Inviter vos amis** et vos proches à rejoindre l'aventure.
 - **Partager le projet** et parler du serveur autour de vous.
+- **Voter pour le serveur** afin d'aider de nouveaux joueurs à le découvrir : https://top-serveurs.net/minecraft/vote/myrhal-mmorpg
 - Inviter vos compagnons à rejoindre le **Discord officiel** pour suivre l'actualité et échanger avec les autres joueurs.
 
 Pour rappel, le serveur se rejoint **uniquement par l'intermédiaire du launcher officiel**, sans aucun ajout manuel d'adresse.
