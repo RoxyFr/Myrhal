@@ -19,7 +19,7 @@ imageScene: world
 
 - **Parlez du serveur** autour de vous, sur vos réseaux, forums, groupes de jeu.
 - **Invitez vos amis** à rejoindre MYRHAL via le launcher officiel.
-- **Votez** pour MYRHAL sur le site de vote : [https://top-serveurs.net/minecraft/vote/myrhal-mmorpg](https://top-serveurs.net/minecraft/vote/myrhal-mmorpg). Chaque vote augmente la visibilité du serveur.
+- **Votez** pour MYRHAL sur le site de vote : https://top-serveurs.net/minecraft/vote/myrhal-mmorpg. Chaque vote augmente la visibilité du serveur.
 
 ## Ce que cela apporte
 
