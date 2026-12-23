@@ -1,12 +1,15 @@
 ---
 title: "Boostez la communauté de MYRHAL : faites passer le mot et votez"
-date: 2026-12-23
+excerpt: >-
+  Nous constatons une baisse d'activité pendant les vacances ; aidez‑nous à
+  relancer le serveur en en parlant autour de vous et en votant.
+image: /images/news/discord.png
 category: communaute
-excerpt: Nous constatons une baisse d'activité pendant les vacances ; aidez‑nous à relancer le serveur en en parlant autour de vous et en votant.
+date: 2026-12-23
+draft: false
 pinned: false
-draft: true
+imageScene: world
 ---
-
 ## Pourquoi c’est important
 
 - Depuis les vacances, la fréquence de connexion a baissé.
